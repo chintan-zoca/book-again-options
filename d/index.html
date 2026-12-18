@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option D: Extras before the time</title>
+<style>body{font-family:system-ui;margin:0;background:#f4f4f4} .hero{padding:50px 20px;text-align:center;background:#fff} .book{padding:14px 34px;background:#c800a1;color:#fff;border:0;font-weight:700}</style>
+<script>
+// Prototype: identify/rebook/card/hold/book answered here with prod-like delays, catalogue +
+// availability come live (read-only) from prod Green Tree. Nothing is written.
+window.__events = [];
+window.__rebookVariant = 'upfront';
+window.mixpanel = { __SV: 1.2, init: function(){}, register: function(){}, people: { set: function(){} },
+  track: function(n, p){ window.__events.push([n, p]); } };
+(function(){
+  var real = window.fetch.bind(window);
+  var stubs = {"/identify": {"supported": true, "tier": "returning", "isExistingClient": true, "platformClientId": "100000326", "rebookToken": "11111111-1111-4111-8111-111111111111"}, "/rebook": {"source": "synced", "latencyMs": 140, "visits": [{"serviceId": "7bdbe4bc-ba63-49ff-902f-aa2da4408b06", "serviceName": "MegaVolume | Refill", "staffId": "b219e30f-e382-4ef8-913f-162eb01d14db", "staffName": "Emily", "lastVisitDate": "2026-11-28"}, {"serviceId": "7bdbe4bc-ba63-49ff-902f-aa2da4408b06", "serviceName": "MegaVolume | Refill", "staffId": "b317f0e9-5bf7-44bf-a471-e114b5c013b1", "staffName": "Kiana", "lastVisitDate": "2026-09-23"}, {"serviceId": "7bdbe4bc-ba63-49ff-902f-aa2da4408b06", "serviceName": "MegaVolume | Refill", "staffId": "5a807487-ee6f-40bc-b71e-7ab5bc7c2ef7", "staffName": "Lauren", "lastVisitDate": "2026-09-22"}, {"serviceId": "d10136e8-9af6-40c0-bb18-efc394a497b7", "serviceName": "TrueVolume | Refill", "staffId": null, "staffName": null, "lastVisitDate": "2026-07-15"}, {"serviceId": "7a4d2784-4c67-409e-a654-70069c83d5ad", "serviceName": "Brow Lamination with Tint", "staffId": null, "staffName": null, "lastVisitDate": "2026-07-01"}]}, "/card-status": {"requirement": "always", "required": true, "supported": true, "clientFound": true, "hasCardOnFile": true}, "/lead": {"id": "demo"}, "/funnel": {}, "/hold": {"holdId": "demo-hold", "expiresAt": "2099-01-01T00:00:00Z"}, "/appointment-addon": {"success": true}, "/appointment-cancel": {"success": true}, "/book": {"success": true, "appointmentId": "demo-123", "message": "ok"}};
+  // Response times seen in prod (p50), so the flow feels like the real thing.
+  var delays = {'/appointment-addon': 900, '/appointment-cancel': 1200, '/identify': 700, '/rebook': 400, '/card-status': 900, '/lead': 350, '/funnel': 150, '/hold': 600, '/book': 1600};
+  window.fetch = function(input, init){
+    var url = typeof input === 'string' ? input : input.url;
+    var path = url.split('?')[0];
+    for (var k in stubs) if (path.endsWith(k)) { var body = JSON.stringify(stubs[k]); return new Promise(function(res){ setTimeout(function(){ res(new Response(body, {status:200, headers:{'Content-Type':'application/json'}})); }, delays[k] || 300); }); }
+    var method = ((init && init.method) || 'GET').toUpperCase();
+    if (method !== 'GET') return Promise.resolve(new Response('{"message":"blocked in test"}', {status:403, headers:{'Content-Type':'application/json'}}));
+    if (path.endsWith('/config')) return real(input, init).then(function(r){ return r.json(); }).then(function(c){
+      c.preferences = Object.assign({}, c.preferences, { rebookEnabled: true });
+      return new Response(JSON.stringify(c), {status:200, headers:{'Content-Type':'application/json'}});
+    });
+    return real(input, init);
+  };
+  var block = /googletagmanager|facebook\.net|mxpnl/;
+  ['appendChild','insertBefore'].forEach(function(m){
+    var orig = Node.prototype[m];
+    Node.prototype[m] = function(el){ if (el && el.tagName === 'SCRIPT' && block.test(el.src || '')) return el; return orig.apply(this, arguments); };
+  });
+})();
+</script></head><body>
+<section class="hero"><h2>Option D: Extras before the time</h2><button class="book">Book Service</button></section>
+<script data-entity-id="0a072216-613f-48bc-8cca-37da0f8b8699" data-api-base="https://api.zoca.ai" data-attach-to=".book" data-config='{"theme":"deka","title":"Book your appointment"}'>
+/* Zoca Scheduler — env=production */
+(()=>{var Jt,se,Br,ss,Qe,Nr,Fr,Ur,zn,Vt,$t,Hr,Tn,Cn,$n,as,jt={},Kt=[],ls=/acit|ex(?:s|g|n|p|$)|rph|grid|ows|mnc|ntw|ine[ch]|zoo|^ord|itera/i,Zt=Array.isArray;function Ke(e,t){for(var n in t)e[n]=t[n];return e}function In(e){e&&e.parentNode&&e.parentNode.removeChild(e)}function Xt(e,t,n){var o,i,s,c={};for(s in t)s=="key"?o=t[s]:s=="ref"?i=t[s]:c[s]=t[s];if(arguments.length>2&&(c.children=arguments.length>3?Jt.call(arguments,2):n),typeof e=="function"&&e.defaultProps!=null)for(s in e.defaultProps)c[s]===void 0&&(c[s]=e.defaultProps[s]);return Wt(e,c,o,i,null)}function Wt(e,t,n,o,i){var s={type:e,props:t,key:n,ref:o,__k:null,__:null,__b:0,__e:null,__c:null,constructor:void 0,__v:i==null?++Br:i,__i:-1,__u:0};return i==null&&se.vnode!=null&&se.vnode(s),s}function Y(e){return e.children}function qt(e,t){this.props=e,this.context=t}function mt(e,t){if(t==null)return e.__?mt(e.__,e.__i+1):null;for(var n;t<e.__k.length;t++)if((n=e.__k[t])!=null&&n.__e!=null)return n.__e;return typeof e.type=="function"?mt(e):null}function cs(e){if(e.__P&&e.__d){var t=e.__v,n=t.__e,o=[],i=[],s=Ke({},t);s.__v=t.__v+1,se.vnode&&se.vnode(s),An(e.__P,s,t,e.__n,e.__P.namespaceURI,32&t.__u?[n]:null,o,n==null?mt(t):n,!!(32&t.__u),i),s.__v=t.__v,s.__.__k[s.__i]=s,qr(o,s,i),t.__e=t.__=null,s.__e!=n&&Gr(s)}}function Gr(e){if((e=e.__)!=null&&e.__c!=null)return e.__e=e.__c.base=null,e.__k.some(function(t){if(t!=null&&t.__e!=null)return e.__e=e.__c.base=t.__e}),Gr(e)}function Pr(e){(!e.__d&&(e.__d=!0)&&Qe.push(e)&&!Yt.__r++||Nr!=se.debounceRendering)&&((Nr=se.debounceRendering)||Fr)(Yt)}function Yt(){try{for(var e,t=1;Qe.length;)Qe.length>t&&Qe.sort(Ur),e=Qe.shift(),t=Qe.length,cs(e)}finally{Qe.length=Yt.__r=0}}function Vr(e,t,n,o,i,s,c,f,u,d,v){var x,l,m,_,z,w,b,g=o&&o.__k||Kt,h=t.length;for(u=ds(n,t,g,u,h),x=0;x<h;x++)(m=n.__k[x])!=null&&(l=m.__i!=-1&&g[m.__i]||jt,m.__i=x,w=An(e,m,l,i,s,c,f,u,d,v),_=m.__e,m.ref&&l.ref!=m.ref&&(l.ref&&On(l.ref,null,m),v.push(m.ref,m.__c||_,m)),z==null&&_!=null&&(z=_),(b=!!(4&m.__u))||l.__k===m.__k?(u=Wr(m,u,e,b),b&&l.__e&&(l.__e=null)):typeof m.type=="function"&&w!==void 0?u=w:_&&(u=_.nextSibling),m.__u&=-7);return n.__e=z,u}function ds(e,t,n,o,i){var s,c,f,u,d,v=n.length,x=v,l=0;for(e.__k=new Array(i),s=0;s<i;s++)(c=t[s])!=null&&typeof c!="boolean"&&typeof c!="function"?(typeof c=="string"||typeof c=="number"||typeof c=="bigint"||c.constructor==String?c=e.__k[s]=Wt(null,c,null,null,null):Zt(c)?c=e.__k[s]=Wt(Y,{children:c},null,null,null):c.constructor===void 0&&c.__b>0?c=e.__k[s]=Wt(c.type,c.props,c.key,c.ref?c.ref:null,c.__v):e.__k[s]=c,u=s+l,c.__=e,c.__b=e.__b+1,f=null,(d=c.__i=us(c,n,u,x))!=-1&&(x--,(f=n[d])&&(f.__u|=2)),f==null||f.__v==null?(d==-1&&(i>v?l--:i<v&&l++),typeof c.type!="function"&&(c.__u|=4)):d!=u&&(d==u-1?l--:d==u+1?l++:(d>u?l--:l++,c.__u|=4))):e.__k[s]=null;if(x)for(s=0;s<v;s++)(f=n[s])!=null&&!(2&f.__u)&&(f.__e==o&&(o=mt(f)),Kr(f,f));return o}function Wr(e,t,n,o){var i,s;if(typeof e.type=="function"){for(i=e.__k,s=0;i&&s<i.length;s++)i[s]&&(i[s].__=e,t=Wr(i[s],t,n,o));return t}e.__e!=t&&(o&&(t&&e.type&&!t.parentNode&&(t=mt(e)),n.insertBefore(e.__e,t||null)),t=e.__e);do t=t&&t.nextSibling;while(t!=null&&t.nodeType==8);return t}function us(e,t,n,o){var i,s,c,f=e.key,u=e.type,d=t[n],v=d!=null&&(2&d.__u)==0;if(d===null&&f==null||v&&f==d.key&&u==d.type)return n;if(o>(v?1:0)){for(i=n-1,s=n+1;i>=0||s<t.length;)if((d=t[c=i>=0?i--:s++])!=null&&!(2&d.__u)&&f==d.key&&u==d.type)return c}return-1}function Lr(e,t,n){t[0]=="-"?e.setProperty(t,n==null?"":n):e[t]=n==null?"":typeof n!="number"||ls.test(t)?n:n+"px"}function Gt(e,t,n,o,i){var s,c;e:if(t=="style")if(typeof n=="string")e.style.cssText=n;else{if(typeof o=="string"&&(e.style.cssText=o=""),o)for(t in o)n&&t in n||Lr(e.style,t,"");if(n)for(t in n)o&&n[t]==o[t]||Lr(e.style,t,n[t])}else if(t[0]=="o"&&t[1]=="n")s=t!=(t=t.replace(Hr,"$1")),c=t.toLowerCase(),t=c in e||t=="onFocusOut"||t=="onFocusIn"?c.slice(2):t.slice(2),e.l||(e.l={}),e.l[t+s]=n,n?o?n[$t]=o[$t]:(n[$t]=Tn,e.addEventListener(t,s?$n:Cn,s)):e.removeEventListener(t,s?$n:Cn,s);else{if(i=="http://www.w3.org/2000/svg")t=t.replace(/xlink(H|:h)/,"h").replace(/sName$/,"s");else if(t!="width"&&t!="height"&&t!="href"&&t!="list"&&t!="form"&&t!="tabIndex"&&t!="download"&&t!="rowSpan"&&t!="colSpan"&&t!="role"&&t!="popover"&&t in e)try{e[t]=n==null?"":n;break e}catch{}typeof n=="function"||(n==null||n===!1&&t[4]!="-"?e.removeAttribute(t):e.setAttribute(t,t=="popover"&&n==1?"":n))}}function Mr(e){return function(t){if(this.l){var n=this.l[t.type+e];if(t[Vt]==null)t[Vt]=Tn++;else if(t[Vt]<n[$t])return;return n(se.event?se.event(t):t)}}}function An(e,t,n,o,i,s,c,f,u,d){var v,x,l,m,_,z,w,b,g,h,S,q,D,ae,F,J,P=t.type;if(t.constructor!==void 0)return null;128&n.__u&&(u=!!(32&n.__u),s=[f=t.__e=n.__e]),(v=se.__b)&&v(t);e:if(typeof P=="function"){x=c.length;try{if(g=t.props,h=P.prototype&&P.prototype.render,S=(v=P.contextType)&&o[v.__c],q=v?S?S.props.value:v.__:o,n.__c?b=(l=t.__c=n.__c).__=l.__E:(h?t.__c=l=new P(g,q):(t.__c=l=new qt(g,q),l.constructor=P,l.render=fs),S&&S.sub(l),l.state||(l.state={}),l.__n=o,m=l.__d=!0,l.__h=[],l._sb=[]),h&&l.__s==null&&(l.__s=l.state),h&&P.getDerivedStateFromProps!=null&&(l.__s==l.state&&(l.__s=Ke({},l.__s)),Ke(l.__s,P.getDerivedStateFromProps(g,l.__s))),_=l.props,z=l.state,l.__v=t,m)h&&P.getDerivedStateFromProps==null&&l.componentWillMount!=null&&l.componentWillMount(),h&&l.componentDidMount!=null&&l.__h.push(l.componentDidMount);else{if(h&&P.getDerivedStateFromProps==null&&g!==_&&l.componentWillReceiveProps!=null&&l.componentWillReceiveProps(g,q),t.__v==n.__v||!l.__e&&l.shouldComponentUpdate!=null&&l.shouldComponentUpdate(g,l.__s,q)===!1){t.__v!=n.__v&&(l.props=g,l.state=l.__s,l.__d=!1),t.__e=n.__e,t.__k=n.__k,t.__k.some(function(X){X&&(X.__=t)}),Kt.push.apply(l.__h,l._sb),l._sb=[],l.__h.length&&c.push(l);break e}l.componentWillUpdate!=null&&l.componentWillUpdate(g,l.__s,q),h&&l.componentDidUpdate!=null&&l.__h.push(function(){l.componentDidUpdate(_,z,w)})}if(l.context=q,l.props=g,l.__P=e,l.__e=!1,D=se.__r,ae=0,h)l.state=l.__s,l.__d=!1,D&&D(t),v=l.render(l.props,l.state,l.context),Kt.push.apply(l.__h,l._sb),l._sb=[];else do l.__d=!1,D&&D(t),v=l.render(l.props,l.state,l.context),l.state=l.__s;while(l.__d&&++ae<25);l.state=l.__s,l.getChildContext!=null&&(o=Ke(Ke({},o),l.getChildContext())),h&&!m&&l.getSnapshotBeforeUpdate!=null&&(w=l.getSnapshotBeforeUpdate(_,z)),F=v!=null&&v.type===Y&&v.key==null?jr(v.props.children):v,f=Vr(e,Zt(F)?F:[F],t,n,o,i,s,c,f,u,d),l.base=t.__e,t.__u&=-161,l.__h.length&&c.push(l),b&&(l.__E=l.__=null)}catch(X){if(c.length=x,t.__v=null,u||s!=null)if(X.then){for(t.__u|=u?160:128;f&&f.nodeType==8&&f.nextSibling;)f=f.nextSibling;s!=null&&(s[s.indexOf(f)]=null),t.__e=f}else{if(s!=null)for(J=s.length;J--;)In(s[J]);En(t)}else t.__e=n.__e,!t.__k&&n.__k&&(t.__k=n.__k),X.then||En(t);se.__e(X,t,n)}}else s==null&&t.__v==n.__v?(t.__k=n.__k,t.__e=n.__e):f=t.__e=ps(n.__e,t,n,o,i,s,c,u,d);return(v=se.diffed)&&v(t),128&t.__u?void 0:f}function En(e){e&&(e.__c&&(e.__c.__e=!0),e.__k&&e.__k.some(En))}function qr(e,t,n){for(var o=0;o<n.length;o++)On(n[o],n[++o],n[++o]);se.__c&&se.__c(t,e),e.some(function(i){try{e=i.__h,i.__h=[],e.some(function(s){s.call(i)})}catch(s){se.__e(s,i.__v)}})}function jr(e){return typeof e!="object"||e==null||e.__b>0?e:Zt(e)?e.map(jr):e.constructor!==void 0?null:Ke({},e)}function ps(e,t,n,o,i,s,c,f,u){var d,v,x,l,m,_,z,w=n.props||jt,b=t.props,g=t.type;if(g=="svg"?i="http://www.w3.org/2000/svg":g=="math"?i="http://www.w3.org/1998/Math/MathML":i||(i="http://www.w3.org/1999/xhtml"),s!=null){for(d=0;d<s.length;d++)if((m=s[d])&&"setAttribute"in m==!!g&&(g?m.localName==g:m.nodeType==3)){e=m,s[d]=null;break}}if(e==null){if(g==null)return document.createTextNode(b);e=document.createElementNS(i,g,b.is&&b),f&&(se.__m&&se.__m(t,s),f=!1),s=null}if(g==null)w===b||f&&e.data==b||(e.data=b);else{if(s=g=="textarea"&&b.defaultValue!=null?null:s&&Jt.call(e.childNodes),!f&&s!=null)for(w={},d=0;d<e.attributes.length;d++)w[(m=e.attributes[d]).name]=m.value;for(d in w)m=w[d],d=="dangerouslySetInnerHTML"?x=m:d=="children"||d in b||d=="value"&&"defaultValue"in b||d=="checked"&&"defaultChecked"in b||Gt(e,d,null,m,i);for(d in b)m=b[d],d=="children"?l=m:d=="dangerouslySetInnerHTML"?v=m:d=="value"?_=m:d=="checked"?z=m:f&&typeof m!="function"||w[d]===m||Gt(e,d,m,w[d],i);if(v)f||x&&(v.__html==x.__html||v.__html==e.innerHTML)||(e.innerHTML=v.__html),t.__k=[];else if(x&&(e.innerHTML=""),Vr(t.type=="template"?e.content:e,Zt(l)?l:[l],t,n,o,g=="foreignObject"?"http://www.w3.org/1999/xhtml":i,s,c,s?s[0]:n.__k&&mt(n,0),f,u),s!=null)for(d=s.length;d--;)In(s[d]);f&&g!="textarea"||(d="value",g=="progress"&&_==null?e.removeAttribute("value"):_!=null&&(_!==e[d]||g=="progress"&&!_||g=="option"&&_!=w[d])&&Gt(e,d,_,w[d],i),d="checked",z!=null&&z!=e[d]&&Gt(e,d,z,w[d],i))}return e}function On(e,t,n){try{if(typeof e=="function"){var o=typeof e.__u=="function";o&&e.__u(),o&&t==null||(e.__u=e(t))}else e.current=t}catch(i){se.__e(i,n)}}function Kr(e,t,n){var o,i;if(se.unmount&&se.unmount(e),(o=e.ref)&&(o.current&&o.current!=e.__e||On(o,null,t)),(o=e.__c)!=null){if(o.componentWillUnmount)try{o.componentWillUnmount()}catch(s){se.__e(s,t)}o.base=o.__P=o.__n=null}if(o=e.__k)for(i=0;i<o.length;i++)o[i]&&Kr(o[i],t,n||typeof e.type!="function");n||In(e.__e),e.__c=e.__=e.__e=void 0}function fs(e,t,n){return this.constructor(e,n)}function Yr(e,t,n){var o,i,s,c;t==document&&(t=document.documentElement),se.__&&se.__(e,t),i=(o=typeof n=="function")?null:n&&n.__k||t.__k,s=[],c=[],An(t,e=(!o&&n||t).__k=Xt(Y,null,[e]),i||jt,jt,t.namespaceURI,!o&&n?[n]:i?null:t.firstChild?Jt.call(t.childNodes):null,s,!o&&n?n:i?i.__e:t.firstChild,o,c),qr(s,e,c),e.props.children=null}Jt=Kt.slice,se={__e:function(e,t,n,o){for(var i,s,c;t=t.__;)if((i=t.__c)&&!i.__)try{if((s=i.constructor)&&s.getDerivedStateFromError!=null&&(i.setState(s.getDerivedStateFromError(e)),c=i.__d),i.componentDidCatch!=null&&(i.componentDidCatch(e,o||{}),c=i.__d),c)return i.__E=i}catch(f){e=f}throw e}},Br=0,ss=function(e){return e!=null&&e.constructor===void 0},qt.prototype.setState=function(e,t){var n;n=this.__s!=null&&this.__s!=this.state?this.__s:this.__s=Ke({},this.state),typeof e=="function"&&(e=e(Ke({},n),this.props)),e&&Ke(n,e),e!=null&&this.__v&&(t&&this._sb.push(t),Pr(this))},qt.prototype.forceUpdate=function(e){this.__v&&(this.__e=!0,e&&this.__h.push(e),Pr(this))},qt.prototype.render=Y,Qe=[],Fr=typeof Promise=="function"?Promise.prototype.then.bind(Promise.resolve()):setTimeout,Ur=function(e,t){return e.__v.__b-t.__v.__b},Yt.__r=0,zn=Math.random().toString(8),Vt="__d"+zn,$t="__a"+zn,Hr=/(PointerCapture)$|Capture$/i,Tn=0,Cn=Mr(!1),$n=Mr(!0),as=0;var Et,ye,Rn,Jr,Tt=0,io=[],Se=se,Zr=Se.__b,Xr=Se.__r,Qr=Se.diffed,eo=Se.__c,to=Se.unmount,no=Se.__;function Nn(e,t){Se.__h&&Se.__h(ye,e,Tt||t),Tt=0;var n=ye.__H||(ye.__H={__:[],__h:[]});return e>=n.__.length&&n.__.push({}),n.__[e]}function E(e){return Tt=1,Pn(lo,e)}function Pn(e,t,n){var o=Nn(Et++,2);if(o.t=e,!o.__c&&(o.__=[n?n(t):lo(void 0,t),function(f){var u=o.__N?o.__N[0]:o.__[0],d=o.t(u,f);u!==d&&(o.__N=[d,o.__[1]],o.__c.setState({}))}],o.__c=ye,!ye.__f)){var i=function(f,u,d){if(!o.__c.__H)return!0;var v=!1,x=o.__c.props!==f;if(o.__c.__H.__.some(function(m){if(m.__N){v=!0;var _=m.__[0];m.__=m.__N,m.__N=void 0,_!==m.__[0]&&(x=!0)}}),s){var l=s.call(this,f,u,d);return v?l||x:l}return!v||x};ye.__f=!0;var s=ye.shouldComponentUpdate,c=ye.componentWillUpdate;ye.componentWillUpdate=function(f,u,d){if(this.__e){var v=s;s=void 0,i(f,u,d),s=v}c&&c.call(this,f,u,d)},ye.shouldComponentUpdate=i}return o.__N||o.__}function G(e,t){var n=Nn(Et++,3);!Se.__s&&ao(n.__H,t)&&(n.__=e,n.u=t,ye.__H.__h.push(n))}function oe(e){return Tt=5,ue(function(){return{current:e}},[])}function ue(e,t){var n=Nn(Et++,7);return ao(n.__H,t)&&(n.__=e(),n.__H=t,n.__h=e),n.__}function Qt(e,t){return Tt=8,ue(function(){return e},t)}function ro(){for(var e;e=io.shift();){var t=e.__H;if(e.__P&&t)try{t.__h.some(Dn),t.__h.some(so),t.__h=[]}catch(n){t.__h=[],Se.__e(n,e.__v)}}}Se.__b=function(e){ye=null,Zr&&Zr(e)},Se.__=function(e,t){e&&t.__k&&t.__k.__m&&(e.__m=t.__k.__m),no&&no(e,t)},Se.__r=function(e){Xr&&Xr(e),Et=0;var t=(ye=e.__c).__H;t&&(Rn===ye?(t.__h=[],ye.__h=[],t.__.some(function(n){n.__N&&(n.__=n.__N),n.u=n.__N=void 0})):(t.__h.length&&ro(),Et=0)),Rn=ye},Se.diffed=function(e){Qr&&Qr(e);var t=e.__c;t&&t.__H&&(t.__H.__h.length&&(io.push(t)!==1&&Jr===Se.requestAnimationFrame||((Jr=Se.requestAnimationFrame)||ms)(ro)),t.__H.__.some(function(n){n.u&&(n.__H=n.u,n.u=void 0)})),Rn=ye=null},Se.__c=function(e,t){t.some(function(n){try{n.__h.some(Dn),n.__h=n.__h.filter(function(o){return!o.__||so(o)})}catch(o){t.some(function(i){i.__h&&(i.__h=[])}),t=[],Se.__e(o,n.__v)}}),eo&&eo(e,t)},Se.unmount=function(e){to&&to(e);var t,n=e.__c;n&&n.__H&&(n.__H.__.some(function(o){try{Dn(o)}catch(i){t=i}}),n.__H=void 0,t&&Se.__e(t,n.__v))};var oo=typeof requestAnimationFrame=="function";function ms(e){var t,n=function(){clearTimeout(o),oo&&cancelAnimationFrame(t),setTimeout(e)},o=setTimeout(n,35);oo&&(t=requestAnimationFrame(n))}function Dn(e){var t=ye,n=e.__c;typeof n=="function"&&(e.__c=void 0,n()),ye=t}function so(e){var t=ye;e.__c=e.__(),ye=t}function ao(e,t){return!e||e.length!==t.length||t.some(function(n,o){return n!==e[o]})}function lo(e,t){return typeof t=="function"?t(e):t}var Ee=class extends Error{constructor(n,o,i){super(o);this.status=n;this.body=i}},en=class{constructor(t,n){this.baseUrl=t;this.entityId=n;this.lastServerClock=null}serverClock(){return this.lastServerClock}url(t,n){let o=n?"?"+Object.entries(n).filter(([,i])=>i!=null&&i!=="").map(([i,s])=>`${encodeURIComponent(i)}=${encodeURIComponent(String(s))}`).join("&"):"";return`${this.baseUrl}/tasks/api/v1/frontdesk/widget/${this.entityId}${t}${o}`}async request(t,n={},o){var u;let i={accept:"application/json"};n.body!=null&&(i["content-type"]="application/json");let s=await fetch(this.url(t,o),{method:(u=n.method)!=null?u:"GET",headers:i,body:n.body!=null?JSON.stringify(n.body):void 0,signal:n.signal}),c=s.headers.get("date");if(c){let d=Date.parse(c);Number.isNaN(d)||(this.lastServerClock={serverDateMs:d,capturedAtMs:Date.now()})}let f=null;try{f=await s.json()}catch{}if(!s.ok){let d=f&&typeof f=="object"&&"message"in f?String(f.message):`HTTP ${s.status}`;throw new Ee(s.status,d,f)}return f}addAppointmentAddon(t){return this.request("/appointment-addon",{method:"POST",body:t})}cancelAppointment(t){return this.request("/appointment-cancel",{method:"POST",body:t})}getConfig(){return this.request("/config")}getServices(t={}){return this.request("/services",{},{page:t.page,limit:t.limit,search:t.search,categoryId:t.categoryId})}async getStaff(t,n){var i;return{staff:((i=(await this.request("/staff",{},{serviceId:t,serviceIds:n!=null&&n.length?n.join(","):void 0})).staff)!=null?i:[]).map(gs)}}getAvailability(t){var n;return this.request("/availability",{},{serviceId:t.serviceId,serviceIds:(n=t.serviceIds)!=null&&n.length?t.serviceIds.join(","):void 0,staffId:t.staffId,from:t.from,days:t.days})}hold(t){return this.request("/hold",{method:"POST",body:t})}async getAddons(t={}){try{return await this.request("/addons",{},{serviceId:t.serviceId,type:t.type})}catch(n){if(n instanceof Ee&&(n.status===404||n.status===501))return{addons:[],totalCount:0};throw n}}async rebook(t){try{return await this.request("/rebook",{},{token:t})}catch{return{visits:[],source:"none",latencyMs:0}}}async identify(t){try{return await this.request("/identify",{method:"POST",body:t})}catch(n){if(n instanceof Ee&&(n.status===404||n.status===501))return{supported:!1,tier:"new"};throw n}}async offer(t){try{return await this.request(`/offer/${encodeURIComponent(t)}`)}catch(n){if(n instanceof Ee&&(n.status===404||n.status===400||n.status===501))return null;throw n}}async price(t){try{return await this.request("/price",{method:"POST",body:t})}catch(n){if(n instanceof Ee&&(n.status===404||n.status===501))return{supported:!1};throw n}}book(t){return this.request("/book",{method:"POST",body:t})}addCartItem(t){return this.request("/cart/items",{method:"POST",body:t})}getCart(t){return this.request("/cart",{},{cartId:t})}updateCartItem(t,n){return this.request(`/cart/items/${encodeURIComponent(t)}`,{method:"PATCH",body:n})}removeCartItem(t,n){return this.request(`/cart/items/${encodeURIComponent(t)}`,{method:"DELETE"},{cartId:n})}checkoutCart(t){return this.request("/cart/checkout",{method:"POST",body:t})}verifyPromo(t){return this.request("/verify-promo",{method:"POST",body:t})}lead(t){return this.request("/lead",{method:"POST",body:t})}funnel(t){return this.request("/funnel",{method:"POST",body:t})}async cardStatus(t){try{return await this.request("/card-status",{method:"POST",body:t})}catch(n){if(n instanceof Ee&&(n.status===404||n.status===501))return{requirement:"never",required:!1,supported:!1,clientFound:!1,hasCardOnFile:!1};throw n}}collectCard(t){return this.request("/collect-card",{method:"POST",body:t})}async submitCard(t,n){let i=await(await fetch(t,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({card:n})})).json().catch(()=>({}));return{success:!!i.success,error:i.error,depositCharged:i.depositCharged}}};function gs(e){return e.surcharge?e:e.addonOverride?{...e,surcharge:{amountCents:e.addonOverride.amountCents,label:e.addonOverride.label}}:e}var p={color:{primary:"#C800A1",primaryDark:"#A30084",primaryTint:"#FBE6F5",textPrimary:"#1A1A1A",textMuted:"#555555",border:"#E8E4E6",bgLight:"#F7F5F6",bgWhite:"#FFFFFF",error:"#B00020",success:"#1F9D52",successSoft:"#D9F2E0",successBg:"#F1F9F3",successLine:"#D7EDDC"},font:{heading:'Lato, "Avenir Next", "Avenir", system-ui, -apple-system, sans-serif',body:'Lato, "Avenir Next", "Avenir", system-ui, -apple-system, sans-serif',ui:'"Avenir", "Avenir Next", Montserrat, Lato, system-ui, -apple-system, sans-serif'},radius:{input:"6px",card:"6px",pill:"999px",modal:"14px"},space:{xs:"4px",s:"8px",m:"12px",l:"20px",xl:"32px"}};var nn={primary:p.color.primary,secondary:p.color.primaryDark,tertiary:p.color.primaryTint,text:p.color.textPrimary,textMuted:p.color.textMuted,background:p.color.bgWhite,backgroundAlt:p.color.bgLight,onPrimary:p.color.bgWhite,primaryDisabled:"#E3BDD7",primaryRing:"rgba(200,0,161,.12)",inputFill:"#FBFAFB",shimmer:"#EDEAEC"},Ln=e=>`--zsv2-${e.replace(/[A-Z]/g,t=>`-${t.toLowerCase()}`)}`,a=e=>`var(${Ln(e)}, ${nn[e]})`,vs=/^#[0-9a-f]{6}$/i,bs=e=>typeof e=="string"&&vs.test(e),rn=e=>[parseInt(e.slice(1,3),16),parseInt(e.slice(3,5),16),parseInt(e.slice(5,7),16)],hs=e=>`#${e.map(t=>Math.round(Math.min(255,Math.max(0,t))).toString(16).padStart(2,"0")).join("")}`,tn=(e,t,n)=>{let[o,i,s]=rn(e),[c,f,u]=rn(t);return hs([o*n+c*(1-n),i*n+f*(1-n),s*n+u*(1-n)])},co=(e,t)=>tn("#000000",e,t),uo=e=>{let[t,n,o]=rn(e).map(i=>{let s=i/255;return s<=.03928?s/12.92:((s+.055)/1.055)**2.4});return .2126*t+.7152*n+.0722*o},po=(e,t)=>{let[n,o]=[uo(e),uo(t)].sort((i,s)=>s-i);return(n+.05)/(o+.05)},ys=e=>po(e,"#FFFFFF")>=po(e,p.color.textPrimary)?"#FFFFFF":p.color.textPrimary;function on(e){if(!e||typeof e!="object")return null;let t=e,n={};for(let o of["primary","secondary","tertiary","text","textMuted","background","backgroundAlt"])bs(t[o])&&(n[o]=t[o]);return Object.keys(n).length>0?n:null}function xs(e){var s,c;if(!e)return{};let t={...e},{primary:n,background:o,backgroundAlt:i}=e;if(n){t.secondary=(s=e.secondary)!=null?s:co(n,.18),t.tertiary=(c=e.tertiary)!=null?c:tn(n,"#FFFFFF",.1),t.onPrimary=ys(n),t.primaryDisabled=tn(n,"#FFFFFF",.3);let[f,u,d]=rn(n);t.primaryRing=`rgba(${f},${u},${d},.12)`}if(o||i){let f=o!=null?o:nn.background,u=i!=null?i:nn.backgroundAlt;t.inputFill=tn(u,f,.4),t.shimmer=co(u,.04)}return t}function Mn(e,t){let n=xs(t);for(let o of Object.keys(nn)){let i=n[o];i?e.style.setProperty(Ln(o),i):e.style.removeProperty(Ln(o))}}var Bn="zsv2_lead",fo="zsv2_session",Fn="zsv2_rebook_hidden",go="zsv2_business_name";function sn(){var e,t,n,o,i,s;try{let c=localStorage.getItem(Bn);if(!c)return null;let f=JSON.parse(c);return!f||typeof f!="object"?(localStorage.removeItem(Bn),null):{firstName:(e=f.firstName)!=null?e:"",lastName:(t=f.lastName)!=null?t:"",iso:(n=f.iso)!=null?n:"US",dial:(o=f.dial)!=null?o:"+1",phoneNumber:(i=f.phoneNumber)!=null?i:"",email:(s=f.email)!=null?s:"",consent:!!f.consent}}catch{return null}}function vo(e){try{localStorage.setItem(Bn,JSON.stringify({...e,savedAt:Date.now()}))}catch{}}function bo(e){var t;try{let n=JSON.parse((t=localStorage.getItem(Fn))!=null?t:"[]");return Array.isArray(n)&&n.includes(e)}catch{return!1}}function ho(e){var t;try{let n=JSON.parse((t=localStorage.getItem(Fn))!=null?t:"[]"),o=Array.isArray(n)?n.filter(i=>i!==e):[];localStorage.setItem(Fn,JSON.stringify([...o,e]))}catch{}}function yo(e,t){if(t)try{let n=_o();n[e]=t,localStorage.setItem(go,JSON.stringify(n))}catch{}}function xo(e){var t;return(t=_o()[e])!=null?t:null}function _o(){try{let e=localStorage.getItem(go),t=e?JSON.parse(e):{};return t&&typeof t=="object"?t:{}}catch{return{}}}var ko="zsv2_theme";function So(){try{let e=localStorage.getItem(ko),t=e?JSON.parse(e):{};return t&&typeof t=="object"?t:{}}catch{return{}}}function wo(e){return on(So()[e])}function zo(e,t){try{let n=So();t?n[e]=t:delete n[e],localStorage.setItem(ko,JSON.stringify(n))}catch{}}var Un="zsv2_lead_sent",Co=10*60*1e3;function Hn(){try{let e=localStorage.getItem(Un);if(!e)return{};let t=JSON.parse(e);return t&&typeof t=="object"?t:{}}catch{return{}}}function $o(e,t){let n=Hn()[`${e}:${t}`];return typeof n=="number"&&Date.now()-n<Co}function Eo(e,t){try{let n=Hn(),o={};for(let[i,s]of Object.entries(n))typeof s=="number"&&Date.now()-s<Co&&(o[i]=s);o[`${e}:${t}`]=Date.now(),localStorage.setItem(Un,JSON.stringify(o))}catch{}}function To(e,t){try{let n=Hn();delete n[`${e}:${t}`],localStorage.setItem(Un,JSON.stringify(n))}catch{}}var Io="zsv2_offer_dismissed";function Ao(e,t){var n;return`${e}:${t.code}:${(n=t.lastVisitDate)!=null?n:""}`}function Oo(){var e;try{let t=JSON.parse((e=localStorage.getItem(Io))!=null?e:"[]");return Array.isArray(t)?t:[]}catch{return[]}}function Ro(e,t){return Oo().includes(Ao(e,t))}function Do(e,t){try{let n=[...Oo(),Ao(e,t)];localStorage.setItem(Io,JSON.stringify(n))}catch{}}function No(){try{let e=localStorage.getItem(fo);return e||(e=mo(),localStorage.setItem(fo,e)),e}catch{return mo()}}function mo(){return typeof crypto!="undefined"&&typeof crypto.randomUUID=="function"?crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,e=>{let t=Math.random()*16|0;return(e==="x"?t:t&3|8).toString(16)})}function Gn(e,t){return{screen:"identify",sessionId:e,config:null,configLoading:!0,services:[],servicesLoading:!1,servicesComplete:!1,lead:t!=null?t:{firstName:"",lastName:"",iso:"US",dial:"+1",phoneNumber:"",email:"",consent:!1},tier:null,platformClientId:null,selectedService:null,comboServices:[],comboAddonIds:{},launchSearch:null,staff:[],staffLoading:!1,selectedStaff:null,availability:[],availabilityLoading:!1,nextAvailable:null,firstAvailable:null,weekStart:0,selectedDate:null,selectedSlot:null,hold:null,serverClock:null,suggestedAddons:[],price:null,priceLoading:!1,cardStatus:null,cardStatusLoading:!1,cardCollectCompleteUrl:null,cardCollectMessage:null,cardCollecting:!1,promoCode:"",promoError:null,policyConsent:!1,editing:!1,loyalty:!1,offer:null,rebook:{status:"idle",data:null,hasCardOnFile:!1},booking:!1,bookingResult:null,cartId:null,cart:[],cartBusy:!1,error:null,toast:null}}function Po(e,t){var n,o,i,s,c,f,u;switch(t.type){case"GO_TO":return{...e,screen:t.screen,error:null};case"CONFIG_LOADING":return{...e,configLoading:t.loading};case"SET_CONFIG":return{...e,config:t.config,configLoading:!1};case"SERVICES_LOADING":return{...e,servicesLoading:t.loading,servicesComplete:t.loading?!1:e.servicesComplete};case"SET_SERVICES":return{...e,services:t.services,servicesLoading:!1};case"SERVICES_COMPLETE":return{...e,servicesComplete:!0,servicesLoading:!1};case"UPDATE_LEAD":return{...e,lead:{...e.lead,...t.patch}};case"SET_LAUNCH_SEARCH":return{...e,launchSearch:t.search};case"SET_TIER":return{...e,tier:t.tier,platformClientId:t.platformClientId};case"SELECT_SERVICE":return{...e,selectedService:t.service,staff:[],selectedStaff:null,availability:[],nextAvailable:null,firstAvailable:null,selectedDate:null,selectedSlot:null,weekStart:0,hold:null,suggestedAddons:(n=t.service.addons)!=null?n:[],price:null};case"LOYALTY_ENTER":return{...e,screen:"slot",loyalty:!0,tier:t.tier,platformClientId:t.platformClientId,lead:{...e.lead,firstName:t.firstName||e.lead.firstName,phoneNumber:t.phone||e.lead.phoneNumber,iso:t.phoneIso||e.lead.iso,dial:t.phoneDial||e.lead.dial},comboServices:[t.service],comboAddonIds:{},selectedService:t.service,staff:[],selectedStaff:null,availability:[],nextAvailable:null,firstAvailable:null,selectedDate:null,selectedSlot:null,weekStart:0,hold:null,suggestedAddons:(o=t.service.addons)!=null?o:[],price:null,error:null};case"TOGGLE_COMBO_SERVICE":{let d=e.comboServices.some(l=>l.id===t.service.id),v=d?e.comboServices.filter(l=>l.id!==t.service.id):[...e.comboServices,t.service],x={...e.comboAddonIds};return d&&delete x[t.service.id],{...e,comboServices:v,comboAddonIds:x,selectedService:(i=v[0])!=null?i:null,staff:[],selectedStaff:null,availability:[],nextAvailable:null,firstAvailable:null,selectedDate:null,selectedSlot:null,weekStart:0,hold:null,suggestedAddons:(c=(s=v[0])==null?void 0:s.addons)!=null?c:[],price:null}}case"TOGGLE_COMBO_ADDON":{let d=(f=e.comboAddonIds[t.serviceId])!=null?f:[],v=d.includes(t.addonId)?d.filter(l=>l!==t.addonId):[...d,t.addonId],x={...e.comboAddonIds};return v.length?x[t.serviceId]=v:delete x[t.serviceId],{...e,comboAddonIds:x}}case"STAFF_LOADING":return{...e,staffLoading:t.loading};case"SET_STAFF":return{...e,staff:t.staff,staffLoading:!1};case"SELECT_STAFF":return{...e,selectedStaff:t.staff,availability:[],nextAvailable:null,firstAvailable:null,selectedDate:null,selectedSlot:null,weekStart:0,hold:null};case"AVAIL_LOADING":return{...e,availabilityLoading:t.loading};case"SET_AVAILABILITY":return{...e,availability:t.days,nextAvailable:t.nextAvailable,firstAvailable:t.nextAvailable==null?e.firstAvailable:e.firstAvailable==null||t.nextAvailable.date<e.firstAvailable.date?t.nextAvailable:e.firstAvailable,selectedDate:t.selectedDate,weekStart:t.weekStart,availabilityLoading:!1};case"CLEAR_FIRST_AVAILABLE":return{...e,firstAvailable:null};case"SET_WEEK_START":return{...e,weekStart:t.weekStart};case"SELECT_DATE":return{...e,selectedDate:t.date,selectedSlot:null};case"SELECT_SLOT":return{...e,selectedSlot:t.slot};case"SET_HOLD":return{...e,hold:t.hold,serverClock:t.serverClock};case"CLEAR_HOLD":return{...e,hold:null};case"PRICE_LOADING":return{...e,priceLoading:t.loading};case"SET_PRICE":return{...e,price:t.price,priceLoading:!1};case"CARD_STATUS_LOADING":return{...e,cardStatusLoading:t.loading};case"SET_CARD_STATUS":return{...e,cardStatus:t.status,cardStatusLoading:!1};case"CARD_COLLECTING":return{...e,cardCollecting:t.collecting};case"SET_CARD_COLLECT":return{...e,cardCollectCompleteUrl:t.completeUrl,cardCollectMessage:t.message};case"SET_OFFER":return{...e,offer:t.offer};case"SET_PROMO":return{...e,promoCode:t.promoCode,promoError:null};case"SET_PROMO_ERROR":return{...e,promoError:t.err};case"SET_POLICY":return{...e,policyConsent:t.consent};case"SET_EDITING":return{...e,editing:t.editing};case"BOOKING":return{...e,booking:t.booking};case"BOOKED":return{...e,booking:!1,bookingResult:{appointmentId:t.appointmentId,alreadyBooked:t.alreadyBooked},screen:"success"};case"REBOOKED":return{...e,comboServices:[t.service],comboAddonIds:t.addonIds.length?{[t.service.id]:t.addonIds}:{},selectedService:t.service,selectedStaff:t.staff,selectedDate:t.date,selectedSlot:t.slot,price:null,booking:!1,bookingResult:{appointmentId:t.appointmentId,alreadyBooked:t.alreadyBooked,rebook:!0},screen:"success"};case"REBOOK_RETRY":return{...e,comboServices:[],comboAddonIds:{},selectedService:null,selectedSlot:null,bookingResult:null,screen:"service"};case"SET_REBOOK":return{...e,rebook:{status:"ready",data:t.data,hasCardOnFile:t.hasCardOnFile}};case"SET_ERROR":return{...e,error:t.error};case"SET_TOAST":return{...e,toast:t.toast};case"SET_CART":return{...e,cartId:t.cart.cartId,cart:(u=t.cart.items)!=null?u:[],cartBusy:!1};case"CART_BUSY":return{...e,cartBusy:t.busy};case"NEW_ITEM":return{...e,selectedService:null,staff:[],selectedStaff:null,availability:[],nextAvailable:null,firstAvailable:null,selectedDate:null,selectedSlot:null,weekStart:0,hold:null,suggestedAddons:[],price:null,error:null};case"RESET":return Gn(e.sessionId,e.lead);default:return e}}var gt=[{iso:"US",name:"United States",dial:"+1",flag:"\u{1F1FA}\u{1F1F8}"},{iso:"CA",name:"Canada",dial:"+1",flag:"\u{1F1E8}\u{1F1E6}"},{iso:"GB",name:"United Kingdom",dial:"+44",flag:"\u{1F1EC}\u{1F1E7}"},{iso:"AU",name:"Australia",dial:"+61",flag:"\u{1F1E6}\u{1F1FA}"},{iso:"IN",name:"India",dial:"+91",flag:"\u{1F1EE}\u{1F1F3}"},{iso:"DE",name:"Germany",dial:"+49",flag:"\u{1F1E9}\u{1F1EA}"},{iso:"FR",name:"France",dial:"+33",flag:"\u{1F1EB}\u{1F1F7}"},{iso:"ES",name:"Spain",dial:"+34",flag:"\u{1F1EA}\u{1F1F8}"},{iso:"IT",name:"Italy",dial:"+39",flag:"\u{1F1EE}\u{1F1F9}"},{iso:"MX",name:"Mexico",dial:"+52",flag:"\u{1F1F2}\u{1F1FD}"},{iso:"BR",name:"Brazil",dial:"+55",flag:"\u{1F1E7}\u{1F1F7}"},{iso:"JP",name:"Japan",dial:"+81",flag:"\u{1F1EF}\u{1F1F5}"},{iso:"CN",name:"China",dial:"+86",flag:"\u{1F1E8}\u{1F1F3}"},{iso:"AE",name:"United Arab Emirates",dial:"+971",flag:"\u{1F1E6}\u{1F1EA}"},{iso:"SG",name:"Singapore",dial:"+65",flag:"\u{1F1F8}\u{1F1EC}"},{iso:"NL",name:"Netherlands",dial:"+31",flag:"\u{1F1F3}\u{1F1F1}"},{iso:"SE",name:"Sweden",dial:"+46",flag:"\u{1F1F8}\u{1F1EA}"},{iso:"ZA",name:"South Africa",dial:"+27",flag:"\u{1F1FF}\u{1F1E6}"}];function an(e){var t;return(t=gt.find(n=>n.iso===e))!=null?t:gt[0]}function Lo(e){let t=(e!=null?e:"").trim();if(t.startsWith("+"))return[...gt].sort((n,o)=>o.dial.length-n.dial.length).find(n=>t.startsWith(n.dial))}var _s=0,Pa=Array.isArray;function r(e,t,n,o,i,s){t||(t={});var c,f,u=t;if("ref"in u)for(f in u={},t)f=="ref"?c=t[f]:u[f]=t[f];var d={type:e,props:u,key:n,ref:c,__k:null,__:null,__b:0,__e:null,__c:null,constructor:void 0,__v:--_s,__i:-1,__u:0,__source:i,__self:s};if(typeof e=="function"&&(c=e.defaultProps))for(f in c)u[f]===void 0&&(u[f]=c[f]);return se.vnode&&se.vnode(d),d}function Mo({open:e,title:t,onBack:n,onClose:o,footer:i,children:s}){return G(()=>{if(!e)return;let c=f=>{f.key==="Escape"&&o()};return document.addEventListener("keydown",c),()=>document.removeEventListener("keydown",c)},[e,o]),r("div",{class:`zsv2-modal-root ${e?"open":""}`,"data-zsv2-modal":!0,"aria-hidden":!e,role:"dialog","aria-modal":"true","aria-label":t,children:[r("div",{class:"zsv2-overlay",onClick:o}),r("div",{class:"zsv2-panel",children:[r("div",{class:"zsv2-head",children:[n&&r("button",{type:"button",class:"zsv2-back",onClick:n,"aria-label":"Back",children:"\u2039"}),r("h1",{children:t}),r("button",{type:"button",class:"zsv2-close",onClick:o,"aria-label":"Close",children:"\u2715"})]}),r("div",{class:"zsv2-body",children:s}),i&&r("div",{class:"zsv2-foot",children:i})]})]})}function Bo(e){var t;try{let n=window.mixpanel;return!n||typeof n.get_property!="function"?"":String((t=n.get_property(e))!=null?t:"").trim()}catch{return""}}function ks(){try{return document.referrer?new URL(document.referrer).hostname:""}catch{return""}}function Ss(e){try{let t=n=>n.toLowerCase().replace(/^www\./,"");return t(e)===t(window.location.hostname)}catch{return!1}}function ws(){return[Bo("$initial_referring_domain"),Bo("$referring_domain"),ks()].find(n=>n&&!Ss(n))||"$direct"}function Vn(e){var t;try{return((t=new URLSearchParams(window.location.search).get(e))!=null?t:"").trim()}catch{return""}}function zs(){try{return window.location.href}catch{return""}}function Wn(){let e={referrer:ws(),pageUrl:zs()},t=Vn("utm_source"),n=Vn("utm_medium"),o=Vn("utm_campaign");return t&&(e.utmSource=t),n&&(e.utmMedium=n),o&&(e.utmCampaign=o),e}var Fo=null,qn,Uo=!1,Ho="booking_widget",jn=0,Go=null;function rt(e){Go=e}function Vo(){return Go}function Wo(e,t,n,o="booking_widget"){Fo=e,Ho=o,qn=t,Uo=n}function qo(){jn=Date.now()}function jo(){let e=new URLSearchParams(window.location.search),t={location_entity_id:Fo,form_type:"zoca_embed",source_section:Ho,page_name:document.title,business_name:document.location.hostname,$current_url:window.location.href,$referrer:document.referrer};qn&&(t.website_id=qn),Uo&&(t.is_loyalty=!0);let n=e.get("utm_source"),o=e.get("utm_medium"),i=e.get("utm_campaign");return n&&(t.utm_source=n),o&&(t.utm_medium=o),i&&(t.utm_campaign=i),t}function It(){return new Date(jn||Date.now()).toISOString()}function At(){return Math.round((Date.now()-(jn||Date.now()))/1e3)}var Cs=["submission_payload","phone","phone_number","email","name","first_name","last_name","client_name","customer_name","lead_name","lead_phone","lead_email"];function $s(e){return e.startsWith("$")}function Ko(e){let t={};for(let[n,o]of Object.entries(e))Cs.includes(n)||$s(n)||o!=null&&(t[n]=o);return typeof e.$current_url=="string"&&(t.page_url=e.$current_url),typeof e.$referrer=="string"&&e.$referrer&&(t.page_referrer=e.$referrer),t}var Ts="033cd4840ca1b80b65591a9a8f102b66",Is="https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js";function As(){(function(e,t){if(t.__SV)return;let n,o,i,s;window.mixpanel=t,t._i=[],t.init=function(c,f,u){function d(x,l){let m=l.split(".");m.length==2&&(x=x[m[0]],l=m[1]),x[l]=function(){x.push([l].concat(Array.prototype.slice.call(arguments,0)))}}let v=t;for(typeof u!="undefined"?v=t[u]=[]:u="mixpanel",v.people=v.people||[],v.toString=function(x){let l="mixpanel";return u!=="mixpanel"&&(l+="."+u),x||(l+=" (stub)"),l},v.people.toString=function(){return v.toString(1)+".people (stub)"},i="disable time_event track track_pageview track_links track_forms track_with_groups add_group set_group remove_group register register_once alias unregister identify name_tag set_config reset opt_in_tracking opt_out_tracking has_opted_in_tracking has_opted_out_tracking clear_opt_in_out_tracking start_batch_senders people.set people.set_once people.unset people.increment people.append people.union people.track_charge people.clear_charges people.delete_user people.remove".split(" "),s=0;s<i.length;s++)d(v,i[s]);t._i.push([c,f,u])},t.__SV=1.2,n=e.createElement("script"),n.type="text/javascript",n.async=!0,n.src=Is,o=e.getElementsByTagName("script")[0],o.parentNode.insertBefore(n,o)})(document,window.mixpanel||[])}function Yo(){try{As(),window.mixpanel.init(Ts,{track_pageview:!1,persistence:"localStorage"})}catch{}}function Jo(e,t){try{let n=window.mixpanel;if(!n||typeof n.track!="function")return;n.track(e,t)}catch{}}var ot=e=>({name:e,standard:!0}),Xo={"page-view":{ga4:null},"page-exit":{ga4:null},"leadform-view":{ga4:"view_form",meta:ot("ViewContent")},"leadform-submit":{ga4:"generate_lead",meta:ot("Lead")},"scheduler-service-view":{ga4:"view_item_list",meta:ot("ViewContent")},"scheduler-service-select":{ga4:"add_to_cart",meta:ot("AddToCart")},"scheduler-service-search":{ga4:"search",meta:ot("Search")},"scheduler-book-submit":{ga4:"begin_checkout",meta:ot("InitiateCheckout")},"scheduler-book-success":{ga4:"purchase",meta:ot("Schedule")}};function Rs(e){let t=e.replace(/[^A-Za-z0-9_]/g,"_").replace(/_{2,}/g,"_");return/^[A-Za-z]/.test(t)||(t=`e_${t}`),t.slice(0,40)}function Qo(e){var n;let t=Xo[e];return t&&"ga4"in t?(n=t.ga4)!=null?n:null:Rs(e)}function ei(e){var t,n;return(n=(t=Xo[e])==null?void 0:t.meta)!=null?n:null}var ti="USD",it=e=>typeof e=="number"&&Number.isFinite(e)?e:void 0,Ye=e=>typeof e=="string"&&e?e:void 0;function Ds(e){var c;let t=Ye(e.service_id),n=Ye(e.service_name);if(!t&&!n)return null;let o={quantity:1};t&&(o.item_id=t),n&&(o.item_name=n);let i=Ye(e.category_name);i&&(o.item_category=i);let s=(c=it(e.service_price))!=null?c:it(e.price);return s!=null&&(o.price=s),o}function Ns(e,t){var o,i;let n=(o=it(t.price))!=null?o:it(t.service_price);n!=null&&(e.value=n,e.currency=(i=Ye(t.currency))!=null?i:ti)}function Kn(e,t){Ns(e,t);let n=Ds(t);n&&(e.items=[n])}var Yn={purchase:(e,t)=>{let n=Ye(t.booking_id);n&&(e.transaction_id=n),Kn(e,t)},add_to_cart:Kn,begin_checkout:Kn,view_item_list:e=>{e.item_list_name="scheduler_services"},search:(e,t)=>{let n=it(t.query_length);n!=null&&(e.search_term_length=n)}};function ni(e,t){var o;let n={...t};return(o=Yn[e])==null||o.call(Yn,n,t),n}var Ps=25,Zo=100;function ri(e){let t={},n=0;for(let[o,i]of Object.entries(e)){if(n>=Ps)break;let s=o.replace(/[^A-Za-z0-9_]/g,"_").slice(0,40);s&&(t[s]=typeof i=="string"&&i.length>Zo?i.slice(0,Zo):i,n++)}return t}function oi(e){var c,f;let t={...e},n=(c=it(e.price))!=null?c:it(e.service_price);n!=null&&(t.value=n,t.currency=(f=Ye(e.currency))!=null?f:ti);let o=Ye(e.service_name);o&&(t.content_name=o);let i=Ye(e.category_name);i&&(t.content_category=i);let s=Ye(e.service_id);return s&&(t.content_ids=[s],t.content_type="product"),t}var Ls="https://www.googletagmanager.com/gtag/js?id=",st=!1;function Jn(){return typeof window.gtag=="function"}function Ms(e){let t=document.createElement("script");t.async=!0,t.src=`${Ls}${encodeURIComponent(e)}`;let n=document.getElementsByTagName("script")[0];n!=null&&n.parentNode?n.parentNode.insertBefore(t,n):document.head.appendChild(t),window.dataLayer=window.dataLayer||[],window.gtag=function(){var i;(i=window.dataLayer)==null||i.push(arguments)},window.gtag("js",new Date)}function ii(e,t=!0){var n;try{if(!t)return st=!1,st;e&&(Jn()||Ms(e),(n=window.gtag)==null||n.call(window,"config",e,{send_page_view:!1})),st=Jn()}catch{st=!1}return st}function si(e,t){try{if(!st||typeof window.gtag!="function")return;let n=Qo(e);if(!n)return;window.gtag("event",n,ri(ni(n,t)))}catch{}}var Fs="https://connect.facebook.net/en_US/fbevents.js",Ot=!1;function Zn(){return typeof window.fbq=="function"}function Us(){(function(e,t){if(e.fbq)return;let n=e.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};e._fbq||(e._fbq=n),n.push=n,n.loaded=!0,n.version="2.0",n.queue=[];let o=t.createElement("script");o.async=!0,o.src=Fs;let i=t.getElementsByTagName("script")[0];i!=null&&i.parentNode?i.parentNode.insertBefore(o,i):t.head.appendChild(o)})(window,document)}function ai(e,t=!1){var n;try{e?(Zn()||Us(),(n=window.fbq)==null||n.call(window,"init",e),Ot=Zn()):Ot=t&&Zn()}catch{Ot=!1}return Ot}function li(e,t){try{if(!Ot||typeof window.fbq!="function")return;let n=ei(e);if(!n)return;window.fbq(n.standard?"track":"trackCustom",n.name,oi(t))}catch{}}var ci=!1;function ln(e){Wo(e.entityId,e.websiteId,!!e.isLoyalty,e.sourceSection),!ci&&(ci=!0,qo(),Yo(),ii(e.gaMeasurementId,e.googleEnabled!==!1),ai(e.metaPixelId,e.metaUsePagePixel))}function $(e,t){try{let n=Vo(),o={...jo(),...e.startsWith("scheduler-")&&n!==null?{has_card_on_file:n}:{},...t};Jo(e,o);let i=Ko(o);si(e,i),li(e,i)}catch{}}function vt(e){let t=e.match(/(\d+):(\d+)\s*(AM|PM)/i);if(!t)return"morning";let n=parseInt(t[1],10)%12;return/pm/i.test(t[3])&&(n+=12),n<12?"morning":n<17?"afternoon":"evening"}var Gs=2e3;function di({offer:e,onDismiss:t}){let[n,o]=E(!1);G(()=>{if(!n)return;let s=setTimeout(()=>o(!1),Gs);return()=>clearTimeout(s)},[n]);let i=async()=>{try{await navigator.clipboard.writeText(e.code),o(!0),$("scheduler-offer-code-copy",{offer_code:e.code})}catch{}};return r("div",{class:"zsv2-offer-banner",role:"note",children:[r("div",{class:"zsv2-offer-banner-title",children:e.title}),r("button",{type:"button",class:"zsv2-offer-banner-close",onClick:t,"aria-label":"Dismiss offer",children:"\u2715"}),e.text&&r("p",{class:"zsv2-offer-banner-text",children:e.text}),r("div",{class:"zsv2-offer-banner-code",children:[r("span",{class:"code","aria-label":`Promo code ${e.code}`,children:e.code}),r("button",{type:"button",onClick:i,"aria-label":n?"Code copied":"Copy code",title:n?"Copied":"Copy code",children:r("svg",{width:"16",height:"16",viewBox:"0 0 24 24",fill:"none",stroke:"currentColor","stroke-width":"2","stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":"true",children:n?r("path",{d:"M20 6 9 17l-5-5"}):r(Y,{children:[r("rect",{x:"9",y:"9",width:"13",height:"13",rx:"2"}),r("path",{d:"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"})]})})})]})]})}function qe({count:e=3,height:t=60}){return r("div",{children:Array.from({length:e}).map((n,o)=>r("div",{class:"zsv2-skeleton",style:{height:`${t}px`}},o))})}function cn({flex:e}){return r("div",{class:"zsv2-field",style:e?{flex:e}:void 0,children:r("div",{class:"zsv2-skeleton",style:{height:"48px",marginBottom:0}})})}function ui(){return r("div",{role:"status","aria-live":"polite","aria-label":"Loading booking form",children:[r("div",{class:"zsv2-row",children:[r(cn,{flex:1}),r(cn,{flex:1})]}),r(cn,{}),r(cn,{}),r("div",{class:"zsv2-skel-consent",style:{display:"flex",gap:"12px",alignItems:"flex-start",margin:"8px 0"},children:[r("div",{class:"zsv2-skeleton",style:{height:"20px",width:"20px",flex:"0 0 20px",borderRadius:"4px",marginBottom:0}}),r("div",{style:{flex:1,minWidth:0},children:["94%","88%","57%"].map((e,t)=>r("div",{class:"zsv2-skeleton",style:{height:"13px",width:e,marginBottom:t===2?0:"11px",borderRadius:"4px"}},e))})]}),r("div",{class:"zsv2-skeleton",style:{height:"50px",marginTop:"20px",marginBottom:0}}),r("div",{class:"zsv2-skeleton",style:{height:"19px",width:"54%",margin:"10px auto 0",borderRadius:"4px"}})]})}function pi({iso:e,onSelect:t}){let[n,o]=E(!1),[i,s]=E(""),c=oe(null),f=an(e),u=ue(()=>{let d=i.trim().toLowerCase();return d?gt.filter(v=>v.name.toLowerCase().includes(d)||v.dial.includes(d)||v.iso.toLowerCase().includes(d)):gt},[i]);return G(()=>{if(!n)return;let d=v=>{var m,_;if(!c.current)return;let x=(_=(m=v.composedPath)==null?void 0:m.call(v))!=null?_:[];(x.length?x.includes(c.current):c.current.contains(v.target))||o(!1)};return document.addEventListener("mousedown",d),()=>document.removeEventListener("mousedown",d)},[n]),r("div",{class:"zsv2-cc-wrap",ref:c,children:[r("button",{type:"button",class:"zsv2-cc",onClick:()=>o(d=>!d),"aria-haspopup":"listbox","aria-expanded":n,children:[r("span",{class:"zsv2-cc-flag",children:f.flag}),r("span",{class:"zsv2-cc-dial",children:f.dial}),r("span",{class:"zsv2-cc-chev",children:"\u25BE"})]}),n&&r("div",{class:"zsv2-cc-list",role:"listbox",children:[r("input",{class:"zsv2-cc-search",placeholder:"Search country\u2026",autofocus:!0,value:i,onInput:d=>s(d.target.value)}),u.map(d=>r("div",{class:"zsv2-cc-item",role:"option","aria-selected":d.iso===e,onClick:()=>{t(d),o(!1),s("")},children:[r("span",{class:"flag",children:d.flag}),r("span",{class:"name",children:d.name}),r("span",{class:"dial",children:d.dial})]},d.iso)),u.length===0&&r("div",{class:"zsv2-cc-item",style:{opacity:.6},children:"No matches"})]})]})}function mi({iso:e,dial:t,value:n,error:o,onChange:i,onValidChange:s}){return G(()=>{s&&s(Ws(n,e))},[n,e,s]),r(Y,{children:[r("div",{class:"zsv2-phone-row",children:[r(pi,{iso:e,onSelect:u=>{i({iso:u.iso,dial:u.dial,phoneNumber:fi(n,u.iso)})}}),r("input",{type:"tel",class:`zsv2-input zsv2-phone-input ${o?"err":""}`,placeholder:e==="US"||e==="CA"?"(555) 555-5555":"Phone number",value:n,onInput:u=>{let d=u.target.value,v=fi(d,e);i({phoneNumber:v})},inputMode:"tel",enterkeyhint:"next","aria-label":"Phone number","aria-invalid":!!o})]}),o&&r("div",{class:"zsv2-err show",children:o})]})}function fi(e,t){let n=e.replace(/\D/g,"").slice(0,t==="US"||t==="CA"?10:15);return t==="US"||t==="CA"?Vs(n):n.replace(/(\d{3})(?=\d)/g,"$1 ").trim()}function Vs(e){return e.length===0?"":e.length<=3?`(${e}`:e.length<=6?`(${e.slice(0,3)}) ${e.slice(3)}`:`(${e.slice(0,3)}) ${e.slice(3,6)}-${e.slice(6,10)}`}function Ws(e,t){let n=e.replace(/\D/g,"");return n?t==="US"||t==="CA"?n.length===10:n.length>=7&&n.length<=15:!1}function Pe(e,t){let n=e.replace(/\D/g,""),o=an(t),i=o.dial.replace(/\D/g,"");return n?n.startsWith(i)?`+${n}`:`${o.dial}${n}`:""}function je(e){var n,o;let t=(o=(n=e==null?void 0:e.price)==null?void 0:n.metadata)==null?void 0:o.currency;return t==="USD"||!t?"$":t==="EUR"?"\u20AC":t==="GBP"?"\xA3":t==="INR"?"\u20B9":t+" "}function Be(e,t){return`${t}${(e/100).toFixed(2)}`}var gi=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],qs=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],js=["January","February","March","April","May","June","July","August","September","October","November","December"];function at(e){let[t,n,o]=e.split("-").map(Number);return new Date(Date.UTC(t,n-1,o))}function Dt(){let e=new Date;return`${e.getFullYear()}-${dn(e.getMonth()+1)}-${dn(e.getDate())}`}function Fe(e){let t=at(e);return`${gi[t.getUTCDay()]}, ${qs[t.getUTCMonth()]} ${t.getUTCDate()}`}function bt(e){return js[at(e).getUTCMonth()]}function ht(e){return gi[at(e).getUTCDay()]}function vi(e){return at(e).getUTCDate()}function Ie(e,t){let n=at(e);return n.setUTCDate(n.getUTCDate()+t),`${n.getUTCFullYear()}-${dn(n.getUTCMonth()+1)}-${dn(n.getUTCDate())}`}function lt(e,t){return Math.round((at(t).getTime()-at(e).getTime())/864e5)}function dn(e){return String(e).padStart(2,"0")}function un(e){let t=[],n=[],o=[];for(let s of e){let{h:c}=Ks(s.time);c<12?t.push(s):c<17?n.push(s):o.push(s)}let i=[];return t.length&&i.push({label:"Morning",slots:t}),n.length&&i.push({label:"Afternoon",slots:n}),o.length&&i.push({label:"Evening",slots:o}),i}function Ks(e){let t=/(\d{1,2}):(\d{2})\s*(AM|PM)/i.exec(e||"");if(!t)return{h:0,min:0};let n=parseInt(t[1],10)%12;return/PM/i.test(t[3])&&(n+=12),{h:n,min:parseInt(t[2],10)}}function yt(e,t){var o,i,s,c;let n=(o=e==null?void 0:e.tiers)==null?void 0:o.intro;return t==="new"&&n!=null?n:(c=(s=(i=e==null?void 0:e.tiers)==null?void 0:i.standard)!=null?s:e==null?void 0:e.fromCents)!=null?c:void 0}function bi(e){var i,s,c;let t=(s=(i=e==null?void 0:e.tiers)==null?void 0:i.standard)!=null?s:e==null?void 0:e.fromCents,n=(c=e==null?void 0:e.tiers)==null?void 0:c.member;if(t==null||n==null)return;let o=t-n;return o>0?o:void 0}function Rt(e){return[e.firstName,e.lastName].filter(Boolean).join(" ")||e.title||"Provider"}function Nt(e){return et(e).split(" ")[0]||Rt(e)}function et(e){return e?Rt(e).replace(/\s*\([^)]*\)/g," ").replace(/\s+/g," ").trim()||Rt(e):"First Available"}function hi(e){var n,o,i;let t=[];if(e.tier==="new"&&t.push("New client"),(n=e.price)!=null&&n.supported&&e.price.finalCents!=null&&t.push(`Preview: $${(e.price.finalCents/100).toFixed(2)}`),(o=e.staff)!=null&&o.surcharge&&t.push(`${(i=e.staff.surcharge.label)!=null?i:"Upgrade"}: +$${(e.staff.surcharge.amountCents/100).toFixed(2)}`),e.addons&&e.addons.length){let s=e.addons.map(c=>`${c.name} +$${(c.priceCents/100).toFixed(2)}`).join(", ");t.push(`Add-ons: ${s}`)}return e.promo&&t.push(`Promo: ${e.promo}`),t.length?t.join("; "):void 0}var ct="Sorry \u2014 we couldn't complete your booking right now. The business will follow up to finish it.",Pt="Online booking is currently turned off for this business. Please contact them directly to book.";function Xn(e){return e?/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e):!0}function tt(e){if(!e)return null;let t=e.replace(/<[^>]*>/g," ").replace(/&nbsp;/g," ").replace(/&(?:rsquo|#8217|#x2019);/gi,"\u2019").replace(/&(?:lsquo|#8216);/gi,"\u2018").replace(/&(?:rdquo|#8221);/gi,"\u201D").replace(/&(?:ldquo|#8220);/gi,"\u201C").replace(/&(?:mdash|#8212);/gi,"\u2014").replace(/&(?:ndash|#8211);/gi,"\u2013").replace(/&(?:hellip|#8230);/gi,"\u2026").replace(/&#(\d+);/g,(n,o)=>{let i=Number(o);return!Number.isInteger(i)||i>1114111||i>=55296&&i<=57343?"":String.fromCodePoint(i)}).replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#x27;|&apos;/gi,"'").replace(/&amp;/g,"&").replace(/\s+/g," ").trim();return t.length?t:null}function pn(e,t){if(e.key!=="Enter")return;let n=e.target;if(!n||n.tagName!=="INPUT"||n.type==="checkbox"||n.closest(".zsv2-cc-list"))return;e.preventDefault();let o=n.closest(".zsv2-body");if(!o){t==null||t();return}let i=Array.from(o.querySelectorAll('input:not([type="checkbox"]):not([disabled])')).filter(f=>f.offsetParent!==null&&!f.closest(".zsv2-cc-list")),s=i.indexOf(n),c=s>=0?i[s+1]:void 0;c?c.focus():(n.blur(),t==null||t())}function fn(e,t){let n=s=>{let c=s.match(/(\d+):(\d+)\s*(AM|PM)/i);if(!c)return;let f=+c[1]%12;return/pm/i.test(c[3])&&(f+=12),f*60+ +c[2]},o=n(e),i=n(t);if(!(o==null||i==null))return i-o}var Ys="Book Now",yi=1500;function xi({state:e,dispatch:t,api:n,title:o}){var w;let[i,s]=E(!1),[c,f]=E({}),[u,d]=E(!1),[v,x]=E(null),{lead:l}=e,m=((w=e.config)==null?void 0:w.businessName)||xo(n.entityId);G(()=>{let b=sn();if(!b)return;let g={};!l.firstName&&b.firstName&&(g.firstName=b.firstName),!l.lastName&&b.lastName&&(g.lastName=b.lastName),!l.phoneNumber&&b.phoneNumber&&(g.phoneNumber=b.phoneNumber,g.iso=b.iso,g.dial=b.dial),!l.email&&b.email&&(g.email=b.email),!l.consent&&b.consent&&(g.consent=b.consent),Object.keys(g).length&&t({type:"UPDATE_LEAD",patch:g})},[]);let _=b=>{t({type:"UPDATE_LEAD",patch:b}),vo({...l,...b})},z=async()=>{var g,h,S,q,D,ae;let b={};if(l.firstName.trim()||(b.first="Required"),i||(b.phone="Please enter a valid phone number"),l.email&&!Xn(l.email)&&(b.email="Invalid email"),f(b),!Object.keys(b).length){d(!0),x(null);try{let F=Pe(l.phoneNumber,l.iso);$("leadform-submit",{form_step:"submission",button_text:Ys,submission_payload:JSON.stringify({firstName:l.firstName.trim(),lastName:l.lastName.trim(),phone:F,email:l.email||void 0,consent:l.consent})}),$o(n.entityId,F)||(Eo(n.entityId,F),n.lead({phone:F,firstName:l.firstName.trim(),lastName:l.lastName.trim()||void 0,countryCode:l.dial,email:l.email||void 0,...Wn(),consent:l.consent}).then(O=>{var Q;let T=(Q=O==null?void 0:O.enquiryId)!=null?Q:O==null?void 0:O.id;$("leadform-submit-success",T?{enquiry_id:T}:{})}).catch(O=>{To(n.entityId,F),$("leadform-submit-failure",{error_type:(O==null?void 0:O.message)||"unknown"})}));let J=await n.identify({phone:F,email:l.email||void 0});t({type:"SET_TIER",tier:(g=J.tier)!=null?g:"new",platformClientId:(h=J.platformClientId)!=null?h:null});let P=n.cardStatus({phone:F,email:l.email||void 0,platformClientId:(S=J.platformClientId)!=null?S:void 0,tier:(q=J.tier)!=null?q:"new"}).then(O=>(rt(!!O.hasCardOnFile),!!O.hasCardOnFile)).catch(()=>!1),X=J.rebookToken;if(X){let O=new Promise(Q=>setTimeout(()=>Q(null),yi)),T=await Promise.race([Promise.all([n.rebook(X),P]),O]);t({type:"SET_REBOOK",data:(D=T==null?void 0:T[0])!=null?D:{visits:[],source:"none",latencyMs:yi},hasCardOnFile:(ae=T==null?void 0:T[1])!=null?ae:!1})}t({type:"GO_TO",screen:"service"})}catch(F){x(F.message||"Something went wrong. Please try again.")}finally{d(!1)}}};return r("div",{onKeyDown:b=>pn(b,z),children:[v&&r("div",{class:"zsv2-error-banner",children:v}),r("div",{class:"zsv2-row",children:[r("div",{class:"zsv2-field",style:{flex:1},children:[r("input",{class:`zsv2-input ${c.first?"err":""}`,value:l.firstName,placeholder:"First name *",onInput:b=>_({firstName:b.target.value}),onFocus:()=>$("leadform-input-enter",{field_name:"firstName",field_type:"text",field_position:1,field_entry_time:new Date().toISOString()}),onBlur:()=>$("leadform-input-exit",{field_name:"firstName",field_type:"text",field_position:1,field_value:l.firstName.trim()?"filled":"empty",validation_status:l.firstName.trim()?"valid":"empty"}),autoComplete:"given-name",enterkeyhint:"next"}),c.first&&r("div",{class:"zsv2-err show",children:c.first})]}),r("div",{class:"zsv2-field",style:{flex:1},children:r("input",{class:"zsv2-input",value:l.lastName,placeholder:"Last name",onInput:b=>_({lastName:b.target.value}),onFocus:()=>$("leadform-input-enter",{field_name:"lastName",field_type:"text",field_position:2,field_entry_time:new Date().toISOString()}),onBlur:()=>$("leadform-input-exit",{field_name:"lastName",field_type:"text",field_position:2,field_value:l.lastName.trim()?"filled":"empty",validation_status:l.lastName.trim()?"valid":"empty"}),autoComplete:"family-name",enterkeyhint:"next"})})]}),r("div",{class:"zsv2-field",onFocusCapture:()=>$("leadform-input-enter",{field_name:"phoneNumber",field_type:"tel",field_position:3,field_entry_time:new Date().toISOString()}),onBlurCapture:()=>$("leadform-input-exit",{field_name:"phoneNumber",field_type:"tel",field_position:3,field_value:l.phoneNumber.trim()?"filled":"empty",validation_status:l.phoneNumber.trim()?i?"valid":"invalid":"empty"}),children:r(mi,{iso:l.iso,dial:l.dial,value:l.phoneNumber,error:c.phone,onChange:b=>_(b),onValidChange:s})}),r("div",{class:"zsv2-field",children:[r("input",{class:`zsv2-input ${c.email?"err":""}`,type:"email",value:l.email,onInput:b=>_({email:b.target.value}),onFocus:()=>$("leadform-input-enter",{field_name:"email",field_type:"email",field_position:4,field_entry_time:new Date().toISOString()}),onBlur:()=>$("leadform-input-exit",{field_name:"email",field_type:"email",field_position:4,field_value:l.email.trim()?"filled":"empty",validation_status:l.email.trim()?Xn(l.email)?"valid":"invalid":"empty"}),autoComplete:"email",placeholder:"Email",enterkeyhint:"go"}),c.email&&r("div",{class:"zsv2-err show",children:c.email})]}),r("label",{class:"zsv2-check",children:[r("input",{type:"checkbox",checked:l.consent,onChange:b=>{let g=b.target.checked;_({consent:g}),$("leadform-consent-toggle",{consent_type:"sms_marketing",consent_enabled:g})}}),r("span",{children:["Text me offers and updates",m?` from ${m}`:"",". Message and data rates may apply. Message frequency varies. Reply STOP to opt out. Consent is not required to purchase."]})]}),r("button",{type:"button",class:"zsv2-btn",style:{marginTop:"20px"},onClick:z,disabled:u,children:u?r("span",{class:"zsv2-spinner"}):"Book Now"}),r("p",{class:"zsv2-secure",children:"\u{1F512} Your data is secure with us"})]})}function He({message:e}){return e?r("div",{class:"zsv2-error-banner",role:"alert",children:e}):null}function mn({monthLabel:e,loading:t,stripDates:n,isUnavailable:o,selectedDate:i,onPickDate:s,canPrev:c,canNext:f,onPrev:u,onNext:d,groups:v,onPickSlot:x,activeSlotTime:l,busySlotTime:m,note:_,children:z}){return r(Y,{children:[r("div",{class:"zsv2-nav",children:[r("div",{class:"zsv2-mon",children:[e,t&&r("span",{class:"zsv2-spinner dark",style:{marginLeft:"8px"}})]}),r("div",{style:{display:"flex",gap:"6px"},children:[r("button",{type:"button",class:"zsv2-arrow",disabled:!c,onClick:u,"aria-label":"Previous week",children:"\u2039"}),r("button",{type:"button",class:"zsv2-arrow",disabled:!f,onClick:d,"aria-label":"Next week",children:"\u203A"})]})]}),r("div",{class:`zsv2-week ${t?"loading":""}`,children:n.map(w=>{let b=o(w);return r("button",{type:"button",class:`zsv2-date ${i===w?"on":""}`,"aria-disabled":b,"data-tip":b?"No appointment slots available":void 0,onClick:()=>{b||s(w)},children:[r("div",{class:"dow",children:ht(w)}),r("div",{class:"day",children:vi(w)})]},w)})}),z,i&&!t&&r(Y,{children:[r("p",{class:"zsv2-availfor",children:["Availability for ",Fe(i)]}),r("p",{class:"zsv2-tz",children:_})]}),r("div",{class:"zsv2-slot-groups",children:t?r(qe,{count:2,height:40}):r(Y,{children:[v.map(w=>r("div",{children:[r("div",{class:"zsv2-slot-group-h",children:w.label}),r("div",{class:"zsv2-slot-grid",children:w.slots.map(b=>{var g;return r("button",{type:"button",class:`zsv2-slot ${l===b.time?"on":""}`,disabled:!!m,onClick:()=>x(b),children:m===b.time?r("span",{class:"zsv2-spinner"}):b.time},b.time+((g=b.staffId)!=null?g:""))})})]},w.label)),v.length===0&&i&&r("div",{class:"zsv2-empty",style:{padding:"20px"},children:r("p",{children:"No appointment slots on this day. Pick another date."})}),v.length===0&&!i&&r("div",{class:"zsv2-empty",style:{padding:"20px"},children:r("p",{children:"Use the arrows or tap a date to check other days."})})]})})]})}var Js=["undo","sheet","confirm","upfront","after"],Zs=globalThis.__rebookVariant,_i,Re=(_i=Js.find(e=>e===Zs))!=null?_i:"sheet",ki={undo:6e3,sheet:1e4,confirm:0,upfront:6e3,after:0};var tr=31,Si=180,Xs=3,Qn="That time was just taken. Please pick another.",gn=new Map,er=new Map,nr=(e,t,n)=>`${e}|${t}|${n!=null?n:""}`;function vn(e,t,n,o){let i=nr(e.entityId,t,n),s=gn.get(i);if(s&&s.loadedThrough>=o)return Promise.resolve(s);let c=er.get(i);if(c)return c.then(()=>vn(e,t,n,o));let f=s?Ie(s.loadedThrough,1):Dt(),u=e.getAvailability({serviceId:t,staffId:n!=null?n:void 0,from:f,days:tr}).then(d=>{var l,m;let v=new Map((l=s==null?void 0:s.days)!=null?l:[]);for(let _ of d.days)(m=_.slots)!=null&&m.length&&v.set(_.date,_.slots);let x={days:v,loadedThrough:Ie(f,tr-1)};return gn.set(i,x),x}).finally(()=>er.delete(i));return er.set(i,u),u.then(d=>d.loadedThrough>=o?d:vn(e,t,n,o))}function Qs(e){return e<7?e<=1?"Yesterday":`${e} days ago`:e<60?`${Math.round(e/7)} weeks ago`:`${Math.round(e/30)} months ago`}function ea(e){return e.trim().charAt(0).toUpperCase()}function Ci({state:e,dispatch:t,api:n,services:o,onFocusChange:i,onDismiss:s,onCustomize:c}){var Je,nt,ut,Ze;let f=ue(()=>Dt(),[]),u=e.rebook.data,d=ue(()=>{var A;let y=new Map(o.map(B=>[B.id,B]));return((A=u==null?void 0:u.visits)!=null?A:[]).map(B=>({visit:B,service:y.get(B.serviceId)})).filter(B=>!!B.service)},[u,o]),[v,x]=E(null),[l,m]=E(!1),[_,z]=E(0),[w,b]=E(null),[g,h]=E(null),[S,q]=E(!1),[D,ae]=E(null),[F,J]=E(null),[P,X]=E(0),O=oe(!1),T=v!=null&&(Je=d[v])!=null?Je:null,Q=T&&!l?T.visit.staffId:null,Le=oe(!1);G(()=>{Le.current||!d.length||(Le.current=!0,$("rebook-view",{cards_count:d.length,source:u==null?void 0:u.source,lookup_ms:u==null?void 0:u.latencyMs}))},[d.length]),G(()=>{let y=Ie(f,tr-1);for(let A of d.slice(0,Xs))vn(n,A.service.id,A.visit.staffId,y).catch(()=>{})},[d,n]);let C=ue(()=>Array.from({length:7},(y,A)=>Ie(f,_+A)),[f,_]);G(()=>{if(!T)return;let y=!0,A=nr(n.entityId,T.service.id,Q),B=C[6],re=gn.get(A),_e=ke=>{if(h(ke),q(!1),O.current||C.some(Ue=>{var We;return(We=ke.days.get(Ue))==null?void 0:We.length}))return;let Me=[...ke.days.keys()].filter(Ue=>{var We;return Ue>B&&((We=ke.days.get(Ue))==null?void 0:We.length)}).sort()[0];Me?z(Math.floor(lt(f,Me)/7)*7):_+7<Si&&z(Ue=>Ue+7)};if(re&&re.loadedThrough>=B){_e(re);return}return h(re!=null?re:null),q(!0),vn(n,T.service.id,Q,B).then(ke=>{y&&_e(ke)}).catch(ke=>{y&&(q(!1),J(ke.message||"Could not load times."))}),()=>{y=!1}},[T==null?void 0:T.service.id,Q,C[6],P]);let R=y=>{var A;return(A=g==null?void 0:g.days.get(y))!=null?A:[]},U=y=>!!g&&y<=g.loadedThrough,N=w&&C.includes(w)&&R(w).length?w:(nt=C.find(y=>R(y).length))!=null?nt:null,j=N?un(R(N)):[],Z=ue(()=>{let y=bt(C[0]),A=bt(C[6]);return y===A?y:`${y} / ${A}`},[C]),te=(y,A)=>{var B;if(y!=null){let re=d[y];$("rebook-card-select",{position:y+1,service_id:re.service.id,service_name:re.service.name,provider_name:(B=re.visit.staffName)!=null?B:void 0,days_since_visit:lt(re.visit.lastVisitDate,f),cards_count:d.length})}else v!=null&&$("rebook-back",{method:A});O.current=!1,x(y),z(0),b(null),m(!1),J(null),i(y!=null)},le=(Ze=(ut=e.config)==null?void 0:ut.preferences)==null?void 0:Ze.cancellation,ie=ki[Re],[W,we]=E(null),[Ne,ge]=E(!1),[ce,Ge]=E([]),I=oe([]);I.current=ce;let H=oe(null),pe=ue(()=>T?$i(T.service):[],[T==null?void 0:T.service.id]),xe=(y,A)=>{var _e;let{service:B,visit:re}=T;return{flow:"rebook",variant:Re,service_id:B.id,service_name:B.name,provider_name:l?"First Available":(_e=re.staffName)!=null?_e:"First Available",is_first_available:Q==null,date:A,slot_time:y.time}},ze=(y,A,B,re,_e,ke=!1)=>{J(B),ae(null),we(null),H.current=null,$("rebook-book-failure",{...xe(y,A),error_type:re,stage:_e}),$("scheduler-book-failure",{flow:"rebook",error_type:re,stage:_e}),ke&&T&&(gn.delete(nr(n.entityId,T.service.id,Q)),X(Me=>Me+1))},De=(y,A,B)=>B instanceof Ee&&B.status===403?ze(y,A,Pt,"forbidden","hold"):B instanceof Ee&&/SLOT_TAKEN|expired/i.test(B.message)?ze(y,A,Qn,"slot_taken","hold",!0):ze(y,A,ct,(B==null?void 0:B.message)||"unknown","hold"),ve=(y,A)=>{var _e;let B=`${A}|${y.time}|${Q!=null?Q:""}`;if(((_e=H.current)==null?void 0:_e.key)===B)return H.current.p;let re=n.hold({date:A,slot:y.time,serviceId:T.service.id,staffId:Q!=null?Q:void 0,sessionId:e.sessionId}).then(ke=>ke.holdId);return H.current={key:B,p:re},re.catch(ke=>{var Me;((Me=H.current)==null?void 0:Me.key)===B&&De(y,A,ke)}),re},fe=async(y,A,B)=>{var Ue,We,kt,St;if(!T||D)return;let{service:re,visit:_e}=T,ke=xe(y,A);$("scheduler-book-submit",{...ke,card_required:!1,addon_count:B.length}),J(null),ae(y.time);let Me;try{Me=await ve(y,A)}catch{return}try{let Ce=await n.book({phone:Pe(e.lead.phoneNumber,e.lead.iso),name:`${e.lead.firstName} ${e.lead.lastName}`.trim()||e.lead.firstName,email:e.lead.email||void 0,date:A,slot:y.time,serviceId:re.id,staffId:Q!=null?Q:void 0,holdId:Me,addonIds:B.length?B:void 0,platformClientId:(Ue=e.platformClientId)!=null?Ue:void 0,note:'Booked with one tap from "Book again"'});if(Ce.success===!1){let zt=/SLOT_TAKEN|already booked|no longer available|not available/i.test(`${(We=Ce.reason)!=null?We:""} ${(kt=Ce.error)!=null?kt:""}`);return ze(y,A,zt?Qn:ct,Ce.reason||Ce.error||"platform_rejected","book",zt)}let wt={...ke,booking_id:Ce.appointmentId,start_time:y.time,end_time:y.endTime,addon_count:B.length,days_since_visit:lt(_e.lastVisitDate,f)};$("rebook-book-success",wt),$("scheduler-book-success",wt),t({type:"REBOOKED",service:re,staff:Q?{id:Q,firstName:(St=_e.staffName)!=null?St:void 0}:null,date:A,slot:y,addonIds:B,appointmentId:Ce.appointmentId,alreadyBooked:Ce.alreadyBooked})}catch(Ce){return Ce instanceof Ee&&Ce.status===403?ze(y,A,Pt,"forbidden","book"):Ce instanceof Ee&&/SLOT_TAKEN|expired/i.test(Ce.message)?ze(y,A,Qn,"slot_taken","book",!0):ze(y,A,ct,(Ce==null?void 0:Ce.message)||"unknown","book")}},Ae=y=>{if(!T||!N||D)return;let A=N;if($("rebook-slot-tap",{...xe(y,A),time_of_day:vt(y.time)}),J(null),Re==="after"){fe(y,A,[]);return}ve(y,A),we({slot:y,date:A}),ge(!1),ie&&$("rebook-hold-start",{...xe(y,A),hold_ms:ie})};G(()=>{if(!W||!ie||Ne||D)return;let y=()=>fe(W.slot,W.date,I.current),A=setTimeout(y,ie),B=()=>{document.visibilityState==="hidden"&&y()};return document.addEventListener("visibilitychange",B),()=>{clearTimeout(A),document.removeEventListener("visibilitychange",B)}},[W,Ne,D]);let Ve=()=>{!W||D||($("rebook-undo",{...xe(W.slot,W.date),addon_count:ce.length}),H.current=null,we(null),ge(!1))},he=()=>{W&&($("rebook-book-now",{...xe(W.slot,W.date),addon_count:ce.length}),fe(W.slot,W.date,ce))},Oe=y=>{let A=!ce.includes(y);$("rebook-addon-toggle",{variant:Re,addon_id:y,on:A,stage:W?"pending":"times"}),Ge(B=>A?[...B,y]:B.filter(re=>re!==y)),Re==="sheet"&&ge(!0)},de=()=>{H.current=null,we(null),ge(!1),Ge([])};if(!d.length)return null;let M=W?`${Fe(W.date)} \xB7 ${W.slot.time}`:"",V=T!=null&&T.visit.staffName&&!l?T.visit.staffName:"Any Lash Artist",ne=pe.filter(y=>ce.includes(y.id)).map(y=>bn(y)),Te=le!=null&&le.policyUrl?r("a",{href:le.policyUrl,target:"_blank",rel:"noopener noreferrer",children:"cancellation & no-show policy"}):"cancellation & no-show policy";return r("div",{class:"zsv2-rb",children:[r("div",{class:"zsv2-rb-top",children:[r("span",{class:"zsv2-label",children:"Book again"}),r("button",{type:"button",class:"zsv2-rb-hide","aria-label":"Hide past visits",onClick:()=>{$("rebook-hide",{cards_count:d.length,had_card_selected:v!=null}),i(!1),s()},children:"Hide \u2715"})]}),r("div",{class:"zsv2-rb-car",children:d.map((y,A)=>{var re,_e;let B=A===v;return r("button",{type:"button",class:`zsv2-rb-card ${B?"on":""}`,onClick:()=>{de(),te(B?null:A,"card")},children:[r("span",{class:"zsv2-rb-ago",children:Qs(lt(y.visit.lastVisitDate,f))}),r("strong",{class:"zsv2-rb-card-name",children:y.service.name}),r("span",{class:"zsv2-rb-card-meta",children:[y.visit.staffName&&r("span",{class:"zsv2-rb-av",children:ea(y.visit.staffName)}),(_e=y.visit.staffName)!=null?_e:"Any Lash Artist"]}),r("span",{class:"zsv2-rb-card-cta",children:B?"Selected":"Book again"})]},`${y.service.id}|${(re=y.visit.staffId)!=null?re:""}`)})}),T&&Re==="confirm"&&W&&r("div",{class:"zsv2-rb-slots zsv2-rb-recap",children:[r("button",{type:"button",class:"zsv2-rb-back",onClick:Ve,disabled:!!D,children:"\u2039 Change time"}),r("div",{class:"zsv2-rb-when",children:M}),r("div",{class:"zsv2-rb-what",children:[T.service.name," with ",V]}),r(He,{message:F}),pe.length>0&&r(zi,{title:"Add to your visit",addons:pe,picked:ce,onToggle:Oe}),r("button",{type:"button",class:"zsv2-btn zsv2-rb-confirm",onClick:he,disabled:!!D,children:D?r("span",{class:"zsv2-spinner"}):"Confirm booking"}),r("p",{class:"zsv2-tz",children:["Books with your saved card and accepts the ",Te,"."]})]}),T&&!(Re==="confirm"&&W)&&r("div",{class:"zsv2-rb-slots",children:[T.visit.staffId&&T.visit.staffName&&r("div",{class:"zsv2-rb-seg",children:[r("button",{type:"button",class:l?"":"on",onClick:()=>{l&&$("rebook-artist-toggle",{mode:"artist"}),H.current=null,we(null),m(!1),b(null),O.current=!1,z(0)},children:T.visit.staffName}),r("button",{type:"button",class:l?"on":"",onClick:()=>{l||$("rebook-artist-toggle",{mode:"anyone"}),H.current=null,we(null),m(!0),b(null),O.current=!1,z(0)},children:"Anyone available"})]}),Re==="upfront"&&pe.length>0&&r("div",{class:"zsv2-rb-chips",children:[r("span",{class:"zsv2-rb-chips-h",children:"Add to this visit"}),r("div",{class:"zsv2-rb-chips-row",children:pe.map(y=>{let A=ce.includes(y.id);return r("button",{type:"button",class:`zsv2-rb-chip ${A?"on":""}`,"aria-pressed":A,disabled:!!D,onClick:()=>Oe(y.id),children:[A?"\u2713 ":"+ ",bn(y)]},y.id)})})]}),r(He,{message:F}),r(mn,{monthLabel:Z,loading:S,stripDates:C,isUnavailable:y=>U(y)&&!R(y).length,selectedDate:N,onPickDate:y=>{$("rebook-date-select",{date:y,day_of_week:ht(y)}),O.current=!0,b(y)},canPrev:_>0,canNext:_+7<Si,onPrev:()=>{$("rebook-week-change",{direction:"prev"}),O.current=!0,z(y=>Math.max(0,y-7)),b(null)},onNext:()=>{$("rebook-week-change",{direction:"next"}),O.current=!0,z(y=>y+7),b(null)},groups:j,activeSlotTime:W&&W.date===N?W.slot.time:D,busySlotTime:Re==="after"?D:null,onPickSlot:Ae,note:Re==="confirm"?"Pick a time to review it before booking.":r(Y,{children:["Tapping a time books it with your saved card and accepts the ",Te,"."]})}),r("div",{class:"zsv2-rb-actions",children:[r("button",{type:"button",class:"zsv2-rb-action",onClick:()=>{$("rebook-customize",{service_id:T.service.id});let y=T.service;de(),x(null),c(y)},children:"Customize"}),r("button",{type:"button",class:"zsv2-rb-action",onClick:()=>{de(),te(null,"button")},children:"All services"})]}),W&&(Re==="undo"||Re==="upfront")&&r("div",{class:"zsv2-rb-hold",role:"status",children:[r("div",{class:"zsv2-rb-hold-row",children:[r("span",{class:"zsv2-rb-hold-text",children:[r("strong",{children:D?"Booking\u2026":"Booking"})," ",M,ne.length>0&&r("em",{children:[" + ",ne.join(", ")]})]}),!D&&r("button",{type:"button",class:"zsv2-rb-undo",onClick:Ve,children:"Undo"})]}),r("div",{class:"zsv2-rb-track",children:r("i",{style:{animationDuration:`${ie}ms`}},`${W.date}|${W.slot.time}`)})]}),W&&Re==="sheet"&&r("div",{class:"zsv2-rb-sheet",role:"dialog","aria-label":"Booking",children:[!Ne&&!D&&r("div",{class:"zsv2-rb-eyebrow",children:"Booking in a few seconds"}),r("div",{class:"zsv2-rb-when",children:M}),r("div",{class:"zsv2-rb-what",children:[T.service.name," with ",V]}),pe.length>0&&r(zi,{title:"Add to your visit",addons:pe,picked:ce,onToggle:Oe}),r("div",{class:"zsv2-rb-sheet-btns",children:[r("button",{type:"button",class:"zsv2-rb-action",onClick:Ve,disabled:!!D,children:"Undo"}),r("button",{type:"button",class:"zsv2-btn zsv2-rb-fillbtn",onClick:he,disabled:!!D,children:[!Ne&&!D&&r("i",{style:{animationDuration:`${ie}ms`}},`${W.date}|${W.slot.time}`),r("span",{children:D?r("span",{class:"zsv2-spinner"}):"Book now"})]})]})]})]})]})}function $i(e){var t;return((t=e==null?void 0:e.addons)!=null?t:[]).filter(n=>n.isBookableOnline!==!1&&n.addonType!=="staff_surcharge"&&!n.durationMinutes)}function bn(e){return e.name.replace(/\s*add-?on$/i,"")}function wi(e){var n;return((n=e.description)!=null?n:"").replace(/\*.*$/s,"").split(/(?<=\.)\s/)[0].trim()}function zi({title:e,addons:t,picked:n,onToggle:o}){return r("div",{class:"zsv2-rb-addons",children:[r("span",{class:"zsv2-rb-chips-h",children:e}),t.map(i=>{let s=n.includes(i.id);return r("button",{type:"button",class:`zsv2-svc-addon ${s?"on":""}`,"aria-pressed":s,onClick:()=>o(i.id),children:[r("span",{class:`zsv2-svc-addon-check ${s?"on":""}`,children:s?"\u2713":""}),r("span",{class:"zsv2-svc-addon-text",children:[r("span",{class:"zsv2-svc-addon-name",children:bn(i)}),wi(i)&&r("span",{class:"zsv2-svc-addon-desc",children:wi(i)})]})]},i.id)})]})}function Ei({state:e,api:t,onCancelled:n}){var w;let o=e.selectedService,i=(w=e.bookingResult)==null?void 0:w.appointmentId,s=$i(o),[c,f]=E([]),[u,d]=E(null),[v,x]=E(!1),[l,m]=E(null),_=async b=>{if(!(!i||u||c.includes(b.id))){d(b.id),m(null);try{await t.addAppointmentAddon({appointmentId:i,addonId:b.id}),f(g=>[...g,b.id]),$("rebook-addon-toggle",{variant:"after",addon_id:b.id,on:!0,stage:"booked"})}catch{m("Could not add that. Please try again.")}finally{d(null)}}},z=async()=>{if(!(!i||u)){d("cancel"),m(null);try{await t.cancelAppointment({appointmentId:i}),$("rebook-cancel",{variant:"after",booking_id:i}),n()}catch{m("Could not cancel. Please call the studio."),d(null)}}};return r("div",{class:"zsv2-rb-after",children:[s.length>0&&r(Y,{children:[r("span",{class:"zsv2-rb-chips-h",children:"Add to your visit"}),r("div",{class:"zsv2-rb-chips-row",children:s.map(b=>{let g=c.includes(b.id);return r("button",{type:"button",class:`zsv2-rb-chip ${g?"on":""}`,disabled:g||!!u,onClick:()=>_(b),children:[u===b.id?r("span",{class:"zsv2-spinner dark"}):g?"\u2713 ":"+ ",bn(b),g?" added":""]},b.id)})})]}),r(He,{message:l}),v?r("div",{class:"zsv2-rb-ask",children:[r("span",{children:"Cancel this booking?"}),r("button",{type:"button",class:"zsv2-rb-link",onClick:z,disabled:!!u,children:u==="cancel"?r("span",{class:"zsv2-spinner dark"}):"Yes, cancel"}),r("button",{type:"button",class:"zsv2-rb-link muted",onClick:()=>x(!1),children:"Keep it"})]}):r("button",{type:"button",class:"zsv2-rb-link muted",onClick:()=>x(!0),children:"Wrong time? Cancel within 10 minutes"})]})}var Ti=`
+.zsv2-rb { margin-bottom: 18px; }
+.zsv2-rb + .zsv2-sticky-head { margin-top: 0; }
+.zsv2-rb-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.zsv2-rb-hide {
+  flex: none; border: 0; cursor: pointer; padding: 6px 12px; border-radius: 999px;
+  background: ${a("backgroundAlt")}; color: ${a("textMuted")};
+  font-family: ${p.font.ui}; font-size: 12.5px; font-weight: 700;
+}
+.zsv2-rb-car {
+  display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory;
+  margin: 0 -22px; padding: 2px 22px 6px; scroll-padding-left: 22px; scrollbar-width: none;
+}
+.zsv2-rb-car::-webkit-scrollbar { display: none; }
+.zsv2-rb-card {
+  flex: none; width: 72%; max-width: 260px; scroll-snap-align: start;
+  display: flex; flex-direction: column; gap: 4px; text-align: left; cursor: pointer;
+  padding: 12px; border-radius: 12px; font-family: ${p.font.body}; color: ${a("text")};
+  background: ${a("backgroundAlt")}; border: 1.5px solid transparent;
+}
+.zsv2-rb-card.on { border-color: ${a("primary")}; background: ${a("background")}; }
+.zsv2-rb-ago { font-size: 12px; color: ${a("textMuted")}; min-height: 18px; }
+.zsv2-rb-card-name { font-size: 15.5px; }
+.zsv2-rb-card-meta { font-size: 13px; color: ${a("textMuted")}; display: flex; align-items: center; }
+.zsv2-rb-av {
+  width: 22px; height: 22px; border-radius: 50%; margin-right: 6px; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: ${a("secondary")}; color: ${a("onPrimary")}; font-size: 11px; font-weight: 700;
+}
+.zsv2-rb-card-cta {
+  margin-top: 8px; padding: 8px; border-radius: 8px; text-align: center;
+  font-family: ${p.font.ui}; font-weight: 700; font-size: 13px;
+  background: ${a("tertiary")}; color: ${a("primary")};
+}
+.zsv2-rb-card.on .zsv2-rb-card-cta { background: ${a("primary")}; color: ${a("onPrimary")}; }
+.zsv2-rb-slots { margin-top: 16px; }
+.zsv2-rb-slots .zsv2-tz a { color: inherit; text-decoration: underline; }
+.zsv2-rb-seg { display: flex; background: ${a("backgroundAlt")}; border-radius: 999px; padding: 3px; margin-bottom: 14px; }
+.zsv2-rb-seg button {
+  flex: 1; border: 0; background: none; cursor: pointer; padding: 8px 12px; border-radius: 999px;
+  font-family: ${p.font.ui}; font-size: 13.5px; font-weight: 600; color: ${a("textMuted")};
+}
+.zsv2-rb-seg button.on { background: ${a("background")}; color: ${a("text")}; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.zsv2-rb-actions { display: flex; gap: 10px; margin-top: 16px; }
+.zsv2-rb-action {
+  flex: 1; padding: 12px; cursor: pointer; border-radius: ${p.radius.card};
+  border: 1.5px solid ${p.color.border}; background: ${a("background")}; color: ${a("text")};
+  font-family: ${p.font.ui}; font-weight: 700; font-size: 14px;
+}
+.zsv2-rb-chips { margin-bottom: 14px; }
+.zsv2-rb-chips-h {
+  display: block; margin-bottom: 8px; font-family: ${p.font.ui};
+  font-size: 12.5px; font-weight: 700; color: ${a("textMuted")};
+}
+.zsv2-rb-chips-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.zsv2-rb-chip {
+  display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
+  padding: 8px 14px; border-radius: 999px; border: 1.5px solid ${p.color.border};
+  background: ${a("background")}; color: ${a("text")};
+  font-family: ${p.font.ui}; font-size: 13px; font-weight: 600;
+}
+.zsv2-rb-chip.on { border-color: ${a("primary")}; background: ${a("tertiary")}; color: ${a("primary")}; }
+.zsv2-rb-chip:disabled { cursor: default; }
+.zsv2-rb-addons { display: flex; flex-direction: column; gap: 8px; margin: 14px 0 4px; }
+.zsv2-rb-addons .zsv2-rb-chips-h { margin-bottom: 0; }
+.zsv2-rb-when { font-family: ${p.font.ui}; font-size: 17px; font-weight: 700; color: ${a("text")}; }
+.zsv2-rb-what { margin-top: 2px; font-size: 13.5px; color: ${a("textMuted")}; }
+.zsv2-rb-track { height: 3px; border-radius: 3px; background: ${a("backgroundAlt")}; overflow: hidden; margin-top: 12px; }
+.zsv2-rb-track i {
+  display: block; height: 100%; width: 100%; background: ${a("primary")};
+  transform-origin: left; animation: zsv2-rb-fill linear forwards;
+}
+@keyframes zsv2-rb-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.zsv2-rb-hold, .zsv2-rb-sheet {
+  position: sticky; bottom: 12px; z-index: 3; margin-top: 16px;
+  background: ${a("background")}; border-radius: 14px;
+  box-shadow: 0 6px 24px rgba(0,0,0,.16), 0 0 0 1px rgba(0,0,0,.04);
+  animation: zsv2-rb-up .18s ease-out;
+}
+@keyframes zsv2-rb-up { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
+.zsv2-rb-hold { padding: 12px 14px 12px 16px; }
+.zsv2-rb-hold .zsv2-rb-track { margin-top: 10px; }
+.zsv2-rb-hold-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.zsv2-rb-hold-text { font-family: ${p.font.ui}; font-size: 14px; color: ${a("text")}; }
+.zsv2-rb-hold-text em { font-style: normal; color: ${a("textMuted")}; }
+.zsv2-rb-undo {
+  flex: none; border: 0; cursor: pointer; background: none; padding: 6px 4px;
+  font-family: ${p.font.ui}; font-size: 14px; font-weight: 800; color: ${a("primary")};
+  text-transform: uppercase; letter-spacing: .04em;
+}
+.zsv2-rb-sheet { padding: 16px; }
+.zsv2-rb-eyebrow {
+  margin-bottom: 4px; font-family: ${p.font.ui}; font-size: 12px; font-weight: 700;
+  letter-spacing: .04em; text-transform: uppercase; color: ${a("primary")};
+}
+.zsv2-rb-fillbtn { position: relative; overflow: hidden; }
+.zsv2-rb-fillbtn > span { position: relative; }
+.zsv2-rb-fillbtn > i {
+  position: absolute; inset: 0; background: rgba(255,255,255,.24);
+  transform-origin: left; animation: zsv2-rb-fill linear forwards;
+}
+.zsv2-rb-sheet-btns { display: flex; gap: 10px; margin-top: 14px; }
+.zsv2-rb-sheet-btns > * { flex: 1; margin: 0; }
+.zsv2-rb-recap { padding-top: 2px; }
+.zsv2-rb-back {
+  border: 0; background: none; cursor: pointer; padding: 0 0 12px;
+  font-family: ${p.font.ui}; font-size: 13.5px; font-weight: 700; color: ${a("primary")};
+}
+.zsv2-rb-confirm { margin-top: 16px; width: 100%; }
+.zsv2-rb-recap .zsv2-tz { margin-top: 10px; }
+.zsv2-rb-after { margin-top: 18px; text-align: left; }
+.zsv2-rb-link {
+  border: 0; background: none; cursor: pointer; padding: 12px 0 0; text-decoration: underline;
+  font-family: ${p.font.ui}; font-size: 13px; font-weight: 700; color: ${a("primary")};
+}
+.zsv2-rb-link.muted { color: ${a("textMuted")}; }
+.zsv2-rb-ask { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; font-size: 13.5px; padding-top: 12px; }
+.zsv2-rb-ask .zsv2-rb-link { padding: 0; }
+`;function ta(e){return e.replace(/^\d+\.\s*/,"")}var Oi=4,Ii=e=>e.split(/[^a-z0-9]+/).filter(t=>t.length>=Oi);function na(e,t,n){if(Math.abs(e.length-t.length)>n)return!1;let o=Array.from({length:t.length+1},(i,s)=>s);for(let i=1;i<=e.length;i++){let s=[i],c=i;for(let f=1;f<=t.length;f++){let u=Math.min(o[f]+1,s[f-1]+1,o[f-1]+(e[i-1]===t[f-1]?0:1));s.push(u),u<c&&(c=u)}if(c>n)return!1;o=s}return o[t.length]<=n}function Ai(e,t){if(t.length<Oi)return!1;let n=t.length<=6?1:2;return e.some(o=>na(o,t,n))}function Ri({state:e,dispatch:t,api:n}){var T,Q,Le;let[o,i]=E(()=>{var C;return(C=e.launchSearch)!=null?C:""}),[s,c]=E(0),[f,u]=E(()=>bo(n.entityId)),[d,v]=E(!1),x=((Q=(T=e.config)==null?void 0:T.preferences)==null?void 0:Q.rebookEnabled)===!0&&e.rebook.status==="ready"&&e.rebook.hasCardOnFile&&!!((Le=e.rebook.data)!=null&&Le.visits.length)&&!f,l=oe(!1);G(()=>{var R,U;if(l.current||e.rebook.status!=="ready")return;let C=(R=e.rebook.data)!=null&&R.visits.length?e.rebook.hasCardOnFile?f?"hidden":null:"no_card":"no_visits";C&&(l.current=!0,$("rebook-not-shown",{reason:C,source:(U=e.rebook.data)==null?void 0:U.source}))},[e.rebook.status]);let m=oe(null),_=oe(null),z=oe(null),w=e.services,b=e.servicesLoading;G(()=>{$("scheduler-service-view",{services_count:w.length}),e.launchSearch&&t({type:"SET_LAUNCH_SEARCH",search:null})},[]);let g=oe(null),h=C=>{i(C),g.current&&window.clearTimeout(g.current),g.current=window.setTimeout(()=>{C.trim()&&$("scheduler-service-search",{query_length:C.trim().length})},500)},S=ue(()=>w.filter(C=>C.bookable!==!1),[w]),q=ue(()=>{var R;let C=new Map;for(let U of S){let N=U.name.toLowerCase(),j=((R=tt(U.description))!=null?R:"").toLowerCase();C.set(U.id,{name:N,desc:j,nameWords:Ii(N),descWords:Ii(j)})}return C},[S]),D=ue(()=>{let C=o.trim().toLowerCase();if(!C)return null;let R=C.split(/\s+/),U=[];for(let N of S){let j=q.get(N.id);if(!j)continue;let Z=0,te=0;for(let le of R){if(j.name.includes(le))Z+=6;else if(Ai(j.nameWords,le))Z+=4;else if(j.desc.includes(le))Z+=2;else if(Ai(j.descWords,le))Z+=1;else continue;te++}te&&(te===R.length&&(Z+=6),R.length>1&&j.name.includes(C)&&(Z+=4),U.push({s:N,score:Z}))}return U.sort((N,j)=>j.score-N.score),U.map(N=>N.s)},[S,o,q]),ae=D!=null?D:S,F=ue(()=>{var N;if(D)return D.length?[{name:"Results",services:D}]:[];let C=new Map,R=[];for(let j of ae){let Z=((N=j.categories)!=null?N:[])[0];if(!Z){R.push(j);continue}let te=C.get(Z.id);te||(te={name:ta(Z.name),services:[]},C.set(Z.id,te)),te.services.push(j)}let U=Array.from(C.values());return R.length&&U.push({name:"Other",services:R}),U},[ae,D]),J=C=>{var N,j,Z,te,le,ie,W,we,Ne,ge;let R=(le=(te=(Z=e.tier==="new"?(N=C.tiers)==null?void 0:N.intro:void 0)!=null?Z:(j=C.tiers)==null?void 0:j.standard)!=null?te:C.fromCents)!=null?le:void 0,U=e.comboServices.some(ce=>ce.id===C.id);if($("scheduler-service-select",{service_id:C.id,service_name:C.name,service_duration_minutes:(ie=C.duration)==null?void 0:ie.value,service_price:R!=null?R/100:void 0,currency:(we=(W=C.price)==null?void 0:W.metadata)==null?void 0:we.currency,category_name:(ge=((Ne=C.categories)!=null?Ne:[])[0])==null?void 0:ge.name}),t({type:"TOGGLE_COMBO_SERVICE",service:C}),!U){let ce=Pe(e.lead.phoneNumber,e.lead.iso);ce&&n.funnel({phone:ce,event:"service_selected",serviceId:C.id,serviceName:C.name,...R!=null?{priceCents:R}:{}}).catch(()=>{})}},P=ue(()=>new Set(e.comboServices.map(C=>C.id)),[e.comboServices]),X=oe(0),O=C=>{var Z,te,le,ie;c(C);let R=(Z=m.current)==null?void 0:Z.closest(".zsv2-body"),U=(te=m.current)==null?void 0:te.querySelector(`[data-cat-ix="${C}"]`);if(!R||!U)return;X.current=Date.now()+800;let N=(ie=(le=z.current)==null?void 0:le.offsetHeight)!=null?ie:0,j=R.scrollTop+U.getBoundingClientRect().top-R.getBoundingClientRect().top-N-6;R.scrollTo({top:Math.max(0,j),behavior:"smooth"})};return G(()=>{var U;let C=(U=m.current)==null?void 0:U.closest(".zsv2-body");if(!C)return;let R=()=>{var le,ie,W;if(Date.now()<X.current)return;let N=(le=m.current)==null?void 0:le.querySelectorAll("[data-cat-ix]");if(!N||N.length===0)return;let j=(W=(ie=z.current)==null?void 0:ie.offsetHeight)!=null?W:0,Z=C.getBoundingClientRect().top+j+12,te=0;N.forEach(we=>{we.getBoundingClientRect().top<=Z&&(te=Number(we.dataset.catIx))}),c(te)};return C.addEventListener("scroll",R,{passive:!0}),()=>C.removeEventListener("scroll",R)},[F.length]),G(()=>{let C=_.current;if(!C)return;let R=C.children,U=R[s],N=R[0];!U||!N||C.scrollTo({left:Math.max(0,U.offsetLeft-N.offsetLeft),behavior:"smooth"})},[s]),r("div",{children:[x&&r(Ci,{state:e,dispatch:t,api:n,services:S,onFocusChange:v,onDismiss:()=>{ho(n.entityId),u(!0)},onCustomize:C=>{P.has(C.id)||J(C),v(!1),window.setTimeout(()=>{var Z,te,le,ie;let R=(Z=m.current)==null?void 0:Z.querySelector(`[data-svc-id="${C.id}"]`),U=(te=m.current)==null?void 0:te.closest(".zsv2-body");if(!R||!U)return;let N=(ie=(le=z.current)==null?void 0:le.offsetHeight)!=null?ie:0,j=U.scrollTop+R.getBoundingClientRect().top-U.getBoundingClientRect().top-N-8;U.scrollTo({top:Math.max(0,j),behavior:"smooth"})},50)}}),!(x&&d)&&r(Y,{children:[r("div",{class:"zsv2-sticky-head",ref:z,children:[F.length>1&&r("div",{class:"zsv2-cat-row",ref:_,children:F.map((C,R)=>r("button",{type:"button",class:`zsv2-cat-chip ${s===R?"on":""}`,onClick:()=>{$("scheduler-service-category-click",{category_name:C.name}),O(R)},children:C.name},R))}),r("div",{class:"zsv2-field zsv2-search-field",children:r("input",{class:"zsv2-input",placeholder:"Search services\u2026",value:o,onInput:C=>h(C.target.value)})})]}),b&&w.length===0&&r(qe,{count:5,height:64}),!b&&ae.length===0&&r("div",{class:"zsv2-empty",children:[r("h3",{children:"No services match"}),r("p",{children:"Try a different search."})]}),r("div",{ref:m,children:F.map((C,R)=>r("div",{class:"zsv2-svc-group","data-cat-ix":R,children:[F.length>1&&r("div",{class:"zsv2-cat-header",children:C.name}),C.services.map(U=>{var N;return r(oa,{service:U,tier:e.tier,selected:P.has(U.id),selectedAddonIds:(N=e.comboAddonIds[U.id])!=null?N:[],onPick:J,onToggleAddon:j=>t({type:"TOGGLE_COMBO_ADDON",serviceId:U.id,addonId:j})},U.id)})]},R))}),e.comboServices.length>0&&r("div",{class:"zsv2-cta-sticky",children:r("button",{type:"button",class:"zsv2-btn",onClick:()=>t({type:"GO_TO",screen:"staff"}),children:["Continue with ",e.comboServices.length," service",e.comboServices.length>1?"s":""]})})]})]})}var ra=110;function oa({service:e,tier:t,selected:n,selectedAddonIds:o,onPick:i,onToggleAddon:s}){var S,q,D,ae,F,J,P,X;let[c,f]=E(!1),u=je(e),d=(S=e.tiers)!=null?S:null,v=(q=e.duration)==null?void 0:q.value,x=tt(e.description),l=((D=x==null?void 0:x.length)!=null?D:0)>ra,m=(F=(ae=d==null?void 0:d.standard)!=null?ae:e.fromCents)!=null?F:null,_=(J=d==null?void 0:d.intro)!=null?J:null,z=t==="new"&&_!=null&&m!=null&&_<m?_:null,w=z!=null?"Intro offer":null,b=z!=null?z:m,g=z!=null?m:null,h=z==null?bi(e):null;return r("div",{class:`zsv2-svc-row ${n?"on":""}`,"data-svc-id":e.id,children:[w&&r("span",{class:"zsv2-svc-badge intro zsv2-svc-badge-top",children:w}),r("div",{class:"zsv2-svc-head",children:[r("strong",{class:"zsv2-svc-name",children:e.name}),v!=null&&r("span",{class:"zsv2-svc-dur",children:[v," min"]})]}),b!=null&&r("div",{class:"zsv2-price-block",children:[r("span",{class:"zsv2-price-primary",children:rr(u,b)}),g!=null&&r("span",{class:"zsv2-price-original",children:rr(u,g)}),h!=null&&r("span",{class:"zsv2-svc-save",children:["Members save ",ia(u,h)]})]}),r("button",{type:"button",class:`zsv2-pick ${n?"on":""}`,onClick:()=>i(e),children:n?"\u2713 Added":"Add"}),n&&((X=(P=e.addons)==null?void 0:P.length)!=null?X:0)>0&&r("div",{class:"zsv2-svc-addons",children:[r("span",{class:"zsv2-svc-addons-label",children:"Add extras"}),e.addons.map(O=>{let T=o.includes(O.id);return r("button",{type:"button",class:`zsv2-svc-addon ${T?"on":""}`,role:"checkbox","aria-checked":T,onClick:()=>s(O.id),children:[r("span",{class:`zsv2-svc-addon-check ${T?"on":""}`,children:T?"\u2713":""}),r("span",{class:"zsv2-svc-addon-text",children:[r("span",{class:"zsv2-svc-addon-name",children:O.name}),tt(O.description)&&r("span",{class:"zsv2-svc-addon-desc",children:tt(O.description)})]}),r("span",{class:"zsv2-svc-addon-em",children:["+",rr(u,O.priceCents),O.durationMinutes!=null&&O.durationMinutes>0&&r(Y,{children:[" \xB7 +",O.durationMinutes," min"]})]})]},O.id)})]}),x&&r("div",{class:"zsv2-svc-descwrap",children:[r("p",{class:`zsv2-svc-desc ${l&&!c?"clamp":""}`,children:x}),l&&r("button",{type:"button",class:"zsv2-readmore",onClick:O=>{O.stopPropagation(),f(T=>!T)},children:c?"Show less":"Read more"})]})]})}function rr(e,t){return`${e}${(t/100).toFixed(2)}`}function ia(e,t){let n=t/100;return`${e}${Number.isInteger(n)?String(n):n.toFixed(2)}`}var hn="__first__";function Ni({state:e,dispatch:t,api:n}){var w,b;let o=e.selectedService,i=je(o),[s,c]=E((b=(w=e.selectedStaff)==null?void 0:w.id)!=null?b:hn);G(()=>{if(!o)return;let g=!0;return(async()=>{t({type:"STAFF_LOADING",loading:!0});try{let h=await n.getStaff(o.id,e.comboServices.length>1?e.comboServices.map(S=>S.id):void 0);if(!g)return;t({type:"SET_STAFF",staff:h.staff}),$("scheduler-provider-view",{providers_count:h.staff.length,service_id:o.id})}catch(h){if(!g)return;t({type:"SET_STAFF",staff:[]}),t({type:"SET_ERROR",error:h.message}),$("scheduler-provider-view",{providers_count:0,service_id:o.id})}})(),()=>{g=!1}},[o==null?void 0:o.id]);let f=()=>{var h;let g=s===hn?null:(h=e.staff.find(S=>S.id===s))!=null?h:null;$("scheduler-provider-continue",{provider_id:g==null?void 0:g.id,is_first_available:g==null}),t({type:"SELECT_STAFF",staff:g}),t({type:"GO_TO",screen:"slot"})},u=e.comboServices.length>1?e.comboServices:o?[o]:[],d=u.length>1,v=u.flatMap(g=>{var h;return((h=g.addons)!=null?h:[]).filter(S=>{var q;return((q=e.comboAddonIds[g.id])!=null?q:[]).includes(S.id)})}),x=v.reduce((g,h)=>g+(h.priceCents||0),0),l=v.reduce((g,h)=>g+(h.durationMinutes||0),0),m=u.reduce((g,h)=>{var S;return g+(Number((S=h.duration)==null?void 0:S.value)||0)},0)+l,_=u.reduce((g,h)=>{var S;return g+((S=yt(h,e.tier))!=null?S:0)},0)+x,z=tt(o==null?void 0:o.description);return r("div",{class:"zsv2-screen",children:[r(He,{message:e.error}),u.length>0&&r("div",{class:"zsv2-svcsum",children:d?r(Y,{children:[r("h3",{children:[u.length," services \xB7 ",m," min"]}),r("ul",{class:"zsv2-cartlist",children:u.map(g=>{var h;return r("li",{children:[r("span",{children:g.name}),r("span",{children:[((h=g.duration)==null?void 0:h.value)!=null&&r(Y,{children:[g.duration.value," min"]}),yt(g,e.tier)!=null&&r(Y,{children:[" \xB7 ",Be(yt(g,e.tier),i)]})]})]},g.id)})}),_>0&&r("span",{class:"zsv2-svc-meta2",children:["Total ",Be(_,i)]})]}):r(Y,{children:[r("h3",{children:o.name}),r("span",{class:"zsv2-svc-meta2",children:[m>0&&r("span",{children:[m," min"]}),m>0&&_>0&&r("span",{children:"\xB7"}),_>0&&r("span",{children:Be(_,i)})]}),z&&r("p",{class:"zsv2-svc-desc",children:z})]})}),r("p",{class:"zsv2-sub",children:"Select your provider"}),e.staffLoading&&r(qe,{count:3,height:60}),!e.staffLoading&&r("div",{class:"zsv2-providers",children:[r(Di,{selected:s===hn,onSelect:()=>{c(hn),$("scheduler-provider-select",{provider_id:void 0,provider_name:"First Available",is_first_available:!0})},name:"First Available",sub:r("span",{children:"Earliest opening with anyone available"})}),e.staff.map(g=>{var h,S,q;return r(Di,{selected:s===g.id,onSelect:()=>{c(g.id),$("scheduler-provider-select",{provider_id:g.id,provider_name:Rt(g),is_first_available:!1})},name:Nt(g),bio:(h=tt(g.bio))!=null?h:void 0,onBioOpen:()=>$("scheduler-provider-bio-open",{provider_id:g.id}),sub:g.surcharge||(S=g.tags)!=null&&S.length?r(Y,{children:[g.surcharge&&r("span",{class:"zsv2-badge",children:g.surcharge.label||`Upgrade \xB7 +${Be(g.surcharge.amountCents,i)}`}),((q=g.tags)!=null?q:[]).map(D=>r("span",{class:"zsv2-tag-pill",children:D},D))]}):void 0},g.id)})]}),r("div",{class:"zsv2-cta-sticky",children:r("button",{type:"button",class:"zsv2-btn",onClick:f,children:"Continue"})})]})}function Di({selected:e,onSelect:t,name:n,sub:o,bio:i,onBioOpen:s}){let[c,f]=E(!1);return r("label",{class:`zsv2-radio ${e?"sel":""}`,children:[r("input",{type:"radio",name:"zsv2-prov",checked:e,onChange:t}),r("span",{class:"zsv2-radio-info",children:[r("strong",{children:n}),o&&r("em",{children:o}),i&&c&&r("p",{class:"zsv2-bio",children:i})]}),i&&r("button",{type:"button",class:`zsv2-bio-toggle ${c?"open":""}`,"aria-label":c?`Hide ${n}'s bio`:`About ${n}`,onClick:u=>{u.preventDefault(),u.stopPropagation(),c||s==null||s(),f(!c)},children:r("svg",{width:"16",height:"16",viewBox:"0 0 16 16",fill:"none","aria-hidden":"true",children:r("path",{d:"M4 6l4 4 4-4",stroke:"currentColor","stroke-width":"1.5","stroke-linecap":"round","stroke-linejoin":"round"})})})]})}var dt=31,Lt=180;function Li({state:e,dispatch:t,api:n}){var ge,ce,Ge;let o=ue(()=>Dt(),[]),[i,s]=E(()=>Ie(o,e.weekStart||0)),[c,f]=E(0),[u,d]=E(null),v=oe(e.selectedDate),x=oe(0),[l,m]=E(null),[_,z]=E(!1),[w,b]=E(!1),[g,h]=E(dt),S=e.selectedService,q=e.availabilityLoading;G(()=>{var I;$("scheduler-datetime-view",{service_id:S==null?void 0:S.id,provider_id:(I=e.selectedStaff)==null?void 0:I.id})},[]),G(()=>{if(!S)return;let I=!0,H=++x.current,pe=u==null;return(async()=>{var xe,ze,De,ve,fe,Ae,Ve;t({type:"AVAIL_LOADING",loading:!0});try{let he=await n.getAvailability({...e.comboServices.length>1?{serviceIds:e.comboServices.map(V=>V.id)}:{serviceId:S.id},staffId:(xe=e.selectedStaff)==null?void 0:xe.id,from:i,days:dt});if(!I||H!==x.current)return;d({start:i,end:Ie(i,dt-1)});let Oe=v.current;v.current=null;let de,M;if(Oe)de=he.days.some(V=>V.date===Oe)?Oe:null,M=Mt(o,Oe);else if(pe)de=(fe=(ve=(ze=he.nextAvailable)==null?void 0:ze.date)!=null?ve:(De=he.days[0])==null?void 0:De.date)!=null?fe:null,M=de?Mt(o,de):0;else{let V=Ie(o,e.weekStart),ne=Ie(o,e.weekStart+6);de=(Ve=(Ae=he.days.find(Te=>Te.date>=V&&Te.date<=ne))==null?void 0:Ae.date)!=null?Ve:null,M=e.weekStart}t({type:"SET_AVAILABILITY",days:he.days,nextAvailable:he.nextAvailable,selectedDate:de,weekStart:M})}catch(he){if(!I||H!==x.current)return;d({start:i,end:Ie(i,dt-1)}),v.current=null,t({type:"SET_AVAILABILITY",days:[],nextAvailable:null,selectedDate:null,weekStart:e.weekStart}),t({type:"SET_ERROR",error:he.message})}})(),()=>{I=!1}},[S==null?void 0:S.id,(ge=e.selectedStaff)==null?void 0:ge.id,i,c]);let D=ue(()=>Array.from({length:7},(I,H)=>Ie(o,e.weekStart+H)),[o,e.weekStart]),ae=ue(()=>{let I=new Map;for(let H of e.availability)I.set(H.date,H.slots);return I},[e.availability]),F=I=>u!=null&&I>=u.start&&I<=u.end,J=D.some(I=>ae.has(I)),P=e.firstAvailable&&!D.includes(e.firstAvailable.date)?e.firstAvailable.date:null,X=!q&&u!=null,O=u!=null&&P!=null,T=e.selectedStaff?Nt(e.selectedStaff):"anyone available",Q=X&&!e.firstAvailable&&!J,Le=g>=Lt,C=Math.max(1,Math.round(g/dt)),R=C===1?"month":`${C} months`,U=e.weekStart+7<Lt;G(()=>{var H;let I=(H=e.firstAvailable)==null?void 0:H.date;!I||q||!F(I)||ae.has(I)||t({type:"CLEAR_FIRST_AVAILABLE"})},[(ce=e.firstAvailable)==null?void 0:ce.date,q,u==null?void 0:u.start,u==null?void 0:u.end,e.availability]);let N=ue(()=>{let I=bt(D[0]),H=bt(D[6]);return I===H?I:`${I} / ${H}`},[D]),j=I=>{$("scheduler-date-select",{date:I,day_of_week:ht(I)}),F(I)?(Z(),t({type:"SELECT_DATE",date:I})):(v.current=I,s(Ie(o,Mt(o,I))))},Z=()=>{x.current++,t({type:"AVAIL_LOADING",loading:!1})},te=()=>{if(e.weekStart===0)return;let I=Math.max(0,e.weekStart-7);t({type:"SET_WEEK_START",weekStart:I});let H=Ie(o,I);F(H)?Z():(v.current=null,s(H))},le=()=>{if(!U)return;let I=e.weekStart+7;t({type:"SET_WEEK_START",weekStart:I});let H=Ie(o,I+6);F(H)?Z():(v.current=null,s(Ie(o,I)))},ie=async()=>{var I,H,pe,xe,ze;if(!(!S||w||g>=Lt)){b(!0);try{let De=await n.getAvailability({...e.comboServices.length>1?{serviceIds:e.comboServices.map(fe=>fe.id)}:{serviceId:S.id},staffId:(I=e.selectedStaff)==null?void 0:I.id,from:Ie(o,g),days:Math.min(dt,Lt-g)}),ve=(ze=(xe=(H=De.nextAvailable)==null?void 0:H.date)!=null?xe:(pe=De.days[0])==null?void 0:pe.date)!=null?ze:null;if(ve){t({type:"SET_WEEK_START",weekStart:Mt(o,ve)}),j(ve);return}h(fe=>Math.min(Lt,fe+dt))}catch{}b(!1)}},W=ue(()=>{var I;return e.selectedDate?(I=ae.get(e.selectedDate))!=null?I:[]:[]},[e.selectedDate,ae]),we=ue(()=>un(W),[W]),Ne=async()=>{var I;if(!(!e.selectedSlot||!e.selectedDate||!S)){m(null),z(!0);try{let H=await n.hold({date:e.selectedDate,slot:e.selectedSlot.time,serviceId:S.id,...e.comboServices.length>1?{serviceIds:e.comboServices.map(xe=>xe.id)}:{},staffId:(I=e.selectedStaff)==null?void 0:I.id,sessionId:e.sessionId});t({type:"SET_HOLD",hold:H,serverClock:n.serverClock()}),$("scheduler-datetime-continue",{date:e.selectedDate,slot_time:e.selectedSlot.time});let pe=Pe(e.lead.phoneNumber,e.lead.iso);pe&&n.funnel({phone:pe,event:"slot_selected",serviceName:S.name,holdId:H.holdId,...H.startTime?{slotStartTime:H.startTime}:{},...H.endTime?{slotEndTime:H.endTime}:{}}).catch(()=>{}),t({type:"GO_TO",screen:"priceConfirm"})}catch(H){H instanceof Ee&&/SLOT_TAKEN|expired/i.test(H.message)?(m("That time was just taken \u2014 please pick another."),v.current=e.selectedDate,f(pe=>pe+1)):m(H.message||"Could not hold that appointment slot.")}finally{z(!1)}}};return q&&u==null?r("div",{children:[r("div",{class:"zsv2-skeleton",style:{height:"52px",marginBottom:"12px"}}),r(qe,{count:2,height:40})]}):r("div",{class:"zsv2-screen",children:[r(He,{message:l!=null?l:e.error}),e.loyalty&&r(Pi,{state:e,dispatch:t,loyalty:!0}),r(mn,{monthLabel:N,loading:q,stripDates:D,isUnavailable:I=>F(I)&&!ae.has(I),selectedDate:e.selectedDate,onPickDate:j,canPrev:e.weekStart!==0,canNext:U,onPrev:te,onNext:le,groups:we,activeSlotTime:(Ge=e.selectedSlot)==null?void 0:Ge.time,onPickSlot:I=>{$("scheduler-slot-select",{date:e.selectedDate,slot_time:I.time,time_of_day:vt(I.time)}),t({type:"SELECT_SLOT",slot:I})},note:"All times shown in the location's timezone.",children:O?r("div",{class:"zsv2-banner",style:{display:"flex",justifyContent:"space-between",alignItems:"center",gap:"10px"},children:[r("span",{children:["Earliest opening with ",T]}),r("button",{type:"button",class:"zsv2-apply",style:{flexShrink:0,whiteSpace:"nowrap"},onClick:()=>{t({type:"SET_WEEK_START",weekStart:Mt(o,P)}),j(P)},children:["Go to ",Fe(P)]})]}):Q?r("div",{class:"zsv2-banner",style:{display:"flex",justifyContent:"space-between",alignItems:"center",gap:"10px"},children:[r("span",{children:["No appointment slots in the next ",R,"."]}),Le?e.selectedStaff?r("button",{type:"button",class:"zsv2-apply",style:{flexShrink:0,whiteSpace:"nowrap"},onClick:()=>t({type:"GO_TO",screen:"staff"}),children:"Choose another provider"}):null:r("button",{type:"button",class:"zsv2-apply",style:{flexShrink:0,whiteSpace:"nowrap"},disabled:w,onClick:ie,children:w?"Searching\u2026":"Check next month"})]}):null}),!e.loyalty&&r(Pi,{state:e}),r("div",{class:"zsv2-cta-sticky",children:r("button",{type:"button",class:"zsv2-btn",disabled:!e.selectedSlot||_,onClick:Ne,children:_?r("span",{class:"zsv2-spinner"}):"Continue"})})]})}function Mt(e,t){return Math.max(0,Math.floor(lt(e,t)/7)*7)}function Pi({state:e,dispatch:t,loyalty:n}){var _;let[o,i]=E(!1),s=e.selectedService;if(!s)return null;let c=je(s),f=e.comboServices.length>1?e.comboServices:[s],d=((_=e.selectedSlot)==null?void 0:_.endTime)&&fn(e.selectedSlot.time,e.selectedSlot.endTime)||f.reduce((z,w)=>{var b;return z+(Number((b=w.duration)==null?void 0:b.value)||0)},0)||void 0,v=f.reduce((z,w)=>{let b=yt(w,e.tier);return b==null?z:z+b},0)||null,x=v!=null?`${c}${(v/100).toFixed(2)}`:null,l=f.flatMap(z=>{var w;return z?((w=z.addons)!=null?w:[]).filter(b=>{var g;return((g=e.comboAddonIds[z.id])!=null?g:[]).includes(b.id)}):[]}),m=e.selectedStaff!=null?Nt(e.selectedStaff):"First Available";return r("div",{class:"zsv2-appt",children:[r("div",{class:"zsv2-appt-head",children:[r("h4",{children:"Appointment Details"}),n&&t&&r("button",{type:"button",class:"zsv2-appt-change","aria-expanded":o,onClick:()=>i(z=>!z),children:"Make changes"})]}),n&&t&&o&&r("div",{class:"zsv2-appt-sheet",role:"menu",children:[r("button",{type:"button",class:"zsv2-appt-opt",role:"menuitem",onClick:()=>{i(!1),t({type:"GO_TO",screen:"service"})},children:"Change service"}),r("button",{type:"button",class:"zsv2-appt-opt",role:"menuitem",onClick:()=>{i(!1),t({type:"GO_TO",screen:"staff"})},children:"Change staff"})]}),f.length>1?r(Y,{children:[r("strong",{children:[f.length," services"]}),r("ul",{class:"zsv2-cartlist tight",children:f.map(z=>{var w;return r("li",{children:[r("span",{children:z.name}),((w=z.duration)==null?void 0:w.value)!=null&&r("span",{children:[z.duration.value," min"]})]},z.id)})})]}):r("strong",{children:s.name}),e.selectedDate&&r("span",{children:[Fe(e.selectedDate),e.selectedSlot&&r(Y,{children:[" at ",e.selectedSlot.time]})]}),r("span",{children:m}),r("span",{children:[d!=null&&r(Y,{children:[d," min"]}),d!=null&&x&&r(Y,{children:" \xB7 "}),x]}),l.length>0&&r("span",{class:"zsv2-appt-add",children:["+ ",l.map(z=>z.name).join(", ")]}),e.offer&&r("span",{class:"zsv2-appt-offer",children:["\u{1F381} ",e.offer.title,e.offer.discountLabel&&r(Y,{children:[" \xB7 ",e.offer.discountLabel]})]})]})}function Bt({offer:e,variant:t="card"}){if(!e)return null;let n=e.discountLabel?`${e.title} \xB7 ${e.discountLabel}`:e.title;return t==="summary"?r("div",{class:"zsv2-offer-summary",children:["\u{1F381} ",n," \u2014 applied by the studio"]}):r("div",{class:"zsv2-appt-offer",children:[r("span",{class:"zsv2-appt-offer-title",children:["\u{1F381} ",n]}),r("span",{class:"zsv2-appt-offer-note",children:"Applied by the studio at your visit."})]})}function Mi({state:e,dispatch:t,api:n}){let[o,i]=E(!1),[s,c]=E(null),[f,u]=E(null),d=e.cart,v=()=>{t({type:"NEW_ITEM"}),t({type:"GO_TO",screen:"service"})},x=async m=>{if(e.cartId){c(null),t({type:"CART_BUSY",busy:!0});try{let _=await n.removeCartItem(m,e.cartId);t({type:"SET_CART",cart:_})}catch(_){c(_.message||"Could not remove that item."),t({type:"CART_BUSY",busy:!1})}}},l=async()=>{var _;if(!e.cartId||!d.length)return;let m=Pe(e.lead.phoneNumber,e.lead.iso);if(!m){c("A phone number is required to book.");return}c(null),u(null),i(!0);try{let z=`${e.lead.firstName} ${e.lead.lastName}`.trim(),w=await n.checkoutCart({cartId:e.cartId,phone:m,name:z||void 0,email:e.lead.email||void 0,platformClientId:e.platformClientId||void 0,offerId:(_=e.offer)==null?void 0:_.id});if($("scheduler-cart-checkout",{items:d.length,success:w.success}),w.paymentRequired&&w.cardOnFileLink){u(w.cardOnFileLink),i(!1);return}if(w.success){t({type:"BOOKED",appointmentId:w.appointmentId});return}c(w.message||"Could not complete the booking.")}catch(z){c(z.message||"Could not complete the booking.")}i(!1)};return d.length?r("div",{class:"zsv2-screen",children:[r(He,{message:s}),f?r("div",{class:"zsv2-banner",children:["A card on file is required to confirm."," ",r("a",{href:f,target:"_blank",rel:"noopener noreferrer",children:"Add your card"})," ","to finish."]}):null,r("div",{class:"zsv2-cart",children:d.map(m=>r("div",{class:"zsv2-cart-row",style:{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:"10px",padding:"10px 0"},children:[r("div",{children:[r("strong",{children:m.serviceName}),r("div",{style:{fontSize:"13px",opacity:.75,marginTop:"2px"},children:[Fe(m.date)," at ",m.slot,m.staffName?` \xB7 ${m.staffName}`:"",m.durationMinutes?` \xB7 ${m.durationMinutes} min`:""]})]}),r("button",{type:"button",disabled:e.cartBusy,onClick:()=>x(m.itemId),"aria-label":`Remove ${m.serviceName}`,style:{background:"none",border:"none",color:"#b91c1c",cursor:"pointer",fontSize:"13px",padding:"2px 4px",flexShrink:0},children:"Remove"})]},m.itemId))}),r(Bt,{offer:e.offer}),r("button",{type:"button",class:"zsv2-apply",style:{marginTop:"12px"},disabled:e.cartBusy,onClick:v,children:"+ Add another service"}),r("div",{class:"zsv2-cta-sticky",children:r("button",{type:"button",class:"zsv2-btn",disabled:o||e.cartBusy,onClick:l,children:o?r("span",{class:"zsv2-spinner"}):`Book ${d.length} appointment${d.length>1?"s":""}`})})]}):r("div",{class:"zsv2-screen",children:[r("div",{class:"zsv2-empty",style:{padding:"24px"},children:[r("h3",{children:"Your cart is empty"}),r("p",{children:"Add a service to get started."})]}),r("div",{class:"zsv2-cta-sticky",children:r("button",{type:"button",class:"zsv2-btn",onClick:v,children:"Add a service"})})]})}function Bi({hold:e,serverClock:t,onExpire:n}){let[o,i]=E(()=>or(e,t));G(()=>{i(or(e,t));let u=window.setInterval(()=>{let d=or(e,t);i(d),d<=0&&(window.clearInterval(u),n())},1e3);return()=>window.clearInterval(u)},[e,t,n]);let s=Math.max(0,Math.floor(o/6e4)),c=Math.max(0,Math.floor(o%6e4/1e3)),f=u=>String(u).padStart(2,"0");return r("div",{class:"zsv2-reserve",role:"status","aria-live":"polite",children:[r("span",{children:"Appointment slot reserved for:"}),r("span",{class:"zsv2-reserve-pill",children:["\u23F1"," ",r("b",{children:[f(s),":",f(c)]})]})]})}function or(e,t){let n=Date.parse(e.expiresAt);if(Number.isNaN(n))return 0;if(t){let o=Date.now()-t.capturedAtMs,i=t.serverDateMs+o;return n-i}return n-Date.now()}function Ft(e){let t=e.replace(/\D/g,"");return/^4/.test(t)?"visa":/^(5[1-5]|222[1-9]|22[3-9]|2[3-6]|27[01]|2720)/.test(t)?"mastercard":/^3[47]/.test(t)?"amex":/^(6011|65|64[4-9]|622)/.test(t)?"discover":"unknown"}function xt(e){switch(e){case"amex":return{lengths:[15],cvv:4};case"visa":return{lengths:[13,16,19],cvv:3};case"mastercard":return{lengths:[16],cvv:3};case"discover":return{lengths:[16,19],cvv:3};default:return{lengths:[12,13,14,15,16,17,18,19],cvv:3}}}function sa(e){let t=e.replace(/\D/g,"");if(t.length<12)return!1;let n=0,o=!1;for(let i=t.length-1;i>=0;i--){let s=t.charCodeAt(i)-48;if(s<0||s>9)return!1;o&&(s*=2,s>9&&(s-=9)),n+=s,o=!o}return n%10===0}function Fi(e){let t=e.replace(/\D/g,"");return sa(t)&&xt(Ft(t)).lengths.includes(t.length)}function Ui(e,t){let[n,o]=e.split("/"),i=parseInt(n||"",10),s=parseInt(o||"",10);if(!(i>=1&&i<=12)||!(s>=0&&s<=99))return!1;let c=2e3+s,f=t.getFullYear(),u=t.getMonth()+1;return!(c<f||c===f&&i<u)}function Hi(e,t){return new RegExp(`^\\d{${xt(t).cvv}}$`).test(e.trim())}function yn(e){switch(e){case"visa":return"Visa";case"mastercard":return"Mastercard";case"amex":return"Amex";case"discover":return"Discover";default:return""}}var aa="The studio confirms eligibility and applies the offer at your visit. The total shown here does not include it.",la="in-studio code, confirm eligibility and apply at checkout";function xn(e,t=new Date){if(!e)return null;if(!e.lastVisitDate)return e;let n=new Date(`${e.lastVisitDate}T00:00:00Z`);return n.setUTCDate(n.getUTCDate()+1),n.setUTCHours(10),t.getTime()<n.getTime()?e:null}function _n(e,t){return!!e&&t.trim().toUpperCase()===e.code.toUpperCase()}function Gi(e,t){return e.lastVisitDate?!!t&&t.slice(0,10)<=e.lastVisitDate:!0}function Vi(e){let t=new Date(`${e.lastVisitDate}T00:00:00Z`).toLocaleDateString("en-US",{month:"long",day:"numeric",timeZone:"UTC"});return`This offer ends on ${t}. Choose a time on or before ${t} to use it.`}function Wi(e){var t;return(t=e.appliedNote)!=null?t:aa}function qi(e){var t;return`PROMO ${e.code} - ${(t=e.staffNote)!=null?t:la}`}var kn=null;function Yi({state:e,dispatch:t,api:n,cancellationPolicyText:o,cancellationPolicyUrl:i}){var A,B,re,_e,ke,Me,Ue,We,kt,St,Ce,wt,zt,ir,sr,ar,lr,cr,dr,ur,pr,fr,mr,gr,vr,br,hr,yr,xr,_r,kr,Sr,wr,zr,Cr,$r,Er,Tr;let[s,c]=E(!1),[f,u]=E(!1),[d,v]=E(null),[x,l]=E(null),m=e.selectedService,_=je(m),z=!m||e.comboServices.length>1?[]:(A=e.comboAddonIds[m.id])!=null?A:[],[w,b]=E(""),[g,h]=E(""),[S,q]=E(""),[D,ae]=E(""),[F,J]=E({}),[P,X]=E(null),[O,T]=E(null),Q=oe(null),Le=oe(null),C=oe(null),R=Ft(w),U=Pe(e.lead.phoneNumber,e.lead.iso),N=e.cardStatus,j=!!(N!=null&&N.required)&&!(N!=null&&N.hasCardOnFile),Z=!N&&!e.cardStatusLoading,te=w.replace(/\s/g,""),ie=xt(Ft(te)).lengths.includes(te.length)&&g.replace(/\D/g,"").length===4&&S.trim().length>=3,W=async()=>{var k,L;if(!U)return null;T(null),t({type:"CARD_STATUS_LOADING",loading:!0});try{let K=await n.cardStatus({phone:U,email:e.lead.email||void 0,platformClientId:(k=e.platformClientId)!=null?k:void 0,tier:(L=e.tier)!=null?L:"new"});return t({type:"SET_CARD_STATUS",status:K}),rt(!!K.hasCardOnFile),K}catch(K){return t({type:"CARD_STATUS_LOADING",loading:!1}),T(K.message||"Could not check card status."),null}},we=()=>{if(e.cardCollectCompleteUrl)return Promise.resolve(e.cardCollectCompleteUrl);if(!U)return Promise.resolve(null);if(kn)return kn;let k=(async()=>{var L,K,ee,me;t({type:"CARD_COLLECTING",collecting:!0}),t({type:"SET_CARD_COLLECT",completeUrl:null,message:null});try{let $e=await n.collectCard({phone:U,callerName:`${e.lead.firstName} ${e.lead.lastName}`.trim()||e.lead.firstName,email:e.lead.email||void 0,platformClientId:(L=e.platformClientId)!=null?L:void 0});return t({type:"SET_CARD_COLLECT",completeUrl:(K=$e.completeUrl)!=null?K:null,message:$e.completeUrl?null:(ee=$e.message)!=null?ee:"Card capture is unavailable right now."}),(me=$e.completeUrl)!=null?me:null}catch($e){return t({type:"SET_CARD_COLLECT",completeUrl:null,message:$e.message||"Could not start card capture."}),null}finally{t({type:"CARD_COLLECTING",collecting:!1}),kn=null}})();return kn=k,k};G(()=>{!m||e.cardStatusLoading||(async()=>{var L;let k=(L=e.cardStatus)!=null?L:await W();k&&k.required&&!k.hasCardOnFile&&!e.cardCollectCompleteUrl&&!e.cardCollecting&&await we()})()},[m==null?void 0:m.id,(B=e.cardStatus)==null?void 0:B.required,(re=e.cardStatus)==null?void 0:re.hasCardOnFile]);let Ne=(We=(Me=(_e=e.selectedStaff)==null?void 0:_e.id)!=null?Me:(ke=e.hold)==null?void 0:ke.staffId)!=null?We:(Ue=e.selectedSlot)==null?void 0:Ue.staffId;G(()=>{if(!m||!e.selectedSlot||!e.selectedDate)return;let k=!0;return(async()=>{var L;t({type:"PRICE_LOADING",loading:!0});try{let K=Pe(e.lead.phoneNumber,e.lead.iso),ee=await n.price({serviceId:m.id,...e.comboServices.length>1?{serviceIds:e.comboServices.map(me=>me.id)}:{},staffId:Ne,tier:(L=e.tier)!=null?L:void 0,phone:K,email:e.lead.email||void 0});if(!k)return;t({type:"SET_PRICE",price:ee})}catch{if(!k)return;t({type:"SET_PRICE",price:{supported:!1}})}})(),()=>{k=!1}},[m==null?void 0:m.id,Ne,e.tier]);let ge=xn((St=(kt=e.config)==null?void 0:kt.preferences)==null?void 0:St.promoBanner),ce=!!d&&_n(ge,d),Ge=async()=>{if(!(!m||!e.promoCode.trim())){if(_n(ge,e.promoCode)){if(!Gi(ge,e.selectedDate)){t({type:"SET_PROMO_ERROR",err:Vi(ge)});return}t({type:"SET_PROMO_ERROR",err:null}),v(ge.code),u(!1),$("scheduler-offer-code-apply",{offer_code:ge.code});return}c(!0),t({type:"SET_PROMO_ERROR",err:null});try{let k=await n.verifyPromo({code:e.promoCode.trim(),serviceId:m.id});k.valid?(v(k.code),u(!1)):t({type:"SET_PROMO_ERROR",err:k.message||"That promo code is not valid for this service."})}catch(k){t({type:"SET_PROMO_ERROR",err:k.message})}finally{c(!1)}}},I=()=>{v(null),t({type:"SET_PROMO",promoCode:""})},H=()=>{t({type:"SET_TOAST",toast:{type:"error",message:"Your hold expired \u2014 please pick again."}}),t({type:"CLEAR_HOLD"}),t({type:"GO_TO",screen:"slot"})},pe=!e.policyConsent||e.booking||e.cardStatusLoading||Z||j&&!ie,xe=async()=>{var k,L,K,ee,me,$e,Ir,Ar,Or,Rr;if(!(!m||!e.selectedDate||!e.selectedSlot||!e.policyConsent)&&!pe){if(l(null),$("scheduler-book-submit",{service_name:m.name,provider_name:et(e.selectedStaff),date:e.selectedDate,slot_time:e.selectedSlot.time,is_first_available:e.selectedStaff==null,card_required:j,addon_count:e.comboServices.length>1?Object.values(e.comboAddonIds).reduce((be,Ct)=>be+Ct.length,0):z.length}),j){let be={};if(Fi(te)||(be.num="Enter a valid card number"),Ui(g,new Date)||(be.exp="Expired or invalid"),Hi(S,R)||(be.cvv=`${R==="amex"?4:3} digits`),J(be),be.num||be.exp||be.cvv)return;X(null)}if(t({type:"BOOKING",booking:!0}),j){let be=(k=e.cardCollectCompleteUrl)!=null?k:await we();if(!be){X(e.cardCollectMessage||"Card capture is unavailable right now. Please try again."),$("scheduler-book-failure",{error_type:"card_collect_unavailable",stage:"card"}),t({type:"BOOKING",booking:!1});return}let[Ct,Ht]=g.split("/"),pt;try{pt=await n.submitCard(be,{name:`${e.lead.firstName} ${e.lead.lastName}`.trim()||e.lead.firstName,number:te,cvv:S.trim(),exp_month:parseInt(Ct||"0",10),exp_year:2e3+parseInt(Ht||"0",10),address_postal_code:D.trim()})}catch{X("Network error while saving your card. Please try again."),$("scheduler-book-failure",{error_type:"network_error",stage:"card"}),t({type:"BOOKING",booking:!1});return}if(!pt.success){X(pt.error||"We could not save that card. Check the details and try again."),$("scheduler-book-failure",{error_type:pt.error||"card_declined",stage:"card"}),t({type:"BOOKING",booking:!1});return}}try{let be=Pe(e.lead.phoneNumber,e.lead.iso),Ct=e.suggestedAddons.filter(ft=>z.includes(ft.id)),Ht=hi({tier:e.tier,price:e.price,service:m,staff:e.selectedStaff,addons:Ct}),pt=ce?[Ht,qi(ge)].filter(Boolean).join(" | "):Ht,Xe=await n.book({phone:be,name:`${e.lead.firstName} ${e.lead.lastName}`.trim()||e.lead.firstName,email:e.lead.email||void 0,date:e.selectedDate,slot:e.selectedSlot.time,...e.comboServices.length>1?{serviceIds:e.comboServices.map(ft=>ft.id),...Object.keys(e.comboAddonIds).length?{serviceAddonIds:e.comboAddonIds}:{}}:{serviceId:m.id},staffId:(L=e.selectedStaff)==null?void 0:L.id,holdId:(K=e.hold)==null?void 0:K.holdId,note:pt,platformClientId:(ee=e.platformClientId)!=null?ee:void 0,promoCode:ce?void 0:d!=null?d:void 0,offerId:(me=e.offer)==null?void 0:me.id,addonIds:z.length?z:void 0});if(Xe.success===!1){let ft=/SLOT_TAKEN|already booked|no longer available|not available/i.test(`${($e=Xe.reason)!=null?$e:""} ${(Ir=Xe.error)!=null?Ir:""}`),Dr=ft?"That time was just taken \u2014 please pick another.":ct;l(Dr),t({type:"SET_TOAST",toast:{type:"error",message:Dr}}),$("scheduler-book-failure",{error_type:Xe.reason||Xe.error||"platform_rejected",stage:"book"}),t({type:"BOOKING",booking:!1}),ft&&(t({type:"CLEAR_HOLD"}),t({type:"GO_TO",screen:"slot"}));return}let is=(Ar=e.selectedSlot.endTime)!=null?Ar:Ze?ji(e.selectedSlot.time,Ze).split("\u2013")[1]:void 0;$("scheduler-book-success",{booking_id:Xe.appointmentId,service_name:m.name,provider_name:et(e.selectedStaff),date:e.selectedDate,start_time:e.selectedSlot.time,end_time:is,price:de!=null?de/100:void 0,currency:(Rr=(Or=m.price)==null?void 0:Or.metadata)==null?void 0:Rr.currency}),t({type:"BOOKED",appointmentId:Xe.appointmentId,alreadyBooked:Xe.alreadyBooked})}catch(be){if(be instanceof Ee&&be.status===403){l(Pt),$("scheduler-book-failure",{error_type:"forbidden",stage:"book"}),t({type:"BOOKING",booking:!1});return}if(be instanceof Ee&&/SLOT_TAKEN|expired/i.test(be.message)){l("That time was just taken \u2014 please pick another."),$("scheduler-book-failure",{error_type:"slot_taken",stage:"book"}),t({type:"BOOKING",booking:!1}),t({type:"CLEAR_HOLD"}),t({type:"GO_TO",screen:"slot"});return}l(ct),$("scheduler-book-failure",{error_type:(be==null?void 0:be.message)||"unknown",stage:"book"}),t({type:"BOOKING",booking:!1})}}},ze=e.suggestedAddons.filter(k=>z.includes(k.id)),De=ze.reduce((k,L)=>k+L.priceCents,0),ve=(Ce=m==null?void 0:m.tiers)!=null?Ce:null,fe=e.tier==="new"&&(wt=ve==null?void 0:ve.intro)!=null?wt:null,Ae=(ir=(zt=ve==null?void 0:ve.standard)!=null?zt:m==null?void 0:m.fromCents)!=null?ir:null,Ve=(ve==null?void 0:ve.member)!=null,he=(sr=e.price)!=null&&sr.supported?e.price.surcharge:void 0,Oe=(dr=(cr=he==null?void 0:he.amountCents)!=null?cr:(lr=(ar=e.selectedStaff)==null?void 0:ar.surcharge)==null?void 0:lr.amountCents)!=null?dr:0,de,M;if((ur=e.price)!=null&&ur.supported&&e.price.finalCents!=null)de=e.price.finalCents+De,M=e.price.originalCents!=null&&e.price.originalCents!==e.price.finalCents?e.price.originalCents+De:null;else{let k=fe!=null?fe:Ae;de=k!=null?k+Oe+De:null,M=fe!=null&&Ae!=null&&Ae>fe?Ae+Oe+De:null}let V=e.comboServices.length>1,ne=k=>{var L,K,ee,me,$e;return($e=(me=(ee=e.tier==="new"?(L=k.tiers)==null?void 0:L.intro:void 0)!=null?ee:(K=k.tiers)==null?void 0:K.standard)!=null?me:k.fromCents)!=null?$e:0},Te=k=>{var L;return((L=k.addons)!=null?L:[]).filter(K=>{var ee;return((ee=e.comboAddonIds[k.id])!=null?ee:[]).includes(K.id)})},Je=V?e.comboServices.reduce((k,L)=>k+Te(L).reduce((K,ee)=>K+ee.priceCents,0),0):0;if(V){let k=(pr=e.price)!=null&&pr.supported?e.price.finalCents:null;de=k!=null?k+Je:e.comboServices.reduce((L,K)=>L+ne(K),0)+Je,M=null}let nt=M!=null&&de!=null&&M>de,ut=`${e.lead.firstName} ${e.lead.lastName}`.trim()||e.lead.firstName,Ze=V?e.comboServices.reduce((k,L)=>{var K;return k+(((K=L.duration)==null?void 0:K.value)||0)+Te(L).reduce((ee,me)=>ee+(me.durationMinutes||0),0)},0):(fr=m==null?void 0:m.duration)==null?void 0:fr.value,y=[];if((mr=e.price)!=null&&mr.supported&&((gr=e.price.lines)!=null&&gr.length))for(let k of e.price.lines)y.push({name:k.name,amountCents:k.amountCents,originalCents:(vr=k.originalCents)!=null?vr:null});else{let k=fe!=null?fe:Ae;k!=null&&y.push({name:(br=m==null?void 0:m.name)!=null?br:"Service",amountCents:k,originalCents:fe!=null&&Ae!=null&&Ae>fe?Ae:null}),Oe>0&&y.push({name:(_r=(xr=he==null?void 0:he.label)!=null?xr:(yr=(hr=e.selectedStaff)==null?void 0:hr.surcharge)==null?void 0:yr.label)!=null?_r:"Provider upgrade",amountCents:Oe})}if(y.length>0&&(y[0].sub=`${Ze!=null?`${Ze} min with `:"With "}${et(e.selectedStaff)}`),V){let k=(kr=e.price)!=null&&kr.supported?(Sr=e.price.lines)!=null?Sr:[]:[],L=new Map,K="";for(let ee of k){let me=e.comboServices.find($e=>$e.name===ee.name);if(me)K=me.name;else if(K){let $e=(wr=L.get(K))!=null?wr:[];$e.push({name:ee.name,amountCents:ee.amountCents}),L.set(K,$e)}}y.length=0;for(let ee of e.comboServices){y.push({name:ee.name,sub:((zr=ee.duration)==null?void 0:zr.value)!=null?`${ee.duration.value} min`:void 0,amountCents:ne(ee)});for(let me of(Cr=L.get(ee.name))!=null?Cr:[])y.push({name:me.name,amountCents:me.amountCents});for(let me of Te(ee))y.push({name:`+ ${me.name}`,amountCents:me.priceCents})}y.length>0&&(y[0].sub=`${y[0].sub?y[0].sub+" \xB7 ":""}with ${et(e.selectedStaff)}`)}for(let k of ze)y.push({name:k.name,amountCents:k.priceCents});return r("div",{class:"zsv2-screen",onKeyDown:k=>pn(k,()=>!pe&&xe()),children:[r(He,{message:x}),r("div",{class:"zsv2-label",children:"Your Details"}),r("div",{class:"zsv2-you",children:[r("strong",{children:ut}),r("span",{children:[e.lead.dial," ",e.lead.phoneNumber]})]}),r("div",{class:"zsv2-divider"}),r("div",{class:"zsv2-when",children:[e.selectedDate&&r("div",{children:[r("span",{class:"zsv2-ico",children:r(ca,{})})," ",Fe(e.selectedDate)]}),e.selectedSlot&&(()=>{let k=e.selectedSlot.endTime,L=k&&fn(e.selectedSlot.time,k)||Ze;return r("div",{children:[r("span",{class:"zsv2-ico",children:r(da,{})})," ",ji(e.selectedSlot.time,L,k),L!=null&&r(Y,{children:[" (",L," min duration)"]})]})})()]}),r(Bt,{offer:e.offer}),e.hold&&r(Bi,{hold:e.hold,serverClock:e.serverClock,onExpire:H}),r("div",{class:"zsv2-divider"}),e.cardStatusLoading&&!N?r("div",{class:"zsv2-card-block",children:r(qe,{count:2,height:44})}):Z?O&&r("div",{class:"zsv2-card-block",children:r("div",{class:"zsv2-err show",children:O})}):N!=null&&N.required?N.hasCardOnFile?r("div",{class:"zsv2-card-ok",children:[r("strong",{children:"\u2713 Card on file"}),r("span",{class:"zsv2-badge-green",children:"\u{1F512} No charge today"})]}):r("div",{class:"zsv2-card-block",children:[r("div",{class:"zsv2-card-head",children:[r("span",{class:"zsv2-label",children:"Card on file"}),r("span",{class:"zsv2-badge-green",children:"\u{1F512} No charge today"})]}),r("p",{class:"zsv2-note-muted",children:"We keep a card on file to secure your appointment. You won't be charged today \u2014 no deposit required."}),r("div",{class:"zsv2-cardform",children:[r("div",{children:[r("input",{class:`zsv2-input ${F.num?"err":""}`,value:w,inputMode:"numeric",autocomplete:"cc-number",placeholder:"Card number",enterkeyhint:"next",onInput:k=>{var me;let L=k.target.value.replace(/\D/g,"").slice(0,19),K=L.replace(/(.{4})/g,"$1 ").trim();b(K),F.num&&J($e=>({...$e,num:void 0}));let ee=Math.max(...xt(Ft(L)).lengths);L.length>=ee&&((me=Q.current)==null||me.focus())}}),(F.num||yn(R))&&r("div",{style:{display:"flex",justifyContent:"space-between",marginTop:"4px"},children:[r("span",{class:"zsv2-cardform-err",children:($r=F.num)!=null?$r:""}),yn(R)&&r("span",{class:"zsv2-cardform-brand",children:yn(R)})]})]}),r("div",{class:"zsv2-card-row3",children:[r("div",{children:[r("input",{ref:Q,class:`zsv2-input ${F.exp?"err":""}`,value:g,inputMode:"numeric",autocomplete:"cc-exp",placeholder:"MM / YY",enterkeyhint:"next",onInput:k=>{var K;let L=k.target.value.replace(/\D/g,"").slice(0,4);h(L.length>2?L.slice(0,2)+"/"+L.slice(2):L),F.exp&&J(ee=>({...ee,exp:void 0})),L.length===4&&((K=Le.current)==null||K.focus())}}),F.exp&&r("span",{class:"zsv2-cardform-err",children:F.exp})]}),r("div",{children:[r("input",{ref:Le,class:`zsv2-input ${F.cvv?"err":""}`,value:S,inputMode:"numeric",autocomplete:"cc-csc",placeholder:"CVC",enterkeyhint:"next",onInput:k=>{var K;let L=k.target.value.replace(/\D/g,"").slice(0,4);q(L),F.cvv&&J(ee=>({...ee,cvv:void 0})),L.length===xt(R).cvv&&((K=C.current)==null||K.focus())}}),F.cvv&&r("span",{class:"zsv2-cardform-err",children:F.cvv})]}),r("div",{children:r("input",{ref:C,class:"zsv2-input",value:D,autocomplete:"postal-code",placeholder:"ZIP",enterkeyhint:"go",onInput:k=>ae(k.target.value)})})]}),(P||e.cardCollectMessage&&!e.cardCollectCompleteUrl)&&r("div",{class:"zsv2-err show",children:P!=null?P:e.cardCollectMessage})]})]}):null,r("label",{class:"zsv2-check",style:{marginTop:"16px"},children:[r("input",{type:"checkbox",checked:e.policyConsent,onChange:k=>t({type:"SET_POLICY",consent:k.target.checked})}),r("span",{children:["I accept the"," ",i?r("a",{href:i,target:"_blank",rel:"noopener noreferrer",onClick:k=>k.stopPropagation(),style:{color:"inherit",textDecoration:"underline"},children:r("strong",{children:"cancellation & no-show policy"})}):r("strong",{children:"cancellation & no-show policy"}),o?`: ${o}`:"."]})]}),r("div",{class:"zsv2-divider"}),d?r("div",{class:"zsv2-promo-wrap",children:[r("div",{class:"zsv2-promo-applied",children:[r(Ki,{}),r("span",{children:[r("strong",{children:d.toUpperCase()})," ",ce?"added \u2713":"applied \u2713"]}),r("button",{type:"button",class:"rm",onClick:I,disabled:s,children:"Remove"})]}),r("p",{class:`zsv2-promo-fine ${ce?"offer":""}`,children:ce?Wi(ge):"Your promo code will be redeemed at checkout if applicable. Discount may vary by service."})]}):f?r("div",{class:"zsv2-promo-open",children:[r("div",{class:"zsv2-promo-row",children:[r("input",{class:"zsv2-input",placeholder:"Promo code",value:e.promoCode,autoFocus:!0,enterkeyhint:"go",onInput:k=>t({type:"SET_PROMO",promoCode:k.target.value}),onKeyDown:k=>{k.key==="Enter"&&(k.preventDefault(),k.stopPropagation(),e.promoCode.trim()&&!s&&Ge())}}),r("button",{type:"button",class:"zsv2-apply",disabled:!e.promoCode.trim()||s||!((Er=e.price)!=null&&Er.supported)&&!_n(ge,e.promoCode),onClick:Ge,children:s?"\u2026":"Apply"}),r("button",{type:"button",class:"zsv2-apply","aria-label":"Cancel promo code",onClick:()=>{u(!1),t({type:"SET_PROMO",promoCode:""})},children:"\u2715"})]}),e.promoError&&r("div",{class:"zsv2-err show",children:e.promoError})]}):r("button",{type:"button",class:"zsv2-promo-toggle",onClick:()=>u(!0),children:[r("span",{class:"tkt",children:r(Ki,{})}),"Add promo code",r("span",{class:"chev",children:"\u203A"})]}),r("span",{class:"zsv2-label",children:"Booking summary"}),r("div",{class:"zsv2-cart",children:[y.map((k,L)=>r("div",{class:"zsv2-cart-row",children:[r("div",{class:"zsv2-cart-item",children:[r("span",{class:"nm",children:k.name}),k.sub&&r("span",{class:"sub",children:k.sub})]}),r("span",{class:"amt",children:[k.originalCents!=null&&k.originalCents>k.amountCents&&r("span",{class:"zsv2-strike",children:Be(k.originalCents,_)}),k.amountCents===0?"Free":Be(k.amountCents,_)]})]},L)),((Tr=e.price)==null?void 0:Tr.reason)&&r("span",{class:"zsv2-price-reason",children:e.price.reason})]}),r("div",{class:"zsv2-pay",children:[r("div",{class:"zsv2-pay-row total",children:[r("span",{children:"Total"}),r("span",{children:de!=null?r(Y,{children:[nt&&r("span",{class:"zsv2-strike",children:Be(M,_)}),de===0?"Free":Be(de,_)]}):"Priced at the studio"})]}),r("div",{class:"zsv2-pay-row",children:[r("span",{class:"zsv2-pay-now",children:"Due today"}),r("span",{class:"zsv2-pay-now",children:[_,"0.00"]})]}),r("div",{class:"zsv2-pay-row venue",children:[r("span",{children:"Pay in studio"}),r("span",{children:de!=null?Be(de,_):"Priced at the studio"})]})]}),r(Bt,{offer:e.offer,variant:"summary"}),Ve&&r("p",{class:"zsv2-member-note",children:"Have a membership? Benefits will be applied at the studio."}),r("div",{class:"zsv2-cta-sticky",children:r("button",{type:"button",class:"zsv2-btn",disabled:pe,onClick:xe,children:e.booking?r("span",{class:"zsv2-spinner"}):"Confirm Booking"})})]})}function ji(e,t,n){if(n)return`${e}\u2013${n}`;if(!t)return e;let o=e.match(/(\d+):(\d+)\s*(AM|PM)/i);if(!o)return e;let i=+o[1]%12;/pm/i.test(o[3])&&(i+=12);let s=i*60+ +o[2],c=s+t,f=u=>{let d=Math.floor(u/60)%24,v=d>=12?"PM":"AM";return d=d%12||12,`${d}:${String(u%60).padStart(2,"0")} ${v}`};return`${f(s)}\u2013${f(c)}`}function ca(){return r("svg",{viewBox:"0 0 24 24",width:"18",height:"18",fill:"none",stroke:"currentColor","stroke-width":"2","stroke-linecap":"round","stroke-linejoin":"round",children:[r("rect",{x:"3",y:"4",width:"18",height:"18",rx:"2"}),r("path",{d:"M16 2v4M8 2v4M3 10h18"})]})}function da(){return r("svg",{viewBox:"0 0 24 24",width:"18",height:"18",fill:"none",stroke:"currentColor","stroke-width":"2","stroke-linecap":"round","stroke-linejoin":"round",children:[r("circle",{cx:"12",cy:"12",r:"9"}),r("path",{d:"M12 7v5l3 2"})]})}function Ki(){return r("svg",{viewBox:"0 0 24 24",width:"17",height:"17",fill:"none",stroke:"currentColor","stroke-width":"2","stroke-linecap":"round","stroke-linejoin":"round",children:[r("path",{d:"M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1a2 2 0 0 0 0 4v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2 2 0 0 0 0-4Z"}),r("path",{d:"M13 7v2M13 15v2"})]})}function Ji({state:e,dispatch:t,api:n,onClose:o}){var _,z,w;let[i,s]=E(!1),c=e.selectedService,f=Re==="after"&&!!((_=e.bookingResult)!=null&&_.rebook);if(i)return r("div",{class:"zsv2-success",children:[r("h2",{children:"Booking cancelled"}),r("p",{class:"zsv2-success-sub",children:"Nothing was charged."}),r("button",{type:"button",class:"zsv2-btn",style:{marginTop:"20px"},onClick:()=>t({type:"REBOOK_RETRY"}),children:"Pick another time"})]});let u=je(c),d=e.comboServices.length>1?e.comboServices:c?[c]:[],v=d.length>1,x=d.flatMap(b=>{var g;return((g=b.addons)!=null?g:[]).filter(h=>{var S;return((S=e.comboAddonIds[b.id])!=null?S:[]).includes(h.id)})}),l=x.reduce((b,g)=>b+g.priceCents,0),m=(z=e.price)!=null&&z.supported&&e.price.finalCents!=null?e.price.finalCents+l:null;return r("div",{class:"zsv2-success",children:[r("div",{class:"zsv2-success-check",children:"\u2713"}),r("h2",{children:["You're booked",e.lead.firstName?`, ${e.lead.firstName}`:"","!"]}),r("p",{class:"zsv2-success-sub",children:(w=e.bookingResult)!=null&&w.alreadyBooked?"This appointment was already booked.":"We can't wait to see you."}),r("div",{class:"zsv2-success-card",children:[v?r("div",{class:"zsv2-summary-row",children:[r("span",{class:"k",children:"Services"}),r("span",{class:"v zsv2-success-services",children:d.map(b=>{var g;return r("span",{children:[b.name,((g=b.duration)==null?void 0:g.value)!=null&&r("em",{children:[" \xB7 ",b.duration.value," min"]})]},b.id)})})]}):c&&r(Ut,{k:"Service",v:c.name}),e.selectedDate&&e.selectedSlot&&r(Ut,{k:"When",v:`${Fe(e.selectedDate)} \xB7 ${e.selectedSlot.time}${e.selectedSlot.endTime?`\u2013${e.selectedSlot.endTime}`:""}`}),r(Ut,{k:"With",v:et(e.selectedStaff)}),x.length>0&&r(Ut,{k:"Add-ons",v:x.map(b=>b.name).join(", ")}),m!=null&&r(Ut,{k:"Pay in studio",v:Be(m,u)})]}),f&&r(Ei,{state:e,api:n,onCancelled:()=>s(!0)}),e.lead.email&&r("div",{class:"zsv2-email-sent",children:["\u2713 Confirmation & reminders will be sent to ",r("strong",{children:e.lead.email})]}),r("button",{type:"button",class:"zsv2-btn",style:{marginTop:"20px"},onClick:o,children:"Done"})]})}function Ut({k:e,v:t}){return r("div",{class:"zsv2-summary-row",children:[r("span",{class:"k",children:e}),r("span",{class:"v",children:t})]})}var ua={service:1,staff:2,slot:3,cart:4,priceConfirm:5},Sn={identify:"Book an Appointment",service:"Select a Service",staff:"Select your provider",slot:"Select Date & Time",cart:"Your Cart",priceConfirm:"Confirm Booking",success:"Booking Confirmed"};function Zi({open:e,onClose:t,apiBase:n,entityId:o,websiteId:i,config:s,launchTarget:c,launchTick:f,loyalty:u,offerId:d,onTheme:v}){var ce,Ge,I,H,pe,xe,ze,De,ve,fe,Ae,Ve,he,Oe,de;let x=ue(()=>new en(n,o),[n,o]),l=oe(!1),m=oe(!1),[_,z]=E(!!u),w=oe(!1),[b,g]=E(null),[h,S]=Pn(Po,void 0,()=>Gn(No(),sn())),q=oe(!1),D=oe(!1),ae=oe(!1),F=oe(!1);G(()=>{D.current||(D.current=!0,$("page-view",{page_entry_time:It(),page_type:"embed_widget_page",widget_loaded:!0}))},[o,i]),G(()=>{e&&(ae.current=!0)},[e]);let J=((Ge=(ce=h.config)==null?void 0:ce.preferences)==null?void 0:Ge.widgetEnabled)===!1,P=(I=h.config)==null?void 0:I.booking,X=(P==null?void 0:P.available)===!1,O=X&&(H=P==null?void 0:P.fallbackUrl)!=null?H:null,T=X&&(pe=P==null?void 0:P.bookingPageUrl)!=null?pe:null,Q=O?"iframe":T?"link":"none",Le=oe(!1);G(()=>{var V,ne;let M=e&&X&&!h.configLoading&&!J;M&&!Le.current&&$("scheduler-booking-unavailable-view",{reason:(V=P==null?void 0:P.reason)!=null?V:"UNKNOWN",fallback:Q,has_branded_link:!!O,booking_page_url:(ne=O!=null?O:T)!=null?ne:void 0}),Le.current=M},[e,X,h.configLoading,J,P==null?void 0:P.reason,Q,O,T]);let C=Qt(M=>{var V,ne;$("scheduler-booking-fallback-click",{reason:(V=P==null?void 0:P.reason)!=null?V:"UNKNOWN",fallback:Q,surface:M,booking_page_url:(ne=O!=null?O:T)!=null?ne:void 0})},[P==null?void 0:P.reason,Q,O,T]),R=Qt(()=>C("iframe-escape"),[C]),U=Qt(()=>C("notice-link"),[C]),N=oe(!1);G(()=>{let M=e&&h.screen==="identify"&&!_&&!h.configLoading&&!J&&!X;M&&!N.current&&$("leadform-view",{form_entry_time:new Date().toISOString(),form_id:"zoca-embed-form"}),N.current=M},[e,h.screen,_,h.configLoading,J,X]),G(()=>{e&&S({type:"SET_LAUNCH_SEARCH",search:c!=null?c:null})},[f,e]),G(()=>{h.screen==="success"&&h.bookingResult&&(F.current=!0)},[h.screen,h.bookingResult]),G(()=>{let M=()=>{$("page-exit",{page_exit_time:new Date().toISOString(),time_on_page:At(),form_was_opened:ae.current,form_was_submitted:F.current,page_type:"embed_widget_page"})},V=()=>{document.visibilityState==="hidden"&&M()};return window.addEventListener("beforeunload",M),document.addEventListener("visibilitychange",V),()=>{window.removeEventListener("beforeunload",M),document.removeEventListener("visibilitychange",V)}},[]),G(()=>{!e||q.current||(q.current=!0,S({type:"CONFIG_LOADING",loading:!0}),S({type:"SERVICES_LOADING",loading:!0}),x.getConfig().then(M=>{var V;S({type:"SET_CONFIG",config:M}),yo(o,M.businessName),v==null||v(on((V=M.preferences)==null?void 0:V.theme))}).catch(M=>{S({type:"CONFIG_LOADING",loading:!1}),S({type:"SET_ERROR",error:M.message})}),(async()=>{try{let M=[],V=1;for(let ne=0;ne<20;ne++){let Te=await x.getServices({page:V,limit:50});if(M.push(...Te.services),S({type:"SET_SERVICES",services:[...M]}),!Te.hasMore||Te.services.length===0)break;V+=1}}catch{S({type:"SERVICES_LOADING",loading:!1})}finally{S({type:"SERVICES_COMPLETE"})}})())},[e,x]),G(()=>{!e||!u||w.current||(w.current=!0,x.identify({clientId:u.clientId}).then(M=>g(M)).catch(()=>g("error")))},[e,u,x]),G(()=>{var Je,nt;if(!e||!u||l.current||b==null)return;if(b==="error"){l.current=!0,z(!1),S({type:"SET_TOAST",toast:{type:"error",message:"Couldn\u2019t open your booking link \u2014 please continue below."}});return}let M=h.services.find(ut=>ut.id===u.serviceId);if(!M){if(!h.servicesComplete)return;l.current=!0,z(!1),S({type:"GO_TO",screen:"service"}),S({type:"SET_TOAST",toast:{type:"error",message:"That service isn\u2019t available right now \u2014 choose another."}});return}l.current=!0,z(!1);let V=b,ne=V.phone?Lo(V.phone):void 0,Te=ne&&V.phone?V.phone.slice(ne.dial.length):V.phone;S({type:"LOYALTY_ENTER",service:M,tier:(Je=V.tier)!=null?Je:null,platformClientId:(nt=V.platformClientId)!=null?nt:null,firstName:V.firstName,phone:Te,phoneIso:ne==null?void 0:ne.iso,phoneDial:ne==null?void 0:ne.dial})},[e,u,b,h.services,h.servicesComplete]),G(()=>{!d||m.current||(m.current=!0,x.offer(d).then(M=>S({type:"SET_OFFER",offer:M})).catch(()=>S({type:"SET_OFFER",offer:null})))},[d,x]),G(()=>{var M,V,ne;if(h.screen==="success"&&h.bookingResult)try{window.dispatchEvent(new CustomEvent("zoca:booked",{detail:{appointmentId:h.bookingResult.appointmentId,alreadyBooked:h.bookingResult.alreadyBooked,serviceId:(M=h.selectedService)==null?void 0:M.id,staffId:(V=h.selectedStaff)==null?void 0:V.id,date:h.selectedDate,slot:(ne=h.selectedSlot)==null?void 0:ne.time}}))}catch{}},[h.screen,h.bookingResult]),G(()=>{if(!h.toast)return;let M=window.setTimeout(()=>S({type:"SET_TOAST",toast:null}),3500);return()=>window.clearTimeout(M)},[h.toast]);let j=()=>{var M;if(h.screen==="identify"){let V=["firstName","phoneNumber","email","consent"],ne=V.filter(Te=>!!h.lead[Te]).length;$("leadform-exit",{exit_method:"close_button",fields_completed:ne,form_completion_percentage:Math.round(ne/V.length*100),form_exit_time:new Date().toISOString(),form_id:"zoca-embed-form"})}else h.screen!=="success"&&$("scheduler-exit",{step:h.screen,fields_completed:(M=ua[h.screen])!=null?M:0});t()},Z=h.loyalty?ga(h.screen):va(h.screen),te=h.screen==="success"?void 0:Z!=null?()=>{$("scheduler-back-click",{from_step:h.screen,to_step:Z}),S({type:"GO_TO",screen:Z})}:j,le=Sn[h.screen]===Sn.identify&&(xe=s.title)!=null?xe:Sn[h.screen],ie=xn((De=(ze=h.config)==null?void 0:ze.preferences)==null?void 0:De.promoBanner),[W,we]=E(!1),Ne=!!ie&&!W&&h.screen!=="success"&&!Ro(o,ie),ge=()=>{ie&&(we(!0),Do(o,ie),$("scheduler-offer-dismiss",{offer_code:ie.code}))};return r(Y,{children:[r(Mo,{open:e,title:J||X?"Online Booking":le,onBack:J||X?void 0:te,onClose:t,children:h.configLoading?_?r("div",{class:"zsv2-loyalty-loading",role:"status","aria-live":"polite",children:[r("span",{class:"zsv2-spinner dark","aria-hidden":"true"}),r("p",{children:"Getting your appointment ready\u2026"})]}):r(ui,{}):J?r(ma,{}):O?r(pa,{url:O,onOpenInNewTab:R}):X?r(fa,{bookingPageUrl:T,onBookingPageClick:U}):_?r("div",{class:"zsv2-loyalty-loading",role:"status","aria-live":"polite",children:[r("span",{class:"zsv2-spinner dark","aria-hidden":"true"}),r("p",{children:"Getting your appointment ready\u2026"})]}):r(Y,{children:[Ne&&r(di,{offer:ie,onDismiss:ge}),h.screen==="identify"&&r(xi,{state:h,dispatch:S,api:x,title:(ve=s.title)!=null?ve:"Book an appointment"}),h.screen==="service"&&r(Ri,{state:h,dispatch:S,api:x}),h.screen==="staff"&&r(Ni,{state:h,dispatch:S,api:x}),h.screen==="slot"&&r(Li,{state:h,dispatch:S,api:x}),h.screen==="cart"&&r(Mi,{state:h,dispatch:S,api:x}),h.screen==="priceConfirm"&&r(Yi,{state:h,dispatch:S,api:x,cancellationPolicyText:(Ve=(Ae=(fe=h.config)==null?void 0:fe.preferences)==null?void 0:Ae.cancellation)==null?void 0:Ve.policyText,cancellationPolicyUrl:(de=(Oe=(he=h.config)==null?void 0:he.preferences)==null?void 0:Oe.cancellation)==null?void 0:de.policyUrl}),h.screen==="success"&&r(Ji,{state:h,dispatch:S,api:x,onClose:t})]})}),h.toast&&r("div",{class:`zsv2-toast ${h.toast.type==="error"?"error":""}`,role:"status",children:h.toast.message})]})}function pa({url:e,onOpenInNewTab:t}){return r("div",{class:"zsv2-platform-fallback",children:[r("iframe",{src:e,title:"Book an appointment",loading:"lazy",sandbox:"allow-scripts allow-same-origin allow-forms allow-popups allow-top-navigation-by-user-activation",referrerPolicy:"no-referrer-when-downgrade"}),r("p",{class:"zsv2-platform-fallback-note",children:["Having trouble?"," ",r("a",{href:e,target:"_blank",rel:"noopener noreferrer",onClick:t,children:"Open the booking page in a new tab"}),"."]})]})}function fa({bookingPageUrl:e,onBookingPageClick:t}){return r("div",{class:"zsv2-empty",children:[r("h3",{children:"Online booking unavailable"}),e?r("p",{children:["We can't take bookings for this business here right now. You can"," ",r("a",{href:e,target:"_blank",rel:"noopener noreferrer",onClick:t,children:"book on their booking page"})," ","instead."]}):r("p",{children:"We can't take bookings for this business right now. Please contact them directly to book an appointment."})]})}function ma(){return r("div",{class:"zsv2-empty",children:[r("h3",{children:"Online booking unavailable"}),r("p",{children:"Online booking is currently turned off for this business. Please contact them directly to book an appointment."})]})}function ga(e){switch(e){case"service":case"staff":case"cart":case"priceConfirm":return"slot";default:return null}}function va(e){switch(e){case"identify":return null;case"service":return"identify";case"staff":return"service";case"slot":return"staff";case"cart":return"slot";case"priceConfirm":return"slot";case"success":return null}}var Xi=`
+:host { all: initial; }
+* { box-sizing: border-box; }
+.zsv2-modal-root {
+  position: fixed; inset: 0; z-index: 2147483647;
+  display: none;
+  font-family: ${p.font.body};
+  color: ${a("text")};
+  font-size: 15px;
+  line-height: 1.45;
+}
+.zsv2-modal-root.open { display: block; }
+.zsv2-overlay {
+  position: absolute; inset: 0;
+  background: rgba(20,20,20,0.55);
+  animation: zsv2-fade-in .2s ease-out;
+}
+.zsv2-panel {
+  position: absolute;
+  inset: 20px;
+  max-width: 540px; max-height: min(680px, calc(100vh - 40px));
+  margin: auto;
+  background: ${a("background")};
+  border-radius: ${p.radius.modal};
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  animation: zsv2-slide-up .25s ease-out;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+}
+@media (max-width: 560px) {
+  /* Full-screen takeover on mobile, pinned to the top at 100dvh. iOS Safari's
+     bottom toolbar paints over the fixed root, and the default margin:auto
+     centering let the sticky footer CTA slide underneath it. */
+  .zsv2-panel { inset: 0; margin: 0; max-height: none; height: 100vh; height: 100dvh; border-radius: 0; }
+}
+@keyframes zsv2-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes zsv2-slide-up { from { transform: translateY(16px) scale(.98); opacity: 0; } to { transform: none; opacity: 1; } }
+.zsv2-head {
+  padding: 16px 20px;
+  border-bottom: 1px solid ${p.color.border};
+  display: flex; align-items: center; gap: 12px;
+  flex-shrink: 0;
+}
+.zsv2-head h1 {
+  margin: 0;
+  font-family: ${p.font.heading};
+  font-weight: 700;
+  font-size: 19px;
+  flex: 1;
+  text-align: center;
+  line-height: 1.25;
+}
+.zsv2-close, .zsv2-back {
+  background: ${a("backgroundAlt")}; border: 0;
+  cursor: pointer;
+  width: 36px; height: 36px; border-radius: 50%;
+  font-size: 16px;
+  color: ${a("text")};
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: background .15s ease;
+  line-height: 1;
+}
+.zsv2-close:hover, .zsv2-back:hover { color: ${a("primary")}; background: ${a("tertiary")}; }
+/* The scroller itself carries NO padding \u2014 sticky top/bottom elements pin
+   flush against the header/footer edges. Screen roots carry the padding. */
+.zsv2-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+  display: flex; flex-direction: column;
+}
+.zsv2-body > * { padding: 22px; flex: 0 0 auto; }
+.zsv2-screen {
+  flex: 1 0 auto;
+  display: flex; flex-direction: column;
+}
+.zsv2-screen .zsv2-cta-sticky { margin-top: auto; }
+.zsv2-foot {
+  padding: 16px 22px;
+  border-top: 1px solid ${p.color.border};
+  background: ${a("background")};
+}
+/* Fixed-feeling footer CTA bar (sticky within the scroll area, pinned to the
+   panel bottom by the .zsv2-screen shell). Not used on the identify screen. */
+.zsv2-cta-sticky {
+  position: sticky; bottom: 0; z-index: 5;
+  margin: 16px -22px -22px;
+  padding: 14px 22px calc(14px + env(safe-area-inset-bottom, 0px));
+  background: ${a("background")};
+  border-top: 1px solid ${p.color.border};
+}
+.zsv2-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 15px 24px;
+  font-family: ${p.font.ui};
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.2px;
+  border: 0; cursor: pointer;
+  border-radius: ${p.radius.input};
+  background: ${a("primary")};
+  color: ${a("onPrimary")};
+  transition: background 0.15s, transform 0.15s;
+  width: 100%;
+}
+.zsv2-btn:hover:not(:disabled) { background: ${a("secondary")}; transform: translateY(-1px); }
+.zsv2-btn:active:not(:disabled) { transform: none; }
+.zsv2-btn:disabled { background: ${a("primaryDisabled")}; color: ${a("onPrimary")}; cursor: not-allowed; }
+.zsv2-btn-ghost {
+  background: transparent; color: ${a("primary")};
+  border: 1.5px solid ${a("primary")};
+}
+.zsv2-btn-ghost:hover:not(:disabled) { background: ${a("tertiary")}; color: ${a("primary")}; transform: none; }
+.zsv2-linklike {
+  background: none; border: 0; cursor: pointer;
+  color: ${a("textMuted")};
+  font-family: ${p.font.body};
+  font-size: 13px; font-weight: 500;
+  padding: 8px 4px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  display: block; margin: 4px auto 0;
+}
+.zsv2-linklike:hover { color: ${a("primary")}; }
+.zsv2-secure { text-align: center; color: ${a("textMuted")}; font-size: 13px; margin: 10px 0 0; }
+/* Section eyebrow \u2014 small uppercase tracked grey (prototype .bk-label). */
+.zsv2-label {
+  font-family: ${p.font.ui};
+  font-size: 12.5px; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: ${a("textMuted")};
+}
+.zsv2-sub { font-family: ${p.font.ui}; font-weight: 600; font-size: 15px; margin: 18px 0 12px; color: ${a("text")}; }
+.zsv2-tz { color: ${a("textMuted")}; font-size: 12.5px; margin: -6px 0 14px; font-weight: 300; }
+/* Platform fallback: the business's own booking page, framed. The iframe takes
+   the panel's remaining height so the embedded flow scrolls inside itself rather
+   than stretching the modal. The padding reset overrides the .zsv2-body > * rule
+   so the frame meets the panel edges. */
+.zsv2-platform-fallback {
+  display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; padding: 0 !important;
+}
+.zsv2-platform-fallback iframe {
+  flex: 1 1 auto; width: 100%; min-height: 420px; border: 0; display: block;
+}
+.zsv2-platform-fallback-note {
+  flex: 0 0 auto; margin: 0; padding: 10px 22px;
+  font-size: 12.5px; line-height: 1.4; font-weight: 400;
+  color: ${a("textMuted")}; border-top: 1px solid ${p.color.border};
+}
+.zsv2-platform-fallback-note a { color: ${a("primary")}; }
+@media (max-width: 560px) {
+  .zsv2-platform-fallback iframe { min-height: 0; }
+}
+
+.zsv2-divider { height: 1px; background: ${p.color.border}; margin: 16px 0; }
+.zsv2-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.zsv2-req { color: ${a("primary")}; margin-left: 2px; }
+.zsv2-input, .zsv2-select {
+  width: 100%;
+  padding: 13px 14px;
+  font-size: 15px; font-family: ${p.font.body};
+  border: 1.5px solid ${p.color.border};
+  border-radius: ${p.radius.input};
+  background: ${a("inputFill")};
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  color: ${a("text")};
+}
+.zsv2-input:focus, .zsv2-select:focus { border-color: ${a("primary")}; box-shadow: 0 0 0 3px ${a("primaryRing")}; }
+.zsv2-input.err { border-color: ${p.color.error}; box-shadow: none; }
+.zsv2-err {
+  color: ${p.color.error};
+  font-size: 13px;
+  margin-top: 4px;
+  display: none;
+}
+.zsv2-err.show { display: block; }
+.zsv2-check { display: flex; gap: 12px; align-items: flex-start; font-size: 13.5px; line-height: 1.5; margin: 8px 0; cursor: pointer; color: ${a("textMuted")}; font-weight: 300; }
+.zsv2-check input { margin-top: 2px; width: 20px; height: 20px; flex-shrink: 0; accent-color: ${a("primary")}; }
+.zsv2-check strong { color: ${a("text")}; font-weight: 700; }
+.zsv2-row { display: flex; gap: 12px; }
+/* Joined phone box: country code + input in one bordered container. */
+.zsv2-phone-row {
+  display: flex; align-items: stretch; position: relative;
+  border: 1.5px solid ${p.color.border};
+  border-radius: ${p.radius.input};
+  background: ${a("inputFill")};
+  overflow: visible;
+}
+.zsv2-phone-row:focus-within { border-color: ${a("primary")}; box-shadow: 0 0 0 3px ${a("primaryRing")}; }
+.zsv2-cc {
+  min-width: 92px;
+  padding: 0 12px;
+  border: 0;
+  border-right: 1.5px solid ${p.color.border};
+  border-radius: ${p.radius.input} 0 0 ${p.radius.input};
+  background: transparent;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 6px;
+  font-size: 15px; font-weight: 700;
+  white-space: nowrap;
+}
+/* The picker button lives inside a wrapper div \u2014 stretch it so the button
+   (and its divider) spans the full height of the joined phone box. */
+.zsv2-cc-wrap { display: flex; align-items: stretch; }
+.zsv2-cc-flag { font-size: 17px; line-height: 1; }
+.zsv2-cc-dial { color: ${a("text")}; font-size: 14px; font-weight: 700; }
+.zsv2-cc-chev { color: ${a("textMuted")}; margin-left: 2px; font-size: 10px; }
+.zsv2-phone-input { flex: 1; border: none !important; box-shadow: none !important; background: transparent; border-radius: 0 ${p.radius.input} ${p.radius.input} 0; }
+.zsv2-cc-list {
+  position: absolute; top: 100%; left: -1.5px; margin-top: 6px;
+  width: 320px; max-width: calc(100vw - 32px);
+  max-height: 280px; overflow-y: auto;
+  background: ${a("background")};
+  border: 1px solid ${p.color.border};
+  border-radius: ${p.radius.input};
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  z-index: 10;
+  padding: 8px 0;
+}
+.zsv2-cc-search { width: calc(100% - 16px); margin: 4px 8px 8px; padding: 10px 12px; border: 1.5px solid ${p.color.border}; border-radius: 4px; font-size: 14px; }
+/* After the base field rules so it wins the tie on specificity. Below 16px,
+   iOS Safari force-zooms focused inputs and the zoom sticks. */
+@media (max-width: 560px) {
+  .zsv2-input, .zsv2-select, .zsv2-cc-search { font-size: 16px; }
+}
+.zsv2-cc-item { display: flex; align-items: center; gap: 10px; padding: 8px 14px; cursor: pointer; font-size: 14px; }
+.zsv2-cc-item:hover { background: ${a("tertiary")}; }
+.zsv2-cc-item .flag { font-size: 18px; }
+.zsv2-cc-item .dial { color: ${a("textMuted")}; margin-left: auto; font-size: 13px; }
+.zsv2-banner {
+  background: ${a("tertiary")};
+  color: ${a("secondary")};
+  padding: 12px 16px;
+  border-radius: ${p.radius.card};
+  margin-bottom: 16px;
+  font-family: ${p.font.ui};
+  font-size: 13.5px;
+  font-weight: 600;
+}
+/* Full-bleed strip under the modal head; its side padding matches the screens'. */
+.zsv2-offer-banner {
+  position: relative;
+  background: ${a("tertiary")};
+  color: ${a("secondary")};
+  padding: 12px 22px;
+  font-family: ${p.font.ui};
+}
+.zsv2-offer-banner-title { font-size: 15.5px; font-weight: 700; padding-right: 28px; }
+.zsv2-offer-banner-text { font-size: 13.5px; font-weight: 400; line-height: 1.5; margin: 4px 0 0; }
+.zsv2-offer-banner-close {
+  position: absolute; top: 6px; right: 12px;
+  width: 30px; height: 30px; padding: 0;
+  background: none; border: 0; border-radius: ${p.radius.card};
+  color: ${a("secondary")}; font-size: 14px; cursor: pointer;
+}
+.zsv2-offer-banner-close:hover { background: ${a("background")}; }
+.zsv2-offer-banner-code { display: flex; align-items: center; gap: 4px; margin-top: 10px; }
+.zsv2-offer-banner-code .code {
+  background: ${a("background")};
+  border: 1.5px dashed ${a("primary")};
+  border-radius: ${p.radius.card};
+  padding: 5px 10px;
+  font-size: 13px; font-weight: 700; letter-spacing: .6px;
+  user-select: all;
+}
+.zsv2-offer-banner-code button {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; padding: 0;
+  background: none; border: 0; border-radius: ${p.radius.card};
+  color: ${a("secondary")}; cursor: pointer;
+}
+.zsv2-offer-banner-code button:hover { background: ${a("background")}; }
+.zsv2-error-banner {
+  background: #FDECEE; color: ${p.color.error};
+  padding: 10px 14px; border-radius: ${p.radius.card}; margin-bottom: 12px; font-size: 14px;
+}
+/* ---- Service accordion (prototype .bk-accordion) ---- */
+/* Search field + category pills, STICKY as one block at the top of the scroll
+   area (search stacks below the pills, both pinned together). */
+.zsv2-sticky-head {
+  position: sticky; top: 0; z-index: 6;
+  /* First element of the screen: negative margins cancel the SCREEN's padding
+     (the scroller itself has none), so the block's natural position AND its
+     sticky pin point are both exactly flush under the modal header. */
+  margin: -22px -22px 14px;
+  padding: 14px 22px 0;
+  background: ${a("background")};
+  border-bottom: 1px solid ${p.color.border};
+  box-shadow: 0 6px 8px -6px rgba(26,26,26,0.08);
+}
+.zsv2-search-field { margin-bottom: 12px; }
+/* Category pills: one horizontally-scrollable row with scroll-spy highlighting. */
+.zsv2-cat-row {
+  display: flex; gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.zsv2-cat-row::-webkit-scrollbar { display: none; }
+/* Category header inside the list itself \u2014 scrolls WITH the services, giving
+   each group a visible label distinct from the pinned pill strip above. */
+.zsv2-cat-header {
+  font-family: ${p.font.ui};
+  font-size: 12px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: ${a("textMuted")};
+  margin: 0 0 10px;
+}
+.zsv2-cat-chip {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border: 1.5px solid ${p.color.border};
+  border-radius: ${p.radius.pill};
+  background: ${a("background")};
+  font-family: ${p.font.ui};
+  font-size: 12.5px; font-weight: 600;
+  color: ${a("text")};
+  cursor: pointer;
+  transition: border-color .15s, background .15s, color .15s;
+  white-space: nowrap;
+}
+.zsv2-cat-chip:hover { border-color: ${a("primary")}; }
+.zsv2-cat-chip.on {
+  border-color: ${a("primary")};
+  background: ${a("tertiary")};
+  color: ${a("secondary")};
+}
+/* Section anchors: no visible title (the sticky pills carry the label); scroll
+   offsets are computed in JS from the bar's measured height \u2014 no magic pixel
+   constants that break on responsive displays. */
+/* Subtle separation between category groups \u2014 a full-bleed hairline divider,
+   centred with equal space above and below. The preceding card's 10px bottom
+   margin collapses into the 16px top margin, so both sides read as 16px. The
+   -22px/+22px horizontal margin/padding pulls the line out to the panel edges
+   (full length) while the cards stay at their normal inset. */
+.zsv2-svc-group + .zsv2-svc-group {
+  margin: 16px -22px 0;
+  padding: 16px 22px 0;
+  border-top: 2px solid ${p.color.border};
+}
+/* Service card: two columns on desktop \u2014 info (left) + pricing & CTA (right),
+   vertically centred so the Select button sits at a consistent position across
+   every pricing state. The description drops to a full-width row beneath the
+   info column (grid area "desc") so the right column can span the card height.
+   The same flat DOM re-flows to a single column on mobile (see the media query
+   below), moving the price+Select onto one row above the description. */
+.zsv2-svc-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 124px;
+  grid-template-areas:
+    "badge  badge"
+    "head   price"
+    "desc   select"
+    "addons addons";
+  column-gap: ${p.space.l};
+  padding: 14px;
+  border-radius: ${p.radius.card};
+  background: ${a("backgroundAlt")};
+  margin-bottom: 10px;
+}
+/* Offer eyebrow spans the top so the title and the price top-align beneath it. */
+.zsv2-svc-badge-top { grid-area: badge; justify-self: start; margin-bottom: 6px; }
+.zsv2-svc-head { grid-area: head; min-width: 0; }
+.zsv2-svc-name { display: block; font-size: 15px; font-weight: 700; color: ${a("text")}; }
+.zsv2-svc-dur {
+  display: block;
+  font-family: ${p.font.ui};
+  font-size: 12.5px; font-weight: 600;
+  color: ${a("textMuted")};
+  margin-top: 2px;
+}
+/* Right column: the price shares the title row (top-aligned with the service
+   name); the Select button shares the description row and is vertically centred
+   against it. Both are right-aligned with a consistent column width. */
+.zsv2-price-block {
+  grid-area: price;
+  justify-self: end; align-self: start;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right;
+}
+.zsv2-pick { grid-area: select; justify-self: end; align-self: center; }
+.zsv2-price-primary {
+  font-family: ${p.font.ui};
+  font-size: 15px; font-weight: 700;
+  color: ${a("primary")};
+}
+.zsv2-price-original {
+  font-family: ${p.font.ui};
+  font-size: 12px; font-weight: 500;
+  color: ${a("textMuted")};
+  text-decoration: line-through;
+}
+.zsv2-svc-descwrap { grid-area: desc; min-width: 0; margin-top: 8px; }
+.zsv2-svc-meta2 {
+  font-family: ${p.font.ui};
+  font-size: 12.5px; color: ${a("primary")}; font-weight: 700;
+  display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 0 6px;
+}
+.zsv2-svc-meta2 .zsv2-strike { font-size: 12px; margin-right: 5px; }
+.zsv2-svc-save { font-family: ${p.font.ui}; font-size: 11.5px; color: ${a("textMuted")}; font-weight: 500; }
+.zsv2-svc-desc { font-size: 12.5px; color: ${a("textMuted")}; margin: 6px 0 0; line-height: 1.45; font-weight: 400; }
+.zsv2-svc-desc.clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.zsv2-readmore {
+  background: none; border: 0; padding: 0;
+  margin-top: 4px;
+  color: ${a("primary")};
+  font-family: ${p.font.ui};
+  font-size: 12px; font-weight: 700;
+  cursor: pointer;
+  display: block;
+}
+.zsv2-readmore:hover { color: ${a("secondary")}; }
+/* NOTE: named .zsv2-pick, NOT .zsv2-select \u2014 that name is taken by the form
+   rule ".zsv2-input, .zsv2-select { width: 100% }" and stretching this button
+   full-width crushes the service text column. */
+.zsv2-pick {
+  flex-shrink: 0;
+  padding: 9px 18px;
+  border: 1.5px solid ${a("primary")};
+  border-radius: ${p.radius.pill};
+  background: ${a("background")};
+  color: ${a("primary")};
+  font-family: ${p.font.ui};
+  font-size: 13px; font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .15s, color .15s;
+}
+.zsv2-pick:hover { background: ${a("primary")}; color: ${a("onPrimary")}; }
+/* GG combo: this service's add-ons expand full-width below the row once it's
+   added, so each add-on stays visibly attached to its own service. */
+.zsv2-svc-addons {
+  /* Named area, NOT just a full-width grid-column. Spanning the columns without
+     naming a row let the browser auto-place this block, and on a service with no
+     offer badge the whole first row was free \u2014 so the extras rendered ABOVE the
+     service name. Pinning it to the last row makes the position independent of
+     which optional cells happen to be filled. */
+  grid-area: addons;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed ${p.color.border};
+  display: flex; flex-direction: column; gap: 8px;
+}
+.zsv2-svc-addons-label {
+  font-family: ${p.font.ui};
+  font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  color: ${a("textMuted")};
+}
+.zsv2-svc-addon {
+  display: flex; align-items: flex-start; gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid ${p.color.border};
+  border-radius: ${p.radius.card};
+  background: ${a("background")};
+  cursor: pointer;
+  text-align: left;
+  transition: border-color .15s, background .15s;
+}
+.zsv2-svc-addon.on { border-color: ${a("primary")}; background: ${a("tertiary")}; }
+.zsv2-svc-addon-check {
+  flex-shrink: 0;
+  width: 20px; height: 20px;
+  border: 1.5px solid ${p.color.border};
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; color: ${a("onPrimary")};
+}
+.zsv2-svc-addon-check.on { background: ${a("primary")}; border-color: ${a("primary")}; }
+/* Name + optional blurb stack in one flex child so the price stays put and only
+   this column takes the extra height. The row aligns to flex-start so the tick
+   and price stay on the first line, not vertically centred against a two-line
+   block. */
+/* Cart lines on the provider/slot summaries \u2014 every service the guest added, so
+   a combo doesn't look like it lost everything after the first one. */
+.zsv2-cartlist {
+  list-style: none; margin: 6px 0 4px; padding: 0;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.zsv2-cartlist li {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  font-family: ${p.font.ui};
+  font-size: 12.5px; color: ${a("text")};
+}
+.zsv2-cartlist li > span:first-child { min-width: 0; }
+.zsv2-cartlist li > span:last-child {
+  flex-shrink: 0; color: ${a("textMuted")}; font-weight: 600;
+}
+.zsv2-cartlist.tight li { font-size: 12px; }
+.zsv2-svc-addon-text {
+  flex: 1; min-width: 0;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.zsv2-svc-addon-name {
+  font-family: ${p.font.ui};
+  font-size: 13px; font-weight: 600; color: ${a("text")};
+}
+.zsv2-svc-addon-desc {
+  font-family: ${p.font.ui};
+  font-size: 11.5px; font-weight: 400; line-height: 1.4;
+  color: ${a("textMuted")};
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.zsv2-svc-addon-em {
+  flex-shrink: 0;
+  font-family: ${p.font.ui};
+  font-size: 12.5px; font-weight: 700; color: ${a("primary")};
+}
+/* Mobile keeps the SAME card as desktop \u2014 info left, price + Select right-aligned
+   in a shared column \u2014 so the two views read identically. Only the gutter tightens
+   to give the title/description back some width. */
+@media (max-width: 560px) {
+  .zsv2-svc-row { column-gap: ${p.space.m}; }
+}
+.zsv2-svc-badge, .zsv2-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: ${p.radius.pill};
+  font-family: ${p.font.ui};
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  background: ${a("tertiary")};
+  color: ${a("secondary")};
+  white-space: nowrap;
+}
+.zsv2-svc-badge.member { background: #FFF7DA; color: #8B6A00; }
+.zsv2-tag-pill {
+  display: inline-block;
+  padding: 2px 6px;
+  margin-left: 4px;
+  border-radius: 6px;
+  font-family: ${p.font.ui};
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+  background: rgba(0, 0, 0, 0.04);
+  color: #666666;
+  white-space: nowrap;
+}
+.zsv2-tag-pill:first-child { margin-left: 0; }
+/* ---- Service context chip (add-ons screen) ---- */
+.zsv2-svc-chip {
+  background: ${a("tertiary")};
+  color: ${a("secondary")};
+  font-family: ${p.font.ui};
+  font-weight: 600; font-size: 13.5px;
+  padding: 12px 16px;
+  border-radius: ${p.radius.card};
+  margin-bottom: 4px;
+}
+/* ---- Add-on checkbox rows ---- */
+.zsv2-addons { display: flex; flex-direction: column; gap: 12px; margin-bottom: 4px; }
+.zsv2-addon-card {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 14px;
+  border: 1.5px solid ${p.color.border};
+  border-radius: ${p.radius.card};
+  background: ${a("background")};
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  margin-bottom: 0;
+}
+.zsv2-addon-card.on { border-color: ${a("primary")}; background: ${a("tertiary")}; }
+.zsv2-addon-check {
+  width: 20px; height: 20px;
+  border-radius: 4px;
+  border: 1.5px solid ${p.color.border};
+  background: ${a("background")};
+  display: flex; align-items: center; justify-content: center;
+  color: ${a("onPrimary")};
+  font-weight: 700; font-size: 12px;
+  transition: all 0.15s;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.zsv2-addon-check.on { background: ${a("primary")}; border-color: ${a("primary")}; }
+.zsv2-addon-body { flex: 1; min-width: 0; }
+.zsv2-addon-body h3 { margin: 0; font-size: 15px; font-weight: 700; font-family: ${p.font.body}; color: ${a("text")}; }
+.zsv2-addon-em { font-family: ${p.font.ui}; font-size: 13px; color: ${a("primary")}; font-weight: 700; }
+.zsv2-addon-desc { color: ${a("textMuted")}; font-size: 12.5px; line-height: 1.45; margin-top: 4px; font-weight: 400; }
+.zsv2-addon-total {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px;
+  background: ${a("backgroundAlt")};
+  border-radius: ${p.radius.card};
+  font-size: 13px;
+  margin-top: 12px;
+  color: ${a("textMuted")};
+}
+.zsv2-addon-total strong { color: ${a("text")}; font-size: 14px; }
+/* ---- Provider radio rows ---- */
+.zsv2-svcsum { padding-bottom: 10px; border-bottom: 1px solid ${p.color.border}; margin-bottom: 6px; }
+.zsv2-svcsum h3 { margin: 0 0 2px; font-family: ${p.font.heading}; font-size: 20px; font-weight: 700; }
+.zsv2-providers { display: flex; flex-direction: column; gap: 10px; margin-bottom: 4px; }
+.zsv2-radio {
+  display: flex; gap: 12px; align-items: center;
+  padding: 16px;
+  border: 1.5px solid ${p.color.border};
+  border-radius: ${p.radius.card};
+  background: ${a("background")};
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+.zsv2-radio.sel { border-color: ${a("primary")}; background: ${a("tertiary")}; }
+.zsv2-radio input { width: 20px; height: 20px; accent-color: ${a("primary")}; flex-shrink: 0; }
+.zsv2-radio-info { flex: 1; min-width: 0; }
+.zsv2-radio-info strong { display: block; font-size: 15px; color: ${a("text")}; }
+.zsv2-radio-info em { font-style: normal; font-size: 13px; color: ${a("textMuted")}; font-weight: 300; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin-top: 2px; }
+.zsv2-bio {
+  margin: 6px 0 0;
+  font-family: ${p.font.ui};
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 300;
+  color: ${a("textMuted")};
+}
+.zsv2-bio-toggle {
+  background: none;
+  border: 0;
+  padding: 8px;
+  margin: -8px;
+  color: ${a("textMuted")};
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  align-self: center;
+  transition: transform .15s ease;
+}
+.zsv2-bio-toggle.open { transform: rotate(180deg); }
+/* ---- Calendar / slots ---- */
+.zsv2-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.zsv2-mon { font-family: ${p.font.heading}; font-size: 21px; font-weight: 700; color: ${a("text")}; display: flex; align-items: center; gap: 8px; }
+.zsv2-arrow {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 1.5px solid ${p.color.border};
+  background: ${a("background")};
+  cursor: pointer;
+  font-size: 17px;
+  color: ${a("text")};
+  margin-left: 6px;
+}
+.zsv2-arrow:disabled { opacity: 0.4; cursor: not-allowed; }
+.zsv2-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 0 0 16px; }
+/* Dim only \u2014 week nav and date taps must stay clickable while a background
+   availability fetch is in flight (see Slot.tsx). No pointer-events:none. */
+.zsv2-week.loading { opacity: 0.7; }
+.zsv2-date {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 10px 0;
+  border: 1.5px solid ${p.color.border};
+  border-radius: ${p.radius.card};
+  background: ${a("background")};
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.zsv2-date .dow { font-family: ${p.font.ui}; font-size: 11px; color: ${a("textMuted")}; }
+.zsv2-date .day { font-size: 16px; font-weight: 700; color: ${a("text")}; }
+.zsv2-date.on { border-color: ${a("primary")}; background: ${a("tertiary")}; }
+.zsv2-date.on .dow { color: ${a("secondary")}; }
+.zsv2-date.on .day { color: ${a("secondary")}; }
+.zsv2-date:disabled, .zsv2-date[aria-disabled='true'] { opacity: 0.35; cursor: not-allowed; }
+/* Tooltip for unavailable dates. Rolled by hand because the native \`title\`
+   needs ~1s of stationary hover and never fires on touch. */
+.zsv2-date[data-tip] { position: relative; }
+.zsv2-date[data-tip]:hover::after, .zsv2-date[data-tip]:focus-visible::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: ${a("text")};
+  color: ${a("background")};
+  font-family: ${p.font.ui};
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.2px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 1;
+  z-index: 20;
+}
+/* The tip is far wider than one column, so centering it on an EDGE column pushes
+   it past the panel and it gets clipped. Anchor the outer columns to their own
+   edge \u2014 two each side, since columns are only ~44px on a phone. */
+.zsv2-date[data-tip]:nth-child(-n + 2):hover::after,
+.zsv2-date[data-tip]:nth-child(-n + 2):focus-visible::after {
+  left: 0;
+  transform: none;
+}
+.zsv2-date[data-tip]:nth-child(n + 6):hover::after,
+.zsv2-date[data-tip]:nth-child(n + 6):focus-visible::after {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+.zsv2-availfor { font-family: ${p.font.ui}; font-weight: 600; font-size: 15px; margin: 2px 0 4px; color: ${a("text")}; }
+.zsv2-slot-groups { display: flex; flex-direction: column; margin: 0 0 12px; }
+.zsv2-slot-group-h {
+  font-family: ${p.font.ui};
+  font-size: 12px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: ${a("textMuted")};
+  margin: 16px 0 10px;
+}
+.zsv2-slot-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+.zsv2-slot {
+  padding: 11px 18px;
+  background: ${a("background")};
+  border: 1.5px solid ${p.color.border};
+  border-radius: ${p.radius.card};
+  cursor: pointer;
+  font-family: ${p.font.ui};
+  font-weight: 600; font-size: 14px;
+  color: ${a("text")};
+  transition: all .15s ease;
+}
+.zsv2-slot:hover { border-color: ${a("primary")}; }
+.zsv2-slot.on { border-color: ${a("primary")}; background: ${a("tertiary")}; color: ${a("secondary")}; font-weight: 700; }
+.zsv2-empty { text-align: center; padding: 30px 20px; color: ${a("textMuted")}; }
+.zsv2-empty h3 { margin: 0 0 8px; font-family: ${p.font.heading}; font-weight: 700; color: ${a("text")}; }
+.zsv2-empty p { margin: 0 0 16px; font-size: 14px; font-weight: 300; }
+/* Appointment Details card (slot + add-ons context) */
+.zsv2-appt {
+  background: ${a("backgroundAlt")};
+  border-radius: ${p.radius.card};
+  padding: 16px 18px;
+  margin-top: 16px;
+  display: flex; flex-direction: column; gap: 4px;
+  font-size: 13.5px;
+  color: ${a("textMuted")};
+  font-weight: 300;
+}
+.zsv2-appt h4 {
+  font-family: ${p.font.ui};
+  font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: ${a("textMuted")};
+  margin: 0 0 4px; font-weight: 700;
+}
+.zsv2-appt strong { font-size: 16px; font-family: ${p.font.heading}; color: ${a("text")}; font-weight: 700; }
+.zsv2-appt-add { color: ${a("primary")}; font-weight: 600; }
+.zsv2-appt-offer {
+  margin-top: 8px; padding: 8px 12px;
+  display: flex; flex-direction: column; gap: 2px;
+  background: ${a("tertiary")};
+  border: 1px dashed ${a("primary")};
+  border-radius: ${p.radius.card};
+  color: ${a("secondary")}; font-weight: 600;
+}
+.zsv2-appt-offer-note { font-size: 12px; font-weight: 500; opacity: 0.85; }
+.zsv2-offer-summary { color: ${a("primary")}; font-size: 13px; font-weight: 600; margin-top: 8px; }
+/* Loyalty "Make changes" affordance on the details card */
+.zsv2-appt-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.zsv2-appt-head h4 { margin: 0; }
+.zsv2-appt-change {
+  appearance: none; border: 0; background: transparent; cursor: pointer;
+  font-family: ${p.font.ui}; font-size: 12.5px; font-weight: 700;
+  color: ${a("primary")}; padding: 2px 2px; letter-spacing: 0.02em;
+}
+.zsv2-appt-change:hover { text-decoration: underline; }
+.zsv2-appt-sheet { display: flex; flex-direction: column; gap: 6px; margin: 10px 0 2px; }
+.zsv2-appt-opt {
+  appearance: none; text-align: left; cursor: pointer;
+  background: ${a("background")}; border: 1px solid ${a("tertiary")};
+  border-radius: ${p.radius.card}; padding: 11px 14px;
+  font-family: ${p.font.ui}; font-size: 14px; font-weight: 600;
+  color: ${a("text")}; transition: border-color .15s, background .15s;
+}
+.zsv2-appt-opt:hover { border-color: ${a("primary")}; background: ${a("tertiary")}; }
+/* ---- Confirm screen ---- */
+.zsv2-you { display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px; gap: 12px; }
+.zsv2-you strong { font-size: 16px; color: ${a("text")}; }
+.zsv2-you span { color: ${a("textMuted")}; font-size: 14.5px; }
+.zsv2-when { display: flex; flex-direction: column; gap: 10px; }
+.zsv2-when > div { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+.zsv2-ico { color: ${a("primary")}; display: inline-flex; flex-shrink: 0; }
+.zsv2-reserve {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  background: ${p.color.successBg};
+  border: 1px solid ${p.color.successLine};
+  border-radius: ${p.radius.card};
+  padding: 12px 16px;
+  margin-top: 16px;
+}
+.zsv2-reserve > span:first-child { font-size: 14px; color: ${a("text")}; }
+.zsv2-reserve-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: ${p.color.successSoft};
+  color: ${p.color.success};
+  font-family: ${p.font.ui};
+  font-weight: 700; font-size: 15px;
+  padding: 6px 14px;
+  border-radius: ${p.radius.pill};
+  white-space: nowrap;
+}
+.zsv2-card-block { margin: 0; }
+.zsv2-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.zsv2-badge-green {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: ${p.color.successBg};
+  color: ${p.color.success};
+  font-family: ${p.font.ui};
+  font-weight: 700; font-size: 11px;
+  letter-spacing: 0.04em; text-transform: uppercase;
+  padding: 5px 11px;
+  border-radius: ${p.radius.pill};
+  white-space: nowrap;
+}
+.zsv2-note-muted { color: ${a("textMuted")}; font-size: 13px; font-weight: 300; margin: 0 0 12px; line-height: 1.5; }
+.zsv2-cardform { display: flex; flex-direction: column; gap: 10px; }
+.zsv2-card-row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.zsv2-cardform-err { font-size: 12px; font-weight: 400; color: ${p.color.error}; }
+.zsv2-cardform-brand { font-family: ${p.font.ui}; font-size: 11px; font-weight: 700; color: ${a("primary")}; text-transform: uppercase; letter-spacing: 0.04em; }
+.zsv2-card-ok {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: ${p.color.successBg};
+  border: 1px solid ${p.color.successLine};
+  border-radius: ${p.radius.card};
+  padding: 14px 16px;
+}
+.zsv2-card-ok strong { color: ${p.color.success}; font-size: 14.5px; }
+/* Booking summary \u2014 itemized cart rows (service / surcharge / each add-on),
+   then the pay breakdown. */
+.zsv2-cart {
+  display: flex; flex-direction: column; gap: 10px;
+  margin-top: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid ${p.color.border};
+}
+.zsv2-cart-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.zsv2-cart-item { flex: 1; min-width: 0; }
+.zsv2-cart-item .nm { display: block; font-size: 14.5px; font-weight: 600; color: ${a("text")}; }
+.zsv2-cart-item .sub { display: block; font-size: 12.5px; color: ${a("textMuted")}; font-weight: 300; margin-top: 2px; }
+.zsv2-cart-row .amt { white-space: nowrap; flex-shrink: 0; font-size: 14.5px; font-weight: 600; color: ${a("text")}; }
+.zsv2-pay { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.zsv2-pay-row { display: flex; justify-content: space-between; font-size: 15px; gap: 12px; }
+.zsv2-pay-row.total { font-family: ${p.font.ui}; font-weight: 700; color: ${a("text")}; padding-bottom: 8px; border-bottom: 1px solid ${p.color.border}; }
+.zsv2-pay-row.venue { color: ${a("textMuted")}; }
+.zsv2-member-note { color: ${a("textMuted")}; font-size: 12px; font-weight: 400; margin: 10px 0 0; text-align: center; }
+.zsv2-pay-now { color: ${p.color.success}; font-weight: 700; }
+.zsv2-strike { color: ${a("textMuted")}; text-decoration: line-through; margin-right: 8px; font-weight: 400; }
+.zsv2-final { color: ${a("primary")}; font-weight: 700; }
+/* Price breakdown card (kept for tier strike-through lines) */
+.zsv2-price-lines { border: 1px solid ${p.color.border}; border-radius: ${p.radius.card}; padding: 14px; margin-bottom: 12px; }
+.zsv2-price-header {
+  font-size: 13px; line-height: 1.5; color: ${a("textMuted")};
+  padding-bottom: 10px; margin-bottom: 6px;
+  border-bottom: 1px solid ${p.color.border};
+}
+.zsv2-price-header strong { color: ${a("text")}; font-weight: 700; }
+.zsv2-price-line { display: flex; justify-content: space-between; padding: 5px 0; font-size: 14px; gap: 12px; }
+.zsv2-price-line.total { border-top: 1px solid ${p.color.border}; margin-top: 6px; padding-top: 12px; font-weight: 700; font-size: 16px; }
+.zsv2-price-line .name { flex: 1; }
+.zsv2-price-line .amt { white-space: nowrap; }
+.zsv2-price-reason { color: ${a("primary")}; font-size: 13px; font-weight: 500; margin-top: 8px; }
+.zsv2-credit-pill {
+  background: ${p.color.successBg}; color: ${p.color.success};
+  padding: 4px 10px; border-radius: ${p.radius.pill};
+  font-size: 12px; font-weight: 600;
+  display: inline-block; margin-top: 8px;
+}
+/* Promo code \u2014 collapsed ticket row (Stripe/Airbnb pattern): a quiet,
+   left-aligned list-item affordance next to the order summary that expands in
+   place. Applied state collapses to a green chip with a remove action. */
+.zsv2-promo-toggle {
+  width: 100%;
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px;
+  border: 1.5px dashed ${p.color.border};
+  border-radius: ${p.radius.card};
+  background: ${a("background")};
+  cursor: pointer;
+  font-family: ${p.font.ui};
+  font-size: 13.5px; font-weight: 600;
+  color: ${a("text")};
+  text-align: left;
+  margin: 0 0 16px;
+  transition: border-color .15s;
+}
+.zsv2-promo-toggle:hover { border-color: ${a("primary")}; }
+.zsv2-promo-toggle .tkt { color: ${a("primary")}; display: inline-flex; flex-shrink: 0; }
+.zsv2-promo-toggle .chev { margin-left: auto; color: ${a("textMuted")}; font-size: 15px; }
+.zsv2-promo-open {
+  border: 1.5px dashed ${p.color.border};
+  border-radius: ${p.radius.card};
+  padding: 12px 14px;
+  margin: 0 0 16px;
+}
+.zsv2-promo-wrap { margin: 0 0 16px; }
+.zsv2-promo-applied {
+  display: flex; align-items: center; gap: 10px;
+  background: ${p.color.successBg};
+  border: 1px solid ${p.color.successLine};
+  border-radius: ${p.radius.card};
+  padding: 12px 14px;
+  font-size: 13.5px;
+  color: ${p.color.success};
+  font-weight: 600;
+}
+.zsv2-promo-fine {
+  font-size: 11.5px; color: ${a("textMuted")}; font-weight: 300;
+  margin: 6px 2px 0; line-height: 1.45;
+}
+.zsv2-promo-fine.offer { font-size: 12.5px; font-weight: 500; }
+.zsv2-promo-applied .rm {
+  margin-left: auto;
+  background: none; border: 0; cursor: pointer;
+  color: ${a("textMuted")};
+  font-size: 13px; font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.zsv2-promo-applied .rm:hover { color: ${p.color.error}; }
+.zsv2-promo-row { display: flex; gap: 6px; }
+.zsv2-promo-row .zsv2-input { flex: 1; }
+.zsv2-apply {
+  padding: 10px 18px;
+  border: 1.5px solid ${p.color.border};
+  background: ${a("background")};
+  color: ${a("text")};
+  cursor: pointer;
+  font-family: ${p.font.ui};
+  font-size: 13px; font-weight: 700;
+  border-radius: ${p.radius.input};
+}
+.zsv2-apply:hover:not(:disabled) { border-color: ${a("primary")}; color: ${a("primary")}; }
+.zsv2-apply:disabled { opacity: 0.55; cursor: not-allowed; }
+.zsv2-policy-note { font-size: 12px; line-height: 1.5; color: ${a("textMuted")}; margin: 4px 0; font-weight: 300; }
+/* ---- Success ---- */
+/* Success is a screen root \u2014 keep the standard screen padding (the
+   .zsv2-body > * rule is overridden by this later selector). */
+.zsv2-success { text-align: center; padding: 26px 24px; }
+.zsv2-success h2 { font-family: ${p.font.heading}; font-weight: 700; font-size: 24px; margin: 0 0 8px; }
+.zsv2-success-sub { font-weight: 300; color: ${a("textMuted")}; font-size: 15px; margin: 0 0 22px; }
+.zsv2-success-check {
+  width: 76px; height: 76px; margin: 6px auto 18px;
+  background: ${p.color.successSoft}; color: ${p.color.success};
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 38px; font-weight: 700;
+}
+.zsv2-success-card {
+  text-align: left;
+  background: ${a("backgroundAlt")};
+  border-radius: ${p.radius.card};
+  padding: 18px;
+  margin-bottom: 12px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.zsv2-summary { padding-bottom: 12px; margin-bottom: 12px; }
+.zsv2-summary-row { display: flex; justify-content: space-between; padding: 0; font-size: 14px; gap: 16px; }
+.zsv2-summary-row .k { color: ${a("textMuted")}; flex-shrink: 0; font-weight: 300; }
+.zsv2-summary-row .v { text-align: right; font-weight: 700; color: ${a("text")}; min-width: 0; overflow-wrap: anywhere; }
+/* Combo confirmation: one line per booked service, stacked under "Services". */
+.zsv2-success-services { display: flex; flex-direction: column; gap: 3px; }
+.zsv2-success-services em {
+  font-style: normal; font-weight: 400; color: ${a("textMuted")};
+}
+.zsv2-email-sent {
+  background: ${p.color.successBg};
+  border: 1px solid ${p.color.successLine};
+  color: ${p.color.success};
+  border-radius: ${p.radius.card};
+  padding: 14px;
+  font-size: 14px;
+  margin-top: 4px;
+}
+/* ---- Misc ---- */
+.zsv2-toast {
+  position: fixed; left: 50%; bottom: 32px; transform: translateX(-50%);
+  background: #202020; color: #fff;
+  padding: 10px 18px; border-radius: 8px;
+  font-size: 14px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  z-index: 2147483647;
+  animation: zsv2-toast-in 0.2s ease-out;
+}
+.zsv2-toast.error { background: ${p.color.error}; }
+@keyframes zsv2-toast-in { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+/* Consent-line skeleton. Heights are measured from the real .zsv2-check, which
+   wraps to an extra line on a phone (61px wide, 81px at 375px). Pinning them is
+   what keeps the CTA below from jumping when the form arrives \u2014 so a change to
+   the consent copy needs these re-measured. */
+.zsv2-skel-consent { height: 61px; }
+@media (max-width: 420px) { .zsv2-skel-consent { height: 81px; } }
+
+.zsv2-skeleton {
+  background: linear-gradient(90deg, ${a("backgroundAlt")} 0%, ${a("shimmer")} 50%, ${a("backgroundAlt")} 100%);
+  background-size: 200% 100%;
+  animation: zsv2-shimmer 1.4s ease-in-out infinite;
+  border-radius: ${p.radius.card};
+  height: 60px;
+  margin-bottom: 10px;
+}
+@keyframes zsv2-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.zsv2-spinner {
+  width: 16px; height: 16px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: ${a("onPrimary")};
+  border-radius: 50%;
+  animation: zsv2-spin 0.7s linear infinite;
+  display: inline-block;
+}
+@keyframes zsv2-spin { to { transform: rotate(360deg); } }
+.zsv2-spinner.dark {
+  border: 2px solid rgba(26,26,26,0.15);
+  border-top-color: ${a("primary")};
+}
+.zsv2-loyalty-loading {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; min-height: 220px; padding: 40px 20px; text-align: center;
+}
+.zsv2-loyalty-loading .zsv2-spinner { width: 30px; height: 30px; border-width: 3px; }
+.zsv2-loyalty-loading p { margin: 0; color: ${a("textMuted")}; font-size: 14px; }
+${Ti}
+`;var Qi="data-zsv2-hooked",ba="data-zsv2-modal";function es(e){let{selectors:t,onLaunch:n}=e,o=u=>u instanceof Element?!!u.closest(`[${ba}]`):!1,i=u=>{var x,l;if(o(u.target))return;u.preventDefault(),u.stopPropagation();let d=u.target instanceof Element?u.target.closest("[data-zoca-service],[data-zoca-category]"):null,v=(l=(x=d==null?void 0:d.getAttribute("data-zoca-service"))!=null?x:d==null?void 0:d.getAttribute("data-zoca-category"))!=null?l:void 0;n(v||void 0)},s=u=>{u.getAttribute(Qi)||(u.setAttribute(Qi,"1"),u.addEventListener("click",i,{capture:!0}))},c=()=>{for(let u of t)try{document.querySelectorAll(u).forEach(s)}catch{}};c();let f=new MutationObserver(()=>c());return f.observe(document.documentElement,{childList:!0,subtree:!0}),()=>f.disconnect()}var ha="zoca-book";function ya(){try{let e=new URLSearchParams(window.location.search).get(ha);return e!==null&&!["0","false"].includes(e.trim().toLowerCase())}catch{return!1}}function xa(){var e,t;try{let n=new URLSearchParams(window.location.search);return((t=(e=n.get("offerId"))!=null?e:n.get("offer_id"))!=null?t:"").trim()||void 0}catch{return}}function _a(){var e,t,n,o;try{let i=new URLSearchParams(window.location.search),s=((t=(e=i.get("clientId"))!=null?e:i.get("client_id"))!=null?t:"").trim(),c=((o=(n=i.get("serviceId"))!=null?n:i.get("service_id"))!=null?o:"").trim();return s&&c?{clientId:s,serviceId:c}:void 0}catch{return}}var ts="zoca-scheduler-root",ns="zoca-scheduler-env-badge",rs="2.0.0",wn="production";function ka(){if(wn==="production"||document.getElementById(ns))return;let e=document.createElement("div");e.id=ns,e.textContent=`SCHEDULER \xB7 ${wn.toUpperCase()}`,Object.assign(e.style,{position:"fixed",bottom:"8px",left:"8px",zIndex:"2147483647",background:"#b91c1c",color:"#fff",font:"600 11px/1 system-ui, sans-serif",letterSpacing:"0.5px",padding:"5px 8px",borderRadius:"4px",boxShadow:"0 1px 4px rgba(0, 0, 0, 0.3)",pointerEvents:"none",userSelect:"none"}),document.body.appendChild(e)}function _t(e,t){var n;return((n=e.getAttribute(t))!=null?n:"").trim()||void 0}function Sa(){var v,x,l;let e=(v=document.currentScript)!=null?v:document.querySelector('script[data-entity-id][src*="scheduler"]');if(!e)return null;let t=(x=e.getAttribute("data-entity-id"))!=null?x:"",n=((l=e.getAttribute("data-api-base"))!=null?l:"https://api.zoca-tech.com").replace(/\/+$/,""),o=_t(e,"data-attach-to"),i=_t(e,"data-website-id"),s=_t(e,"data-ga-id"),c=_t(e,"data-google")!=="off",f=_t(e,"data-pixel-id"),u=_t(e,"data-meta")==="page",d={};try{let m=e.getAttribute("data-config");m&&(d=JSON.parse(m))}catch{d={}}return{entityId:t,apiBase:n,attachTo:o,websiteId:i,gaMeasurementId:s,googleEnabled:c,metaPixelId:f,metaUsePagePixel:u,config:d,loyalty:_a(),offerId:xa(),autoOpen:ya()}}function os(e){var m;if(!e.entityId){console.error("[ZocaScheduler] Missing data-entity-id \u2014 widget will not launch.");return}if(document.getElementById(ts))return;console.info(`[ZocaScheduler] v${rs} \xB7 env=${wn}`),ka(),ln({entityId:e.entityId,websiteId:e.websiteId,isLoyalty:!!e.loyalty,gaMeasurementId:e.gaMeasurementId,googleEnabled:e.googleEnabled,metaPixelId:e.metaPixelId,metaUsePagePixel:e.metaUsePagePixel});let t=document.createElement("div");t.id=ts,t.setAttribute("data-zsv2-modal","1"),t.style.position="fixed",t.style.zIndex="2147483647",document.body.appendChild(t),Mn(t,wo(e.entityId));let n=_=>{Mn(t,_),zo(e.entityId,_)},o=t.attachShadow({mode:"open"}),i=document.createElement("style");i.textContent=Xi,o.appendChild(i);let s=document.createElement("div");o.appendChild(s);let c=!1,f,u=new Set,d=()=>u.forEach(_=>_()),v={open:_=>{c=!0,f=_,d()},close:()=>{c=!1,d()},version:rs,env:wn};window.ZocaScheduler=v;function x(){let[_,z]=E(c),[w,b]=E(0),[g,h]=E(f);return G(()=>{let S=()=>{z(c),c&&(h(f),b(q=>q+1))};return u.add(S),S(),()=>{u.delete(S)}},[]),Xt(Zi,{open:_,launchTarget:g,launchTick:w,onClose:v.close,apiBase:e.apiBase,entityId:e.entityId,websiteId:e.websiteId,config:e.config,loyalty:e.loyalty,offerId:e.offerId,onTheme:n})}Yr(Xt(x,{}),s);let l=((m=e.attachTo)!=null?m:"").split(",").map(_=>_.trim()).filter(Boolean);l.length>0&&es({selectors:l,onLaunch:v.open}),(e.loyalty||e.autoOpen)&&v.open()}(function(){let t=Sa();t&&(document.readyState==="loading"?document.addEventListener("DOMContentLoaded",()=>os(t),{once:!0}):os(t))})();})();
+
+</script>
+<script>setTimeout(function(){ window.ZocaScheduler && window.ZocaScheduler.open(); }, 300);</script>
+</body></html>
